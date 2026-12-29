@@ -95,7 +95,21 @@ class LocalKnowledgeRetriever:
         self.documents = knowledge_documents()
 
     def invoke(self, query: str, *, k: int = 3) -> list[Document]:
-        query_terms = {term for term in query.lower().replace("?", " ").split() if len(term) > 2}
+        normalized = query.lower().replace("?", " ")
+        hindi_aliases = {
+            "निरीक्षण": "inspection",
+            "शुल्क": "charge",
+            "कितना": "charge",
+            "कीमत": "price",
+            "समय": "timings",
+            "वारंटी": "warranty",
+            "भुगतान": "payment",
+            "रद्द": "cancellation",
+            "बदल": "rescheduling",
+        }
+        for hindi, english in hindi_aliases.items():
+            normalized = normalized.replace(hindi, f" {english} ")
+        query_terms = {term for term in normalized.split() if len(term) > 2}
         scored = []
         for document in self.documents:
             haystack = f"{document.page_content} {document.metadata['category']}".lower()
