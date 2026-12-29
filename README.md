@@ -2,7 +2,7 @@
 
 AI-powered appliance repair appointment confirmation and technician scheduling system for the Shramii AI/ML internship assignment.
 
-## Milestone 2
+## Milestone 3 status
 
 Milestone 2 extends the database foundation with a small, explainable agent workflow:
 
@@ -12,14 +12,14 @@ Milestone 2 extends the database foundation with a small, explainable agent work
 - `docs/`: architecture, requirements mapping, database evidence and milestone tracking.
 - `backend/alembic/`: versioned SQLAlchemy schema migration.
 
-This milestone implements a compiled LangGraph workflow with calling, detail, decision and human-handoff nodes; deterministic bilingual extraction; transactional cancellation/rescheduling/waiting-list promotion; durable do-not-call preferences; and a persistent simulation API. Gemini, production RAG and LangSmith tracing remain explicitly deferred.
+Milestone 3 adds multi-turn detail collection, optional Gemini structured extraction, a deterministic multilingual adapter, a version-controlled synthetic knowledge base, local LangChain-compatible retrieval and grounded answers. Deterministic mode remains the default for reproducible tests. Gemini and LangSmith live verification are pending until an authorized key and quota are confirmed; no live calls or traces are claimed here.
 
 ## Local development
 
 Prerequisites: Conda, Python 3.12, Node.js 20+, npm, and Docker Desktop.
 
 ```bash
-cp .env.example .env
+cp .env.example .env  # keep this file untracked; fill keys only when authorized
 conda create -n serviceops-ai python=3.12 -y
 conda activate serviceops-ai
 python -m pip install -e '.[dev,ai]'
@@ -65,11 +65,14 @@ The target date defaults to tomorrow in `Asia/Kolkata`; set `TARGET_SERVICE_DATE
 alembic upgrade head
 python -m serviceops_api.seed --service-date 2026-12-30
 make integration-test
+python scripts/validate_training_dataset.py
 ```
+
+`AI_MODE=deterministic` makes no model call. To opt into a bounded live provider run, set `AI_MODE=gemini`, `GOOGLE_API_KEY`, and an approved `GEMINI_MODEL` in the untracked `.env`. LangSmith uses `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true`, and project `serviceops-ai`; credentials are never returned by the API or stored in workflow state.
 
 API endpoints include `/api/v1/readiness`, `/api/v1/customers`, `/api/v1/technicians`, `/api/v1/visits`, `/api/v1/slots`, `/api/v1/waiting-list`, `/api/v1/schedule`, and visit allocation/cancellation/call-response routes. See `docs/database-schema.md` for the relationship diagram and executable PostgreSQL/MongoDB queries.
 
-Milestone 2 simulation endpoints include `POST /api/v1/interactions`, `POST /api/v1/interactions/{run_id}/responses`, `GET /api/v1/interactions/{run_id}`, `GET /api/v1/interactions/{run_id}/history`, `GET /api/v1/decision-logs`, `GET /api/v1/human-escalations`, and `POST /api/v1/simulations/full-day`.
+Simulation endpoints include `POST /api/v1/interactions`, `POST /api/v1/interactions/{run_id}/responses`, `GET /api/v1/interactions/{run_id}`, `GET /api/v1/interactions/{run_id}/history`, `GET /api/v1/decision-logs`, `GET /api/v1/human-escalations`, and `POST /api/v1/simulations/full-day`. The graph includes calling, detail, decision, local RAG and human-handoff nodes.
 
 PostgreSQL is used for customers, technicians, canonical time slots, visits, call-response history and final allocations because these records require foreign keys, constraints and transactions. MongoDB is used for transcripts, extracted details, decision logs and human escalation records because these documents are append-oriented, schema-versioned conversation artifacts. PostgreSQL remains the authoritative scheduling source.
 
@@ -84,7 +87,7 @@ make frontend-test
 make frontend-build
 ```
 
-Milestone 2 tests use the actual Compose PostgreSQL and MongoDB services; they are not mock-only tests. Seeded rows and scripted interactions are synthetic fixtures, not genuine AI agent execution. The detail adapter is deterministic and no LLM call is made. LangSmith tracing, Gemini extraction and production RAG are intentionally deferred. Mongo write failures raise explicit errors; an outbox/retry worker is deferred.
+Milestone 3 tests use the actual Compose PostgreSQL and MongoDB services for workflow integration; they are not mock-only database tests. Seeded rows and scripted interactions are synthetic fixtures, not genuine AI execution. The deterministic adapter and local retriever are verified offline. Gemini calls and LangSmith traces are not reported as verified without credentials, quota confirmation and observed provider results. Mongo write failures raise explicit errors; an outbox/retry worker is deferred.
 
 Run all eight assignment fixtures against a date-scoped dataset:
 

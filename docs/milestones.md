@@ -39,6 +39,17 @@
 - [x] Add all eight assignment scenario fixtures and live integration tests.
 - [ ] Gemini model calls, production RAG and LangSmith tracing (deferred by scope).
 
+## Milestone 3 — Gemini, multilingual intelligence, RAG and LangSmith
+
+- [x] Correct multi-turn intent preservation, detail merging and transcript persistence.
+- [x] Add optional, explicitly configured LangChain Google GenAI structured extraction adapter.
+- [x] Add multilingual deterministic fixtures and exactly ten schema-validated JSONL examples.
+- [x] Add synthetic FAQ/price-list documents and local grounded retrieval with stable evidence IDs.
+- [x] Route supported questions through the compiled graph and escalate unsupported questions.
+- [x] Add prompt-injection regression coverage and provider-failure-safe fallback metadata.
+- [ ] Live Gemini smoke evaluation (blocked: no `GOOGLE_API_KEY` configured in this environment).
+- [ ] Genuine LangSmith traces and shareable URLs (blocked: no `LANGSMITH_API_KEY` configured).
+
 ## Later milestones — not started
 
 1. Synthetic scheduling data model and persistence adapters.

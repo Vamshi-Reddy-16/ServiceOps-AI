@@ -1,6 +1,6 @@
 # Architecture
 
-## Milestone 2 agent flow
+## Milestone 3 agent flow
 
 ```mermaid
 flowchart TD
@@ -9,7 +9,12 @@ flowchart TD
   R -->|needs details| D[Detail collection agent<br/>Deterministic development adapter]
   R -->|valid action| X[Decision agent]
   R -->|retry exhausted| H[Human handoff]
-  D --> V{Validation and urgency}
+  D --> Q{Customer question?}
+  Q -->|supported| K[Grounded local RAG]
+  Q -->|unsupported| H
+  Q -->|no| V{Validation and urgency}
+  K --> D
+  D --> V
   V -->|complete and safe| X
   V -->|ambiguous, unsafe or unsupported| H
   X -->|confirm, cancel or reschedule| T([Terminal completion])
@@ -46,5 +51,5 @@ PostgreSQL holds customers, technicians, canonical time slots, repair visits, wa
 
 Allocation is transactional: the scheduling service locks the slot and visit rows, then the database partial unique indexes allow only one active allocation per slot and per visit. Released allocations remain as historical rows. Mongo failures raise an explicit `MongoPersistenceError`; they are observable and retryable without changing the PostgreSQL booking transaction.
 
-The deterministic detail adapter is explicitly development/test-only. It provides replaceable Pydantic extraction for English, Hindi and mixed-language fixtures; no Gemini call is made. LangSmith is not claimed or simulated.
+The deterministic detail adapter is explicitly development/test-only. It provides replaceable Pydantic extraction for English, Hindi and mixed-language fixtures. `ai.py` provides an optional LangChain Google GenAI structured-output adapter, but deterministic mode is the default and no provider result is claimed without live credentials. `knowledge.py` is a local retriever over synthetic sources and returns stable evidence IDs. LangSmith is configuration-driven and not simulated.
 

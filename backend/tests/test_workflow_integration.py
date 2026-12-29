@@ -82,12 +82,17 @@ def run_case(
 
 
 def test_compiled_graph_has_real_agent_nodes_and_conditional_execution() -> None:
-    assert {"calling_agent", "detail_agent", "decision_agent", "human_handoff"}.issubset(
-        compiled_graph.nodes
-    )
-    state = run_case(1, ["1"])
+    assert {
+        "calling_agent",
+        "detail_agent",
+        "decision_agent",
+        "human_handoff",
+        "rag_agent",
+    }.issubset(compiled_graph.nodes)
+    state = run_case(1, ["1", "fridge problem, landmark Metro station, 11:00"])
     assert [item["node"] for item in state["execution_history"]] == [
         "calling_agent",
+        "detail_agent",
         "decision_agent",
     ]
     assert state["decision"] == "confirmed"
@@ -104,7 +109,12 @@ def test_eight_assignment_scenarios_have_expected_routes_and_messages() -> None:
             "escalated_to_human",
             "human_handoff",
         ),
-        (5, ["3", "11:00"], "escalated_to_human", "human_handoff"),
+        (
+            5,
+            ["3", "fridge problem, landmark Metro station, 11:00"],
+            "escalated_to_human",
+            "human_handoff",
+        ),
         (6, ["3", "There is a burning smell"], "escalated_to_human", "human_handoff"),
         (7, ["3", "How much will the repair cost?"], "escalated_to_human", "human_handoff"),
         (8, ["do not call"], "do_not_call", "calling_agent"),
@@ -128,7 +138,7 @@ def test_hindi_prompt_and_mixed_language_detail_are_supported() -> None:
     )
     assert "कल की विज़िट" in waiting["customer_message"]
     result = run_case(
-        9, ["3", "fridge ka cooling नहीं हो रहा, landmark Metro station"], language="hi"
+        9, ["3", "fridge ka cooling नहीं हो रहा, landmark Metro station, 15:00"], language="hi"
     )
     assert result["extracted_details"]["source_language"] == "mixed"
 
@@ -162,7 +172,7 @@ def test_cancellation_promotes_one_waiting_customer_atomically() -> None:
 
 
 def test_valid_reschedule_releases_old_slot_and_allocates_new_slot() -> None:
-    result = run_case(9, ["3", "15:00"])
+    result = run_case(9, ["3", "fridge problem, landmark Metro station, 09:00"])
     assert result["decision"] == "rescheduled"
     with SessionLocal() as db:
         active = db.scalar(
@@ -193,7 +203,7 @@ def test_duplicate_run_request_is_idempotent_for_call_response_and_allocation() 
         visit_id=visit_id,
         service_date=SCENARIO_DATE,
         preferred_language="en",
-        responses=["1"],
+        responses=["1", "fridge problem, landmark Metro station, 11:00"],
         run_id=run_id,
     )
     second = start_interaction(
@@ -201,7 +211,7 @@ def test_duplicate_run_request_is_idempotent_for_call_response_and_allocation() 
         visit_id=visit_id,
         service_date=SCENARIO_DATE,
         preferred_language="en",
-        responses=["1"],
+        responses=["1", "fridge problem, landmark Metro station, 11:00"],
         run_id=run_id,
     )
     assert first["decision"] == second["decision"] == "confirmed"
@@ -210,7 +220,7 @@ def test_duplicate_run_request_is_idempotent_for_call_response_and_allocation() 
             db.scalar(
                 select(func.count()).select_from(CallResponse).where(CallResponse.run_id == run_id)
             )
-            == 1
+            == 2
         )
         assert (
             db.scalar(
@@ -254,6 +264,12 @@ def test_simulation_api_start_submit_and_retrieve() -> None:
         run_id = response.json()["run_id"]
         assert "Press 1" in response.json()["customer_message"]
         submitted = client.post(f"/api/v1/interactions/{run_id}/responses", json={"response": "1"})
+        assert submitted.status_code == 200
+        assert submitted.json()["decision"] is None
+        submitted = client.post(
+            f"/api/v1/interactions/{run_id}/responses",
+            json={"response": "fridge problem, landmark Metro station, 11:00"},
+        )
         assert submitted.status_code == 200
         assert submitted.json()["decision"] == "confirmed"
         retrieved = client.get(f"/api/v1/interactions/{run_id}")
