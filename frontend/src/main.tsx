@@ -29,7 +29,10 @@ function App() {
     try {
       const [customerRows, technicianRows, allVisits, decisionRows, escalationRows] = await Promise.all([api.customers(), api.technicians(), api.visits(), api.decisions(), api.escalations()])
       const serviceDates = allVisits.map((item) => item.service_date).sort()
-      const nextDate = requestedDate || serviceDates[serviceDates.length - 1] || ''
+      const tomorrow = new Date()
+      tomorrow.setDate(tomorrow.getDate() + 1)
+      const tomorrowDate = tomorrow.toISOString().slice(0, 10)
+      const nextDate = requestedDate || (serviceDates.includes(tomorrowDate) ? tomorrowDate : serviceDates[serviceDates.length - 1] || '')
       const [visitRows, slotRows, scheduleRows, waitingRows] = await Promise.all([api.visits(nextDate), api.slots(nextDate), api.schedule(nextDate), api.waitingList(nextDate)])
       setCustomers(customerRows); setTechnicians(technicianRows); setVisits(visitRows); setSlots(slotRows); setSchedule(scheduleRows); setWaiting(waitingRows); setDecisions(decisionRows); setEscalations(escalationRows); setDate(nextDate)
       setSelectedId((current) => visitRows.some((item) => item.id === current) ? current : visitRows[0]?.id ?? '')
