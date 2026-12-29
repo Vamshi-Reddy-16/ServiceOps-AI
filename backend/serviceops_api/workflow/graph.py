@@ -3,10 +3,12 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 from langgraph.graph import END, START, StateGraph
 from sqlalchemy import select
 
+from serviceops_api.config import settings
 from serviceops_api.db.models import (
     AllocationStatus,
     FinalScheduleAllocation,
@@ -338,19 +340,27 @@ def decision_agent(state: GraphState) -> GraphState:
                     .where(TechnicianTimeSlot.service_date == _service_date(state["service_date"]))
                     .order_by(TechnicianTimeSlot.starts_at)
                 ).all()
-                candidates = [slot for slot in slots if slot.starts_at.strftime("%H:%M") == start]
+                local_zone = ZoneInfo(settings.service_timezone)
+                candidates = [
+                    slot
+                    for slot in slots
+                    if slot.starts_at.astimezone(local_zone).strftime("%H:%M") == start
+                ]
                 if not candidates:
                     raise SchedulingConflictError("requested slot does not exist")
-                slot = candidates[0]
-                occupied = db.scalar(
-                    select(FinalScheduleAllocation).where(
-                        FinalScheduleAllocation.slot_id == slot.id,
-                        FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value,
+                available_candidates = [
+                    candidate
+                    for candidate in candidates
+                    if not db.scalar(
+                        select(FinalScheduleAllocation.id).where(
+                            FinalScheduleAllocation.slot_id == candidate.id,
+                            FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value,
+                        )
                     )
-                )
-                if occupied:
+                ]
+                if not available_candidates:
                     alternatives = [
-                        s.starts_at.strftime("%H:%M")
+                        s.starts_at.astimezone(local_zone).strftime("%H:%M")
                         for s in slots
                         if not db.scalar(
                             select(FinalScheduleAllocation.id).where(
@@ -367,6 +377,7 @@ def decision_agent(state: GraphState) -> GraphState:
                         customer_message=f"That slot is occupied. Available alternatives: {', '.join(alternatives)}.",
                     )
                     raise SchedulingConflictError("requested slot is occupied")
+                slot = available_candidates[0]
                 reschedule_visit(
                     db,
                     visit_id=state["visit_id"],

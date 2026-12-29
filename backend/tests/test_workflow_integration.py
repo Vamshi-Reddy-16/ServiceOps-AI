@@ -161,6 +161,30 @@ def test_cancellation_promotes_one_waiting_customer_atomically() -> None:
         assert after == before
 
 
+def test_valid_reschedule_releases_old_slot_and_allocates_new_slot() -> None:
+    result = run_case(9, ["3", "15:00"])
+    assert result["decision"] == "rescheduled"
+    with SessionLocal() as db:
+        active = db.scalar(
+            select(func.count())
+            .select_from(FinalScheduleAllocation)
+            .where(
+                FinalScheduleAllocation.visit_id == identifiers(9)[1],
+                FinalScheduleAllocation.status == "active",
+            )
+        )
+        released = db.scalar(
+            select(func.count())
+            .select_from(FinalScheduleAllocation)
+            .where(
+                FinalScheduleAllocation.visit_id == identifiers(9)[1],
+                FinalScheduleAllocation.status == "released",
+            )
+        )
+        assert active == 1
+        assert released >= 1
+
+
 def test_duplicate_run_request_is_idempotent_for_call_response_and_allocation() -> None:
     run_id = f"duplicate-{uuid4().hex}"
     customer_id, visit_id = identifiers(1)
