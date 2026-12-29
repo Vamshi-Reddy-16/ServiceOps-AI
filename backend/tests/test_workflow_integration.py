@@ -172,7 +172,33 @@ def test_cancellation_promotes_one_waiting_customer_atomically() -> None:
 
 
 def test_valid_reschedule_releases_old_slot_and_allocates_new_slot() -> None:
-    result = run_case(9, ["3", "fridge problem, landmark Metro station, 09:00"])
+    with SessionLocal() as db:
+        active_slot = db.scalar(
+            select(FinalScheduleAllocation.slot_id).where(
+                FinalScheduleAllocation.visit_id == identifiers(9)[1],
+                FinalScheduleAllocation.status == "active",
+            )
+        )
+        available_slots = list(
+            db.scalars(
+                select(TechnicianTimeSlot)
+                .where(TechnicianTimeSlot.service_date == SCENARIO_DATE)
+                .order_by(TechnicianTimeSlot.starts_at)
+            )
+        )
+        target_slot = next(
+            slot
+            for slot in available_slots
+            if slot.id != active_slot
+            and not db.scalar(
+                select(FinalScheduleAllocation.id).where(
+                    FinalScheduleAllocation.slot_id == slot.id,
+                    FinalScheduleAllocation.status == "active",
+                )
+            )
+        )
+        requested_time = target_slot.starts_at.astimezone().strftime("%H:%M")
+    result = run_case(9, ["3", f"fridge problem, landmark Metro station, {requested_time}"])
     assert result["decision"] == "rescheduled"
     with SessionLocal() as db:
         active = db.scalar(

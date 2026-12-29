@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from serviceops_api.api import router
@@ -23,8 +24,15 @@ async def lifespan(_: FastAPI):
 app = FastAPI(
     title="ServiceOps-AI API",
     version="0.1.0",
-    description="Milestone 0 foundation API for appliance repair scheduling.",
+    description="ServiceOps-AI appliance repair scheduling and agent operations API.",
     lifespan=lifespan,
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 app.include_router(router)
 
