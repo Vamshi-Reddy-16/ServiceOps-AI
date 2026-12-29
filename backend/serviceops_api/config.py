@@ -1,10 +1,10 @@
 import os
 from datetime import date, datetime, timedelta
-from typing import Literal
+from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -27,6 +27,15 @@ class Settings(BaseSettings):
     ai_mode: Literal["deterministic", "gemini"] = "deterministic"
     gemini_timeout_seconds: float = Field(default=20.0, ge=1.0, le=120.0)
     gemini_max_retries: int = Field(default=2, ge=0, le=5)
+    security_enforced: bool = False
+    session_ttl_minutes: int = Field(default=60, ge=5, le=1440)
+    csrf_cookie_name: str = "serviceops_csrf"
+    session_cookie_name: str = "serviceops_session"
+    allowed_hosts: Annotated[list[str], NoDecode] = ["localhost", "127.0.0.1", "testserver"]
+    cors_origins: Annotated[list[str], NoDecode] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -34,6 +43,20 @@ class Settings(BaseSettings):
     @classmethod
     def empty_target_date_is_none(cls, value: object) -> object:
         return None if value == "" else value
+
+    @field_validator("allowed_hosts", mode="before")
+    @classmethod
+    def parse_allowed_hosts(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [item.strip() for item in value.split(",") if item.strip()]
+        return value
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def parse_cors_origins(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [item.strip() for item in value.split(",") if item.strip()]
+        return value
 
     def resolved_target_service_date(self) -> date:
         if self.target_service_date:

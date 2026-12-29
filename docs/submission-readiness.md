@@ -36,15 +36,17 @@ npx playwright test --config=playwright.config.mjs
 - TypeScript, Ruff, formatting and Vite production build passed.
 - Training dataset validation: exactly 10 JSONL examples passed Pydantic validation.
 - Existing integration coverage validates all eight assignment scenarios, transactional conflict protection, cancellation, rescheduling, waiting-list promotion, human escalation and Mongo persistence.
+- Milestone 6 security coverage: 3 backend auth/CSRF/protected-resource tests passed; secure-mode Chromium registration, protected dashboard access, role display and logout passed with 1 test.
 
 ## Screenshots
 
 - [Desktop dashboard](evidence/dashboard-desktop.png)
 - [Desktop conversation state](evidence/dashboard-conversation.png)
 - [Mobile dashboard](evidence/dashboard-mobile.png)
+- [Milestone 6 secure dashboard](evidence/milestone6-secure-dashboard.png)
 
-The screenshots contain synthetic fixture names and operational records only. They are genuine Chromium captures of the running local application, not mockups.
+The screenshots contain synthetic fixture names and operational records only. They are genuine Chromium captures of the running local application, not mockups. The Milestone 6 capture is from secure mode after browser registration and protected dashboard access.
 
 ## Assignment verdict
 
-The required assignment scope is implemented and locally verified through Milestone 5. Gemini and LangSmith evidence is documented in [live-verification.md](live-verification.md). Remaining limitations are intentionally scoped: no authentication layer, no live telephone integration, and no production deployment. No API keys or local `.env` files are tracked.
+The required assignment scope is implemented and locally verified through Milestone 5. Gemini and LangSmith evidence is documented in [live-verification.md](live-verification.md). Milestone 6 adds an optional secure identity layer with Argon2id authentication, sessions, CSRF, RBAC, rate limiting and audit events. Secure mode is enabled with `SECURITY_ENFORCED=true` and `VITE_SECURITY_ENFORCED=true`; local demo mode remains available for deterministic synthetic review. Live telephone integration and production deployment remain out of scope. No API keys or local `.env` files are tracked.

@@ -1,6 +1,6 @@
 from datetime import date
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -12,6 +12,8 @@ from serviceops_api.db.models import (
     RepairVisit,
     Technician,
     TechnicianTimeSlot,
+    User,
+    UserRole,
     WaitingListEntry,
 )
 from serviceops_api.db.mongo import find_decision_logs, find_human_escalations, get_workflow_state
@@ -28,6 +30,7 @@ from serviceops_api.schemas import (
     VisitResponse,
     WaitingListResponse,
 )
+from serviceops_api.security import current_user, require_csrf, require_roles
 from serviceops_api.services import (
     NotFoundError,
     SchedulingConflictError,
@@ -53,12 +56,22 @@ def readiness() -> dict[str, object]:
 
 
 @router.get("/customers", response_model=list[CustomerResponse])
-def list_customers(db: Session = Depends(get_db)) -> list[Customer]:
+def list_customers(
+    db: Session = Depends(get_db), _: User | None = Depends(current_user)
+) -> list[Customer]:
     return list(db.scalars(select(Customer).order_by(Customer.id)))
 
 
 @router.post("/customers", response_model=CustomerResponse, status_code=status.HTTP_201_CREATED)
-def create_customer(payload: CustomerCreate, db: Session = Depends(get_db)) -> Customer:
+def create_customer(
+    payload: CustomerCreate,
+    request: Request,
+    db: Session = Depends(get_db),
+    actor: User | None = Depends(
+        require_roles(UserRole.ADMINISTRATOR, UserRole.OPERATIONS_MANAGER)
+    ),
+) -> Customer:
+    require_csrf(request, db, actor)
     customer = Customer(**payload.model_dump())
     db.add(customer)
     db.commit()
@@ -67,12 +80,22 @@ def create_customer(payload: CustomerCreate, db: Session = Depends(get_db)) -> C
 
 
 @router.get("/technicians", response_model=list[TechnicianResponse])
-def list_technicians(db: Session = Depends(get_db)) -> list[Technician]:
+def list_technicians(
+    db: Session = Depends(get_db), _: User | None = Depends(current_user)
+) -> list[Technician]:
     return list(db.scalars(select(Technician).order_by(Technician.id)))
 
 
 @router.post("/technicians", response_model=TechnicianResponse, status_code=status.HTTP_201_CREATED)
-def create_technician(payload: TechnicianCreate, db: Session = Depends(get_db)) -> Technician:
+def create_technician(
+    payload: TechnicianCreate,
+    request: Request,
+    db: Session = Depends(get_db),
+    actor: User | None = Depends(
+        require_roles(UserRole.ADMINISTRATOR, UserRole.OPERATIONS_MANAGER)
+    ),
+) -> Technician:
+    require_csrf(request, db, actor)
     technician = Technician(**payload.model_dump())
     db.add(technician)
     db.commit()
@@ -82,7 +105,9 @@ def create_technician(payload: TechnicianCreate, db: Session = Depends(get_db)) 
 
 @router.get("/visits", response_model=list[VisitResponse])
 def list_visits(
-    service_date: date | None = Query(default=None), db: Session = Depends(get_db)
+    service_date: date | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _: User | None = Depends(current_user),
 ) -> list[RepairVisit]:
     query = select(RepairVisit).order_by(RepairVisit.service_date, RepairVisit.id)
     if service_date:
@@ -95,6 +120,7 @@ def list_slots(
     service_date: date | None = Query(default=None),
     available_only: bool = False,
     db: Session = Depends(get_db),
+    _: User | None = Depends(current_user),
 ) -> list[TechnicianTimeSlot]:
     query = select(TechnicianTimeSlot).order_by(TechnicianTimeSlot.starts_at)
     if service_date:
@@ -111,7 +137,9 @@ def list_slots(
 
 @router.get("/waiting-list", response_model=list[WaitingListResponse])
 def list_waiting_list(
-    service_date: date | None = Query(default=None), db: Session = Depends(get_db)
+    service_date: date | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _: User | None = Depends(current_user),
 ) -> list[WaitingListEntry]:
     query = select(WaitingListEntry).order_by(
         WaitingListEntry.service_date, WaitingListEntry.position
@@ -123,7 +151,9 @@ def list_waiting_list(
 
 @router.get("/schedule", response_model=list[ScheduleAllocationResponse])
 def schedule_by_technician(
-    service_date: date | None = Query(default=None), db: Session = Depends(get_db)
+    service_date: date | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _: User | None = Depends(current_user),
 ) -> list[ScheduleAllocationResponse]:
     query = (
         select(FinalScheduleAllocation, TechnicianTimeSlot)
@@ -149,8 +179,15 @@ def schedule_by_technician(
 
 @router.post("/visits/{visit_id}/allocate/{slot_id}", response_model=ScheduleAllocationResponse)
 def allocate(
-    visit_id: str, slot_id: str, db: Session = Depends(get_db)
+    visit_id: str,
+    slot_id: str,
+    request: Request,
+    db: Session = Depends(get_db),
+    actor: User | None = Depends(
+        require_roles(UserRole.ADMINISTRATOR, UserRole.OPERATIONS_MANAGER)
+    ),
 ) -> ScheduleAllocationResponse:
+    require_csrf(request, db, actor)
     try:
         allocation = allocate_visit(db, visit_id=visit_id, slot_id=slot_id)
         db.commit()
@@ -178,8 +215,15 @@ def allocate(
 
 @router.post("/visits/{visit_id}/cancel", response_model=VisitResponse)
 def cancel(
-    visit_id: str, reason: str = "customer_cancelled", db: Session = Depends(get_db)
+    visit_id: str,
+    request: Request,
+    reason: str = "customer_cancelled",
+    db: Session = Depends(get_db),
+    actor: User | None = Depends(
+        require_roles(UserRole.ADMINISTRATOR, UserRole.OPERATIONS_MANAGER)
+    ),
 ) -> RepairVisit:
+    require_csrf(request, db, actor)
     try:
         visit = cancel_visit(db, visit_id=visit_id, reason=reason)
         db.commit()
@@ -191,7 +235,9 @@ def cancel(
 
 
 @router.get("/visits/{visit_id}/call-responses", response_model=list[CallResponseResponse])
-def list_call_responses(visit_id: str, db: Session = Depends(get_db)) -> list[CallResponse]:
+def list_call_responses(
+    visit_id: str, db: Session = Depends(get_db), _: User | None = Depends(current_user)
+) -> list[CallResponse]:
     return list(
         db.scalars(
             select(CallResponse)
@@ -207,8 +253,17 @@ def list_call_responses(visit_id: str, db: Session = Depends(get_db)) -> list[Ca
     status_code=status.HTTP_201_CREATED,
 )
 def create_call_response(
-    visit_id: str, payload: CallResponseCreate, db: Session = Depends(get_db)
+    visit_id: str,
+    payload: CallResponseCreate,
+    request: Request,
+    db: Session = Depends(get_db),
+    actor: User | None = Depends(
+        require_roles(
+            UserRole.ADMINISTRATOR, UserRole.OPERATIONS_MANAGER, UserRole.ESCALATION_AGENT
+        )
+    ),
 ) -> CallResponse:
+    require_csrf(request, db, actor)
     try:
         response = record_call_response(db, visit_id=visit_id, payload=payload.model_dump())
         db.commit()
@@ -225,7 +280,9 @@ def create_call_response(
     status_code=status.HTTP_201_CREATED,
     tags=["simulation"],
 )
-def start_simulated_interaction(payload: InteractionStartRequest) -> WorkflowStateResponse:
+def start_simulated_interaction(
+    payload: InteractionStartRequest, _: User | None = Depends(current_user)
+) -> WorkflowStateResponse:
     try:
         state = start_interaction(**payload.model_dump())
         return WorkflowStateResponse(**state)
@@ -237,7 +294,7 @@ def start_simulated_interaction(payload: InteractionStartRequest) -> WorkflowSta
     "/interactions/{run_id}/responses", response_model=WorkflowStateResponse, tags=["simulation"]
 )
 def submit_simulated_response(
-    run_id: str, payload: InteractionResponseRequest
+    run_id: str, payload: InteractionResponseRequest, _: User | None = Depends(current_user)
 ) -> WorkflowStateResponse:
     state = get_workflow_state(run_id)
     if state is None:
@@ -246,7 +303,9 @@ def submit_simulated_response(
 
 
 @router.get("/interactions/{run_id}", response_model=WorkflowStateResponse, tags=["simulation"])
-def get_simulated_interaction(run_id: str) -> WorkflowStateResponse:
+def get_simulated_interaction(
+    run_id: str, _: User | None = Depends(current_user)
+) -> WorkflowStateResponse:
     state = get_workflow_state(run_id)
     if state is None:
         raise HTTPException(status_code=404, detail="interaction run not found")
@@ -256,12 +315,16 @@ def get_simulated_interaction(run_id: str) -> WorkflowStateResponse:
 @router.post(
     "/simulations/complete", response_model=list[WorkflowStateResponse], tags=["simulation"]
 )
-def complete_scripted_simulation(payload: InteractionStartRequest) -> list[WorkflowStateResponse]:
+def complete_scripted_simulation(
+    payload: InteractionStartRequest, _: User | None = Depends(current_user)
+) -> list[WorkflowStateResponse]:
     return [WorkflowStateResponse(**start_interaction(**payload.model_dump()))]
 
 
 @router.get("/interactions/{run_id}/history", tags=["simulation"])
-def get_execution_history(run_id: str) -> list[dict[str, object]]:
+def get_execution_history(
+    run_id: str, _: User | None = Depends(current_user)
+) -> list[dict[str, object]]:
     state = get_workflow_state(run_id)
     if state is None:
         raise HTTPException(status_code=404, detail="interaction run not found")
@@ -269,12 +332,14 @@ def get_execution_history(run_id: str) -> list[dict[str, object]]:
 
 
 @router.get("/decision-logs", tags=["simulation"])
-def get_decision_logs(run_id: str | None = None) -> list[dict[str, object]]:
+def get_decision_logs(
+    run_id: str | None = None, _: User | None = Depends(current_user)
+) -> list[dict[str, object]]:
     return find_decision_logs(run_id=run_id)
 
 
 @router.get("/human-escalations", tags=["simulation"])
-def get_human_escalations() -> list[dict[str, object]]:
+def get_human_escalations(_: User | None = Depends(current_user)) -> list[dict[str, object]]:
     return find_human_escalations()
 
 
@@ -283,5 +348,6 @@ def get_human_escalations() -> list[dict[str, object]]:
 )
 def full_day_simulation(
     service_date: date | None = Query(default=None),
+    _: User | None = Depends(current_user),
 ) -> list[WorkflowStateResponse]:
     return [WorkflowStateResponse(**state) for state in run_full_day(service_date)]

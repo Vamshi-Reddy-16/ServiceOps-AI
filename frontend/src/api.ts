@@ -10,16 +10,25 @@ export type WorkflowState = {
   current_node: string; customer_message: string; action?: string | null; decision?: string | null; decision_reason?: string | null; human_escalation_status: string
   conversation_transcript: Array<{ speaker: string; text: string; language?: string }>; extracted_details: Record<string, unknown>; validation_issues: string[]; requested_time_slot?: string | null; urgency?: string | null; do_not_call: boolean; customer_questions: string[]; retrieved_sources: Array<Record<string, unknown>>; rag_answer?: string | null; model_execution: Record<string, unknown>; awaiting_customer: boolean; terminal: boolean; alternatives: string[]; execution_history: Array<Record<string, unknown>>; persistence_outcomes: Array<Record<string, unknown>>
 }
+export type AuthUser = { id: string; email: string; full_name: string; role: string; is_active: boolean }
+export type AuditEvent = { id: string; actor_user_id: string | null; action: string; resource_type: string; resource_id: string | null; request_id: string | null; created_at: string }
 export type DecisionLog = { run_id: string; customer_id: string; visit_id: string; decision: string; reason: string; created_at: string }
 export type Escalation = { run_id: string; customer_id: string; visit_id: string; reason: string; status: string; created_at: string }
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, { headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) }, ...init })
+  const response = await fetch(`${API_BASE}${path}`, { credentials: 'include', headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) }, ...init })
   if (!response.ok) { const body = await response.json().catch(() => null) as { detail?: string } | null; throw new Error(body?.detail ?? `Request failed (${response.status})`) }
+  if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
 }
 export const api = {
+  me: () => request<AuthUser>('/auth/me'),
+  login: (email: string, password: string) => request<AuthUser>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
+  register: (email: string, full_name: string, password: string) => request<AuthUser>('/auth/register', { method: 'POST', body: JSON.stringify({ email, full_name, password }) }),
+  logout: (csrf: string) => request<void>('/auth/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrf } }),
+  users: () => request<AuthUser[]>('/auth/users'),
+  audit: () => request<AuditEvent[]>('/auth/audit'),
   customers: () => request<Customer[]>('/customers'), technicians: () => request<Technician[]>('/technicians'),
   visits: (date?: string) => request<Visit[]>(`/visits${date ? `?service_date=${date}` : ''}`), slots: (date: string) => request<Slot[]>(`/slots?service_date=${date}`), schedule: (date: string) => request<ScheduleAllocation[]>(`/schedule?service_date=${date}`), waitingList: (date: string) => request<WaitingListEntry[]>(`/waiting-list?service_date=${date}`), callResponses: (visitId: string) => request<CallResponse[]>(`/visits/${visitId}/call-responses`), decisions: () => request<DecisionLog[]>('/decision-logs'), escalations: () => request<Escalation[]>('/human-escalations'),
   startInteraction: (payload: { customer_id: string; visit_id: string; service_date: string; preferred_language: string }) => request<WorkflowState>('/interactions', { method: 'POST', body: JSON.stringify(payload) }),

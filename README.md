@@ -2,7 +2,7 @@
 
 AI-powered appliance repair appointment confirmation and technician scheduling system for the Shramii AI/ML internship assignment.
 
-## Milestone 5 status
+## Milestone 6 status
 
 The repository is a modular monolith with:
 
@@ -16,7 +16,7 @@ Milestone 3 adds multi-turn detail collection, optional Gemini structured extrac
 
 Live verification is now recorded in [docs/live-verification.md](docs/live-verification.md): Gemini `gemini-3.5-flash-lite`, multilingual extraction, grounded RAG, and genuine success/failure LangSmith traces were verified with bounded synthetic calls.
 
-Milestone 4 adds the responsive command center at `http://localhost:5173`: live schedule board, visit roster, waiting list, decisions, escalations, persisted conversation evidence, interactive text simulation and full-day simulation controls. Milestone 5 completes final verification and submission-readiness evidence.
+Milestone 4 adds the responsive command center at `http://localhost:5173`: live schedule board, visit roster, waiting list, decisions, escalations, persisted conversation evidence, interactive text simulation and full-day simulation controls. Milestone 5 completes final verification and submission-readiness evidence. Milestone 6 adds the production-security identity extension while preserving the original assignment workflow.
 
 ## Local development
 
@@ -85,6 +85,15 @@ python scripts/validate_training_dataset.py
 API endpoints include `/api/v1/readiness`, `/api/v1/customers`, `/api/v1/technicians`, `/api/v1/visits`, `/api/v1/slots`, `/api/v1/waiting-list`, `/api/v1/schedule`, and visit allocation/cancellation/call-response routes. See `docs/database-schema.md` for the relationship diagram and executable PostgreSQL/MongoDB queries.
 
 Simulation endpoints include `POST /api/v1/interactions`, `POST /api/v1/interactions/{run_id}/responses`, `GET /api/v1/interactions/{run_id}`, `GET /api/v1/interactions/{run_id}/history`, `GET /api/v1/decision-logs`, `GET /api/v1/human-escalations`, and `POST /api/v1/simulations/full-day`. The graph includes calling, detail, decision, local RAG and human-handoff nodes.
+
+Milestone 6 secure identity mode is enabled with `SECURITY_ENFORCED=true` for
+the backend and `VITE_SECURITY_ENFORCED=true` for the frontend. It provides
+Argon2id password hashing, HttpOnly session cookies, CSRF protection, expiry,
+revocation, RBAC roles, audit events, trusted hosts, request limits, login rate
+limiting, security headers and correlation IDs. The first registered user is an
+administrator; later registrations begin as read-only analysts. The default
+development setting remains off so the original deterministic dashboard can be
+reviewed without an account; it is not a production deployment configuration.
 
 PostgreSQL is used for customers, technicians, canonical time slots, visits, call-response history and final allocations because these records require foreign keys, constraints and transactions. MongoDB is used for transcripts, extracted details, decision logs and human escalation records because these documents are append-oriented, schema-versioned conversation artifacts. PostgreSQL remains the authoritative scheduling source.
 

@@ -15,4 +15,5 @@
 | FastAPI/Pydantic | `backend/` | Foundation and scheduling API complete |
 | Pytest/Ruff/Vitest | project configs/scripts | Milestone 5 regression checks passed |
 | Operations dashboard | `frontend/src/main.tsx` | Milestone 5 desktop/mobile verification passed |
+| Identity and security extension | `backend/serviceops_api/auth_api.py`, `security.py` | Milestone 6 implemented with configurable secure mode |
 

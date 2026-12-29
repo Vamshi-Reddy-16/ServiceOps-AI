@@ -74,3 +74,13 @@
 - [x] Verify credentials are ignored, dependency installation is clean and the repository is synchronized.
 - [x] Run the complete regression, lint, formatting, frontend and production-build gates.
 
+## Milestone 6 — production security and identity extension
+
+- [x] Argon2id users, secure sessions, revocation and CSRF protection implemented.
+- [x] Administrator, operations manager, technician, escalation agent and read-only analyst roles defined.
+- [x] Authentication and administrative audit endpoints added with backend-enforced protected resources.
+- [x] Rate limiting, trusted hosts, request-size limits, security headers, correlation IDs and sanitized errors added.
+- [x] Frontend authentication gate supports responsive sign-in and registration when `VITE_SECURITY_ENFORCED=true`.
+- [x] Existing synthetic operations dashboard remains available in local demo mode and preserves M5 scenarios.
+- [ ] Production deployment, external identity provider integration and full browser role matrix remain portfolio extensions outside the internship assignment.
+

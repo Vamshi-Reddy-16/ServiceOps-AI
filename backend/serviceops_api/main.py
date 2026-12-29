@@ -1,11 +1,18 @@
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
+from time import monotonic
+from uuid import uuid4
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.responses import JSONResponse
 
 from serviceops_api.api import router
+from serviceops_api.auth_api import router as auth_router
 from serviceops_api.config import settings
 
 
@@ -14,6 +21,48 @@ class HealthResponse(BaseModel):
     service: str
     environment: str
     timestamp: datetime
+
+
+class SecurityMiddleware(BaseHTTPMiddleware):
+    def __init__(self, app):
+        super().__init__(app)
+        self.requests: dict[str, deque[float]] = defaultdict(deque)
+
+    async def dispatch(self, request, call_next):
+        request_id = request.headers.get("X-Request-ID") or f"req-{uuid4().hex}"
+        request.state.request_id = request_id
+        length = int(request.headers.get("content-length", "0") or 0)
+        if length > 1_000_000:
+            return JSONResponse(
+                {"detail": "Request too large", "request_id": request_id},
+                status_code=413,
+                headers={"X-Request-ID": request_id},
+            )
+        key = f"{request.client.host if request.client else 'unknown'}:{request.url.path}"
+        now = monotonic()
+        bucket = self.requests[key]
+        while bucket and bucket[0] < now - 60:
+            bucket.popleft()
+        limit = 10 if request.url.path.endswith("/login") else 120
+        if len(bucket) >= limit:
+            return JSONResponse(
+                {"detail": "Too many requests", "request_id": request_id},
+                status_code=429,
+                headers={"Retry-After": "60", "X-Request-ID": request_id},
+            )
+        bucket.append(now)
+        try:
+            response = await call_next(request)
+        except Exception:
+            response = JSONResponse(
+                {"detail": "Internal server error", "request_id": request_id}, status_code=500
+            )
+        response.headers["X-Request-ID"] = request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Content-Security-Policy"] = "default-src 'self'"
+        return response
 
 
 @asynccontextmanager
@@ -29,12 +78,15 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_credentials=False,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_origins=settings.cors_origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "X-CSRF-Token", "X-Request-ID"],
 )
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
+app.add_middleware(SecurityMiddleware)
 app.include_router(router)
+app.include_router(auth_router)
 
 
 @app.get("/api/v1/health", response_model=HealthResponse, tags=["system"])

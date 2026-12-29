@@ -1,7 +1,7 @@
-import { StrictMode, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { StrictMode, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
-import { api, formatDate, formatTime, type CallResponse, type Customer, type DecisionLog, type Escalation, type ScheduleAllocation, type Slot, type Technician, type Visit, type WaitingListEntry, type WorkflowState } from './api'
+import { api, formatDate, formatTime, type AuthUser, type CallResponse, type Customer, type DecisionLog, type Escalation, type ScheduleAllocation, type Slot, type Technician, type Visit, type WaitingListEntry, type WorkflowState } from './api'
 
 function tomorrowServiceDate() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
@@ -13,6 +13,10 @@ function tomorrowServiceDate() {
 }
 
 function App() {
+  const authRequired = import.meta.env.VITE_SECURITY_ENFORCED === 'true'
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [authChecked, setAuthChecked] = useState(!authRequired)
+  const [authError, setAuthError] = useState('')
   const [date, setDate] = useState('')
   const [customers, setCustomers] = useState<Customer[]>([])
   const [technicians, setTechnicians] = useState<Technician[]>([])
@@ -45,22 +49,44 @@ function App() {
       setSelectedId((current) => visitRows.some((item) => item.id === current) ? current : visitRows[0]?.id ?? '')
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to load the operations dashboard.') } finally { setLoading(false) }
   }
-  useEffect(() => { void load() }, [])
+  useEffect(() => { if (!authRequired || user) void load() }, [authRequired, user])
+  useEffect(() => { if (authRequired) api.me().then((value) => setUser(value)).catch(() => setUser(null)).finally(() => setAuthChecked(true)) }, [authRequired])
   useEffect(() => { if (selectedId) api.callResponses(selectedId).then(setResponses).catch(() => setResponses([])) }, [selectedId])
   const act = async (label: string, operation: () => Promise<void>) => { setBusy(label); setError(''); try { await operation() } catch (cause) { setError(cause instanceof Error ? cause.message : 'The operation failed.') } finally { setBusy('') } }
   const start = () => selectedVisit && void act('start', async () => { const customer = customersById.get(selectedVisit.customer_id); if (!customer) throw new Error('Customer record is unavailable.'); setWorkflow(await api.startInteraction({ customer_id: customer.id, visit_id: selectedVisit.id, service_date: date, preferred_language: customer.preferred_language })); setResponses(await api.callResponses(selectedVisit.id)) })
   const send = (response: string | null) => workflow && void act('response', async () => { setWorkflow(await api.submitResponse(workflow.run_id, response)); setResponses(await api.callResponses(selectedId)); await load(date) })
   const runFullDay = () => void act('full-day', async () => setFullDay(await api.fullDay(date)))
+  const logout = () => void act('logout', async () => { const csrf = document.cookie.split('; ').find((item) => item.startsWith('serviceops_csrf='))?.split('=')[1] ?? ''; try { await api.logout(csrf) } finally { setUser(null) } })
 
+  if (authRequired && !authChecked) return <main className="min-h-screen bg-[#08111f] text-slate-100"><LoadingState /></main>
+  if (authRequired && !user) return <AuthPanel error={authError} onError={setAuthError} onAuthenticated={setUser} />
   return <main className="min-h-screen bg-[#08111f] text-slate-100"><div className="mx-auto max-w-[1600px] px-4 py-5 sm:px-7 lg:px-10">
-    <header className="flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-center lg:justify-between"><div className="flex items-center gap-4"><div className="brand-mark">S</div><div><p className="eyebrow">SHRAMII AI / SERVICE OPERATIONS</p><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">ServiceOps command center</h1><p className="mt-1 text-sm text-slate-400">Appointment control, customer conversations and safe human handoff.</p></div></div><div className="flex flex-wrap items-center gap-3"><span className="mode-pill"><span className="pulse-dot" /> Dashboard connected</span><label className="date-control">Service date <input aria-label="Service date" type="date" value={date} onChange={(event) => { setDate(event.target.value); void load(event.target.value) }} /></label><button className="button-secondary" onClick={() => void load(date)}>Refresh</button></div></header>
+    <header className="flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-center lg:justify-between"><div className="flex items-center gap-4"><div className="brand-mark">S</div><div><p className="eyebrow">SHRAMII AI / SERVICE OPERATIONS</p><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">ServiceOps command center</h1><p className="mt-1 text-sm text-slate-400">Appointment control, customer conversations and safe human handoff.</p></div></div><div className="flex flex-wrap items-center gap-3"><span className="mode-pill"><span className="pulse-dot" /> Dashboard connected</span>{user && <span className="text-xs text-slate-400">{user.full_name} · {user.role.replaceAll('_', ' ')}</span>}<label className="date-control">Service date <input aria-label="Service date" type="date" value={date} onChange={(event) => { setDate(event.target.value); void load(event.target.value) }} /></label><button className="button-secondary" onClick={() => void load(date)}>Refresh</button></div></header>
     {error && <div className="alert-error mt-5" role="alert"><strong>Connection issue:</strong> {error}<button onClick={() => setError('')}>Dismiss</button></div>}
     {loading ? <LoadingState /> : <><section className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5"><Metric label="Visits" value={visits.length} detail={`${visits.filter((item) => item.status === 'scheduled').length} scheduled`} accent="cyan" /><Metric label="Active allocations" value={schedule.length} detail={`${slots.length} technician slots`} accent="violet" /><Metric label="Technicians" value={technicians.length} detail="Available roster" accent="emerald" /><Metric label="Waiting list" value={waiting.length} detail="Priority queue" accent="amber" /><Metric label="Open escalations" value={escalations.length} detail="Human review" accent="rose" /></section>
       <section className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(380px,.85fr)]"><div className="space-y-5"><Panel title="Technician schedule" eyebrow="LIVE ALLOCATION BOARD" action={<span className="text-xs text-slate-500">{date && formatDate(date)}</span>}><ScheduleBoard technicians={technicians} slots={slots} schedule={schedule} visits={visitsById} customers={customersById} /></Panel><Panel title="Customer visits" eyebrow="POSTGRESQL / AUTHORITATIVE" action={<span className="text-xs text-slate-500">{visits.length} records</span>}><VisitTable visits={visits} customers={customersById} selected={selectedId} onSelect={setSelectedId} /></Panel></div><ConversationPanel selectedVisit={selectedVisit} customer={selectedVisit ? customersById.get(selectedVisit.customer_id) : undefined} workflow={workflow} responses={responses} busy={busy} onStart={start} onSend={send} /></section>
       <section className="mt-5 grid gap-5 lg:grid-cols-3"><Panel title="Waiting list" eyebrow="PROMOTION QUEUE"><WaitingList rows={waiting} customers={customersById} /></Panel><Panel title="Decision activity" eyebrow="MONGODB / AGENT LOGS"><DecisionActivity rows={decisions} visits={visitsById} /></Panel><Panel title="Human escalations" eyebrow="MANUAL REVIEW"><EscalationList rows={escalations} visits={visitsById} /></Panel></section>
       <section className="mt-5 grid gap-5 lg:grid-cols-2"><Panel title="Conversation evidence" eyebrow={workflow ? `RUN ${workflow.run_id}` : 'SELECT A RUN'}><EvidencePanel workflow={workflow} /></Panel><Panel title="Full-day simulation" eyebrow="SYNTHETIC FIXTURES" action={<button className="button-primary" disabled={busy === 'full-day'} onClick={runFullDay}>{busy === 'full-day' ? 'Running…' : 'Run full day'}</button>}><FullDayResults results={fullDay} /></Panel></section></>}
-    <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-500 sm:flex-row"><span>ServiceOps-AI · Milestone 4 dashboard</span><span>Data shown is synthetic fixture data. AI mode is reported by each run.</span></footer>
+    {user && <SecurityPanel user={user} onLogout={logout} />}
+    <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-500 sm:flex-row"><span>ServiceOps-AI · Milestone 6 secure operations dashboard</span><span>Data shown is synthetic fixture data. AI mode is reported by each run.</span></footer>
   </div></main>
+}
+
+function SecurityPanel({ user, onLogout }: { user: AuthUser; onLogout: () => void }) {
+  const [audit, setAudit] = useState<Array<{ id: string; action: string; resource_type: string; created_at: string }>>([])
+  const [users, setUsers] = useState<AuthUser[]>([])
+  useEffect(() => { if (['administrator', 'operations_manager'].includes(user.role)) { api.audit().then(setAudit).catch(() => setAudit([])); if (user.role === 'administrator') api.users().then(setUsers).catch(() => setUsers([])) } }, [user])
+  return <section className="mt-5 panel"><div className="panel-heading"><div><p className="eyebrow">IDENTITY / AUDIT</p><h2 className="mt-1 text-lg font-semibold">Security activity</h2></div><button className="button-secondary" onClick={onLogout}>Sign out</button></div><div className="grid gap-4 lg:grid-cols-2"><div><p className="section-label">Current session</p><p className="text-sm text-slate-300">{user.full_name} · {user.email}</p><p className="mt-1 text-xs text-slate-500">Role: {user.role.replaceAll('_', ' ')}</p>{users.length > 0 && <><p className="section-label mt-4">User management</p><div className="space-y-1">{users.slice(0, 8).map((item) => <p className="text-xs text-slate-400" key={item.id}>{item.email} · {item.role}</p>)}</div></>}</div><div><p className="section-label">Recent audit events</p>{audit.length ? <div className="space-y-1">{audit.slice(0, 8).map((item) => <p className="text-xs text-slate-400" key={item.id}>{item.action} · {item.resource_type}</p>)}</div> : <p className="text-sm text-slate-500">Audit activity is available to operations managers and administrators.</p>}</div></div></section>
+}
+
+function AuthPanel({ error, onError, onAuthenticated }: { error: string; onError: (value: string) => void; onAuthenticated: (user: AuthUser) => void }) {
+  const [registerMode, setRegisterMode] = useState(false)
+  const [email, setEmail] = useState('')
+  const [name, setName] = useState('')
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const submit = async (event: FormEvent) => { event.preventDefault(); setBusy(true); onError(''); try { const user = registerMode ? await api.register(email, name, password) : await api.login(email, password); onAuthenticated(user) } catch (cause) { onError(cause instanceof Error ? cause.message : 'Authentication failed.') } finally { setBusy(false) } }
+  return <main className="flex min-h-screen items-center justify-center bg-[#08111f] px-4 text-slate-100"><form onSubmit={submit} className="panel w-full max-w-md space-y-5"><div><p className="eyebrow">SERVICEOPS IDENTITY</p><h1 className="mt-2 text-2xl font-semibold">{registerMode ? 'Create an account' : 'Sign in to command center'}</h1><p className="mt-2 text-sm text-slate-400">Secure session cookies and role-based access protect operational records.</p></div>{registerMode && <input className="text-input w-full" required minLength={2} placeholder="Full name" value={name} onChange={(event) => setName(event.target.value)} />}<input className="text-input w-full" required type="email" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} /><input className="text-input w-full" required minLength={12} type="password" placeholder="Password (12+ characters)" value={password} onChange={(event) => setPassword(event.target.value)} />{error && <div className="alert-error" role="alert">{error}</div>}<button className="button-primary w-full" disabled={busy}>{busy ? 'Working…' : registerMode ? 'Register' : 'Sign in'}</button><button type="button" className="button-secondary w-full" onClick={() => { setRegisterMode(!registerMode); onError('') }}>{registerMode ? 'Back to sign in' : 'Create a new account'}</button></form></main>
 }
 
 function Metric({ label, value, detail, accent }: { label: string; value: number; detail: string; accent: string }) { return <article className="metric-card"><div className={`metric-accent ${accent}`} /><p className="text-sm text-slate-400">{label}</p><div className="mt-2 flex items-end justify-between"><strong className="text-3xl font-semibold tracking-tight">{value}</strong><span className="text-xs text-slate-500">{detail}</span></div></article> }
