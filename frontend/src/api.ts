@@ -38,5 +38,5 @@ export const api = {
   submitResponse: (runId: string, response: string | null) => request<WorkflowState>(`/interactions/${runId}/responses`, { method: 'POST', body: JSON.stringify({ response }) }),
   fullDay: (date: string) => request<WorkflowState[]>(`/simulations/full-day?service_date=${date}`, { method: 'POST' }),
 }
-export function formatTime(value: string) { return new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(value)) }
+export function formatTime(value: string) { return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(value)) }
 export function formatDate(value: string) { return new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${value}T00:00:00`)) }
