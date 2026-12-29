@@ -1,5 +1,6 @@
 from datetime import date
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
@@ -197,7 +198,9 @@ def test_valid_reschedule_releases_old_slot_and_allocates_new_slot() -> None:
                 )
             )
         )
-        requested_time = target_slot.starts_at.astimezone().strftime("%H:%M")
+        requested_time = target_slot.starts_at.astimezone(ZoneInfo("Asia/Kolkata")).strftime(
+            "%H:%M"
+        )
     result = run_case(9, ["3", f"fridge problem, landmark Metro station, {requested_time}"])
     assert result["decision"] == "rescheduled"
     with SessionLocal() as db:

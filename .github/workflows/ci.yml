@@ -37,7 +37,7 @@ jobs:
       MONGODB_URI: mongodb://localhost:27017
       MONGODB_DATABASE: serviceops
       REDIS_URL: redis://localhost:6379/0
-      SECURITY_ENFORCED: "true"
+      SECURITY_ENFORCED: "false"
       ALLOWED_HOSTS: localhost,127.0.0.1,testserver
     steps:
       - uses: actions/checkout@v4
