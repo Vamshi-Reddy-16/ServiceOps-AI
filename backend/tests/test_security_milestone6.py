@@ -15,13 +15,14 @@ pytestmark = pytest.mark.integration
 def test_registration_login_csrf_and_logout(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "security_enforced", True)
     email = f"security-{uuid4().hex}@example.com"
+    password = f"test-pass-{uuid4().hex}"
     with TestClient(app) as client:
         registered = client.post(
             "/api/v1/auth/register",
             json={
                 "email": email,
                 "full_name": "Security Test User",
-                "password": "A-strong-passphrase-123",
+                "password": password,
             },
         )
         assert registered.status_code == 201
@@ -30,7 +31,7 @@ def test_registration_login_csrf_and_logout(monkeypatch: pytest.MonkeyPatch) -> 
         assert client.get("/api/v1/auth/me").status_code == 401
         login = client.post(
             "/api/v1/auth/login",
-            json={"email": email, "password": "A-strong-passphrase-123"},
+            json={"email": email, "password": password},
         )
         assert login.status_code == 200
         assert login.json()["email"] == email
@@ -75,7 +76,7 @@ def _create_role_users() -> dict[str, tuple[str, str]]:
     with SessionLocal() as db:
         for role in UserRole:
             email = f"rbac-{role.value}-{uuid4().hex}@example.com"
-            password = "A-strong-passphrase-123"
+            password = f"test-pass-{uuid4().hex}"
             db.add(
                 User(
                     id=f"user-{uuid4().hex}",
