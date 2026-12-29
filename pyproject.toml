@@ -9,7 +9,11 @@ description = "Milestone 0 foundation for ServiceOps-AI"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1.0",
+  "alembic>=1.14,<2.0",
+  "pymongo>=4.10,<5.0",
+  "psycopg[binary]>=3.2,<4.0",
   "pydantic-settings>=2.6,<3.0",
+  "sqlalchemy>=2.0,<3.0",
   "uvicorn[standard]>=0.34,<1.0",
 ]
 
@@ -25,10 +29,7 @@ ai = [
   "langchain-google-genai>=2.0,<3.0",
   "langsmith>=0.2,<1.0",
 ]
-data = [
-  "psycopg[binary]>=3.2,<4.0",
-  "pymongo>=4.10,<5.0",
-]
+data = []
 
 [tool.setuptools.packages.find]
 where = ["backend"]
@@ -36,6 +37,7 @@ where = ["backend"]
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
 pythonpath = ["backend"]
+markers = ["integration: tests requiring running PostgreSQL and MongoDB services"]
 
 [tool.ruff]
 target-version = "py312"

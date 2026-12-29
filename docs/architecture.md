@@ -1,6 +1,6 @@
 # Architecture
 
-## Milestone 0 shape
+## Milestone 1 shape
 
 ```text
 React + TypeScript + Vite + Tailwind
@@ -8,7 +8,7 @@ React + TypeScript + Vite + Tailwind
         FastAPI /api/v1
           /             \
  PostgreSQL           MongoDB
-(bookings, slots) (transcripts, JSON, decisions)
+(authoritative) (conversation artifacts)
 ```
 
 The application is intentionally a modular monolith. One FastAPI service will host the LangGraph workflow and domain APIs; PostgreSQL will remain the source of truth for transactional scheduling, while MongoDB will store conversation-oriented records. Docker Compose provides local infrastructure only.
@@ -23,5 +23,7 @@ LangGraph will own stateful orchestration and conditional routing. LangChain wil
 
 ## Data boundary
 
-PostgreSQL will hold customer appointments, technician availability and slot assignments. MongoDB will hold call transcripts, extracted detail JSON and decision logs. All Milestone 0 data is synthetic; no external calling provider is included.
+PostgreSQL holds customers, technicians, canonical time slots, repair visits, waiting-list entries, call-response history and final schedule allocations. MongoDB holds call transcripts, extracted detail JSON, decision logs and human escalation records with `schema_version`, customer/visit/run IDs and timestamps. PostgreSQL is the scheduling authority.
+
+Allocation is transactional: the scheduling service locks the slot and visit rows, then the database partial unique indexes allow only one active allocation per slot and per visit. Released allocations remain as historical rows. Mongo failures raise an explicit `MongoPersistenceError`; they are observable and retryable without changing the PostgreSQL booking transaction.
 

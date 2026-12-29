@@ -14,4 +14,3 @@ def test_health_endpoint_returns_service_status() -> None:
     assert payload["service"] == "serviceops-api"
     assert payload["environment"] == "development"
     assert "timestamp" in payload
-

@@ -1,0 +1,212 @@
+from datetime import date
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from serviceops_api.db.models import (
+    AllocationStatus,
+    CallResponse,
+    Customer,
+    FinalScheduleAllocation,
+    RepairVisit,
+    Technician,
+    TechnicianTimeSlot,
+    WaitingListEntry,
+)
+from serviceops_api.db.session import get_db, mongodb_ready, postgres_ready
+from serviceops_api.schemas import (
+    CallResponseCreate,
+    CallResponseResponse,
+    CustomerCreate,
+    CustomerResponse,
+    ScheduleAllocationResponse,
+    SlotResponse,
+    TechnicianCreate,
+    TechnicianResponse,
+    VisitResponse,
+    WaitingListResponse,
+)
+from serviceops_api.services import (
+    NotFoundError,
+    SchedulingConflictError,
+    allocate_visit,
+    cancel_visit,
+    record_call_response,
+)
+
+router = APIRouter(prefix="/api/v1")
+
+
+@router.get("/readiness", tags=["system"])
+def readiness() -> dict[str, object]:
+    postgres = postgres_ready()
+    mongodb = mongodb_ready()
+    return {"ready": postgres and mongodb, "postgres": postgres, "mongodb": mongodb}
+
+
+@router.get("/customers", response_model=list[CustomerResponse])
+def list_customers(db: Session = Depends(get_db)) -> list[Customer]:
+    return list(db.scalars(select(Customer).order_by(Customer.id)))
+
+
+@router.post("/customers", response_model=CustomerResponse, status_code=status.HTTP_201_CREATED)
+def create_customer(payload: CustomerCreate, db: Session = Depends(get_db)) -> Customer:
+    customer = Customer(**payload.model_dump())
+    db.add(customer)
+    db.commit()
+    db.refresh(customer)
+    return customer
+
+
+@router.get("/technicians", response_model=list[TechnicianResponse])
+def list_technicians(db: Session = Depends(get_db)) -> list[Technician]:
+    return list(db.scalars(select(Technician).order_by(Technician.id)))
+
+
+@router.post("/technicians", response_model=TechnicianResponse, status_code=status.HTTP_201_CREATED)
+def create_technician(payload: TechnicianCreate, db: Session = Depends(get_db)) -> Technician:
+    technician = Technician(**payload.model_dump())
+    db.add(technician)
+    db.commit()
+    db.refresh(technician)
+    return technician
+
+
+@router.get("/visits", response_model=list[VisitResponse])
+def list_visits(
+    service_date: date | None = Query(default=None), db: Session = Depends(get_db)
+) -> list[RepairVisit]:
+    query = select(RepairVisit).order_by(RepairVisit.service_date, RepairVisit.id)
+    if service_date:
+        query = query.where(RepairVisit.service_date == service_date)
+    return list(db.scalars(query))
+
+
+@router.get("/slots", response_model=list[SlotResponse])
+def list_slots(
+    service_date: date | None = Query(default=None),
+    available_only: bool = False,
+    db: Session = Depends(get_db),
+) -> list[TechnicianTimeSlot]:
+    query = select(TechnicianTimeSlot).order_by(TechnicianTimeSlot.starts_at)
+    if service_date:
+        query = query.where(TechnicianTimeSlot.service_date == service_date)
+    if available_only:
+        query = query.where(
+            TechnicianTimeSlot.status == "available",
+            ~TechnicianTimeSlot.allocation.has(
+                FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value
+            ),
+        )
+    return list(db.scalars(query))
+
+
+@router.get("/waiting-list", response_model=list[WaitingListResponse])
+def list_waiting_list(
+    service_date: date | None = Query(default=None), db: Session = Depends(get_db)
+) -> list[WaitingListEntry]:
+    query = select(WaitingListEntry).order_by(
+        WaitingListEntry.service_date, WaitingListEntry.position
+    )
+    if service_date:
+        query = query.where(WaitingListEntry.service_date == service_date)
+    return list(db.scalars(query))
+
+
+@router.get("/schedule", response_model=list[ScheduleAllocationResponse])
+def schedule_by_technician(
+    service_date: date | None = Query(default=None), db: Session = Depends(get_db)
+) -> list[ScheduleAllocationResponse]:
+    query = (
+        select(FinalScheduleAllocation, TechnicianTimeSlot)
+        .join(TechnicianTimeSlot, FinalScheduleAllocation.slot_id == TechnicianTimeSlot.id)
+        .where(FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value)
+        .order_by(TechnicianTimeSlot.technician_id, TechnicianTimeSlot.starts_at)
+    )
+    if service_date:
+        query = query.where(TechnicianTimeSlot.service_date == service_date)
+    return [
+        ScheduleAllocationResponse(
+            allocation_id=allocation.id,
+            visit_id=allocation.visit_id,
+            slot_id=slot.id,
+            technician_id=slot.technician_id,
+            starts_at=slot.starts_at,
+            ends_at=slot.ends_at,
+            status=allocation.status,
+        )
+        for allocation, slot in db.execute(query)
+    ]
+
+
+@router.post("/visits/{visit_id}/allocate/{slot_id}", response_model=ScheduleAllocationResponse)
+def allocate(
+    visit_id: str, slot_id: str, db: Session = Depends(get_db)
+) -> ScheduleAllocationResponse:
+    try:
+        allocation = allocate_visit(db, visit_id=visit_id, slot_id=slot_id)
+        db.commit()
+        db.refresh(allocation)
+        slot = db.get(TechnicianTimeSlot, slot_id)
+        assert slot is not None
+        return ScheduleAllocationResponse(
+            allocation_id=allocation.id,
+            visit_id=visit_id,
+            slot_id=slot_id,
+            technician_id=slot.technician_id,
+            starts_at=slot.starts_at,
+            ends_at=slot.ends_at,
+            status=allocation.status,
+        )
+    except (NotFoundError, SchedulingConflictError) as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT
+            if isinstance(exc, SchedulingConflictError)
+            else 404,
+            detail=str(exc),
+        ) from exc
+
+
+@router.post("/visits/{visit_id}/cancel", response_model=VisitResponse)
+def cancel(
+    visit_id: str, reason: str = "customer_cancelled", db: Session = Depends(get_db)
+) -> RepairVisit:
+    try:
+        visit = cancel_visit(db, visit_id=visit_id, reason=reason)
+        db.commit()
+        db.refresh(visit)
+        return visit
+    except NotFoundError as exc:
+        db.rollback()
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.get("/visits/{visit_id}/call-responses", response_model=list[CallResponseResponse])
+def list_call_responses(visit_id: str, db: Session = Depends(get_db)) -> list[CallResponse]:
+    return list(
+        db.scalars(
+            select(CallResponse)
+            .where(CallResponse.visit_id == visit_id)
+            .order_by(CallResponse.recorded_at)
+        )
+    )
+
+
+@router.post(
+    "/visits/{visit_id}/call-responses",
+    response_model=CallResponseResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_call_response(
+    visit_id: str, payload: CallResponseCreate, db: Session = Depends(get_db)
+) -> CallResponse:
+    try:
+        response = record_call_response(db, visit_id=visit_id, payload=payload.model_dump())
+        db.commit()
+        db.refresh(response)
+        return response
+    except NotFoundError as exc:
+        db.rollback()
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
