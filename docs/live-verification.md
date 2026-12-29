@@ -14,3 +14,19 @@ Verified trace links:
 - [Controlled failed model trace](https://smith.langchain.com/o/b3d1067e-b449-4792-a27d-96fea6a27c9a/projects/p/be97c21d-ae1d-4e1b-a720-f747d37997f9/r/01a2c305-8249-7782-91ba-97579ad29962?poll=true) — expected `NotFound` for an intentionally invalid model, 2.369 seconds, no tokens billed.
 
 The successful API calls demonstrate operational quota eligibility for this bounded project access. The Google API does not expose an account billing-tier field through the model-list or generation response used here, so this is not a claim about the account’s billing configuration. No bulk benchmarking or unbounded generation was performed.
+
+## Milestone 6B post-upgrade smoke
+
+After dependency modernization, a bounded live run again executed
+`gemini-3.5-flash-lite` for English, Hindi and mixed Hinglish extraction. The
+observed latencies were 5.720s, 6.477s and 6.070s; all three returned
+validated appliance, landmark and time fields. A grounded inspection-charge
+query retrieved `faq-inspection-001` and preserved the diagnosis/parts
+qualification. A Hindi payment query retrieved `faq-payment-001` and returned
+the supported payment methods.
+
+A separate controlled call using the intentionally invalid model name
+`gemini-model-does-not-exist` failed with `GoogleModelNotFoundError` and was
+handled as `ModelProviderError`. No credentials or customer PII were printed.
+The genuine LangSmith trace links above remain the hosted evidence; local
+execution history is not represented as a hosted trace.

@@ -27,6 +27,17 @@ class SecurityMiddleware(BaseHTTPMiddleware):
     def __init__(self, app):
         super().__init__(app)
         self.requests: dict[str, deque[float]] = defaultdict(deque)
+        self.redis = None
+        if settings.redis_url:
+            try:
+                from redis import Redis
+
+                self.redis = Redis.from_url(settings.redis_url, decode_responses=True)
+                self.redis.ping()
+            except Exception:
+                if settings.app_env == "production":
+                    raise RuntimeError("Configured REDIS_URL is unavailable in production")
+                self.redis = None
 
     async def dispatch(self, request, call_next):
         request_id = request.headers.get("X-Request-ID") or f"req-{uuid4().hex}"
@@ -40,17 +51,29 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             )
         key = f"{request.client.host if request.client else 'unknown'}:{request.url.path}"
         now = monotonic()
-        bucket = self.requests[key]
-        while bucket and bucket[0] < now - 60:
-            bucket.popleft()
         limit = 10 if request.url.path.endswith("/login") else 120
-        if len(bucket) >= limit:
-            return JSONResponse(
-                {"detail": "Too many requests", "request_id": request_id},
-                status_code=429,
-                headers={"Retry-After": "60", "X-Request-ID": request_id},
-            )
-        bucket.append(now)
+        if self.redis:
+            redis_key = f"serviceops:ratelimit:{key}"
+            count = int(self.redis.incr(redis_key))
+            if count == 1:
+                self.redis.expire(redis_key, 60)
+            if count > limit:
+                return JSONResponse(
+                    {"detail": "Too many requests", "request_id": request_id},
+                    status_code=429,
+                    headers={"Retry-After": "60", "X-Request-ID": request_id},
+                )
+        else:
+            bucket = self.requests[key]
+            while bucket and bucket[0] < now - 60:
+                bucket.popleft()
+            if len(bucket) >= limit:
+                return JSONResponse(
+                    {"detail": "Too many requests", "request_id": request_id},
+                    status_code=429,
+                    headers={"Retry-After": "60", "X-Request-ID": request_id},
+                )
+            bucket.append(now)
         try:
             response = await call_next(request)
         except Exception:

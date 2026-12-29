@@ -3,13 +3,13 @@ from datetime import date, datetime, timedelta
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     app_env: str = "development"
-    api_host: str = "0.0.0.0"
+    api_host: str = "127.0.0.1"
     api_port: int = 8000
     database_url: str = (
         "postgresql+psycopg://serviceops:serviceops_dev_only@localhost:5432/serviceops"
@@ -36,6 +36,7 @@ class Settings(BaseSettings):
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ]
+    redis_url: str | None = None
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -57,6 +58,12 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return [item.strip() for item in value.split(",") if item.strip()]
         return value
+
+    @model_validator(mode="after")
+    def production_must_be_secure(self) -> "Settings":
+        if self.app_env == "production" and not self.security_enforced:
+            raise ValueError("SECURITY_ENFORCED=true is required when APP_ENV=production")
+        return self
 
     def resolved_target_service_date(self) -> date:
         if self.target_service_date:

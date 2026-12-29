@@ -94,6 +94,15 @@ limiting, security headers and correlation IDs. The first registered user is an
 administrator; later registrations begin as read-only analysts. The default
 development setting remains off so the original deterministic dashboard can be
 reviewed without an account; it is not a production deployment configuration.
+For distributed login throttling, start the optional Redis profile with
+`docker compose -f infra/docker-compose.yml --profile security up -d redis` and
+set `REDIS_URL=redis://localhost:6379/0`.
+
+Milestone 6B adds the pinned [requirements.lock](requirements.lock), fresh
+Python 3.12 audit verification, Bandit, pip-audit, npm audit, gitleaks and SBOM
+checks in GitHub Actions. See [docs/dependencies.md](docs/dependencies.md) and
+[docs/security.md](docs/security.md) for the advisory inventory, threat model
+and explicit remaining limits.
 
 PostgreSQL is used for customers, technicians, canonical time slots, visits, call-response history and final allocations because these records require foreign keys, constraints and transactions. MongoDB is used for transcripts, extracted details, decision logs and human escalation records because these documents are append-oriented, schema-versioned conversation artifacts. PostgreSQL remains the authoritative scheduling source.
 

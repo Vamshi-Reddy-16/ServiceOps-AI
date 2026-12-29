@@ -84,3 +84,13 @@
 - [x] Existing synthetic operations dashboard remains available in local demo mode and preserves M5 scenarios.
 - [ ] Production deployment, external identity provider integration and full browser role matrix remain portfolio extensions outside the internship assignment.
 
+## Milestone 6B — security remediation and dependency modernization
+
+- [x] Upgraded LangChain/LangGraph/LangSmith/Google GenAI and pytest to patched compatible releases.
+- [x] Added reproducible `requirements.lock` and fresh Python 3.12 installation verification.
+- [x] Added fail-closed production configuration and optional Redis-backed rate limiting.
+- [x] Added five-role protected-endpoint, mutation, role-manipulation and session-ownership tests.
+- [x] Added GitHub Actions gates for pip-audit, Bandit, npm audit, Ruff, tests, builds, gitleaks and SBOM generation.
+- [x] Added Dependabot configuration and security threat-model documentation.
+- [x] Re-ran bounded live Gemini English/Hindi/Hinglish extraction, grounded RAG and controlled provider failure after upgrades.
+

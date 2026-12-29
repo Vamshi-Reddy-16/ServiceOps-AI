@@ -17,21 +17,22 @@ dependencies = [
   "uvicorn[standard]>=0.34,<1.0",
   "argon2-cffi>=23.1,<26.0",
   "slowapi>=0.1.9,<1.0",
+  "redis>=5.2,<7.0",
   "email-validator>=2.2,<3.0",
 ]
 
 [project.optional-dependencies]
 dev = [
   "httpx>=0.28,<1.0",
-  "pytest>=8.0,<9.0",
+  "pytest>=9.0.3,<10.0",
   "ruff>=0.9,<1.0",
 ]
 ai = [
-  "langchain>=0.3,<1.0",
-  "langchain-core>=0.3,<1.0",
-  "langgraph>=0.2,<1.0",
-  "langchain-google-genai>=2.0,<3.0",
-  "langsmith>=0.2,<1.0",
+  "langchain>=1.3.9,<2.0",
+  "langchain-core>=1.2.22,<2.0",
+  "langgraph>=1.0.10,<2.0",
+  "langchain-google-genai>=4.6.1,<5.0",
+  "langsmith>=0.18.4,<1.0",
   "tenacity>=9.0,<10.0",
 ]
 data = []
