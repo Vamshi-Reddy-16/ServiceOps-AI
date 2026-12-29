@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from threading import Barrier
 from uuid import uuid4
 
@@ -7,7 +8,6 @@ from fastapi.testclient import TestClient
 from sqlalchemy import delete, func, select
 
 import serviceops_api.db.mongo as mongo_module
-from serviceops_api.config import settings
 from serviceops_api.db.models import (
     CallResponse,
     Customer,
@@ -28,12 +28,13 @@ from serviceops_api.seed import seed
 from serviceops_api.services import SchedulingConflictError, allocate_visit, cancel_visit
 
 pytestmark = pytest.mark.integration
+TEST_DATE = date(2026, 12, 31)
 
 
 def test_real_databases_are_ready_and_seed_counts_are_exact() -> None:
     assert postgres_ready() is True
     assert mongodb_ready() is True
-    service_date = settings.resolved_target_service_date()
+    service_date = TEST_DATE
     seed(service_date)
     seed(service_date)
     with SessionLocal() as db:
@@ -65,6 +66,8 @@ def test_real_databases_are_ready_and_seed_counts_are_exact() -> None:
             db.scalar(
                 select(func.count())
                 .select_from(FinalScheduleAllocation)
+                .join(RepairVisit, FinalScheduleAllocation.visit_id == RepairVisit.id)
+                .where(RepairVisit.service_date == service_date)
                 .where(FinalScheduleAllocation.status == "active")
             )
             == 10
@@ -72,18 +75,23 @@ def test_real_databases_are_ready_and_seed_counts_are_exact() -> None:
 
 
 def test_seed_is_idempotent_and_call_history_keeps_invalid_and_unanswered() -> None:
-    service_date = settings.resolved_target_service_date()
+    service_date = TEST_DATE
     seed(service_date)
     with SessionLocal() as db:
         responses = db.scalars(
-            select(CallResponse).where(CallResponse.id.like("call-fixture-%"))
+            select(CallResponse).where(CallResponse.id.like("call-fixture-20261231-%"))
         ).all()
         assert {response.outcome for response in responses} >= {
             "confirmed",
             "invalid",
             "unanswered",
         }
-        assert db.scalar(select(func.count()).select_from(Customer)) == 14
+        assert (
+            db.scalar(
+                select(func.count()).select_from(Customer).where(Customer.id.like("sim-20261231-%"))
+            )
+            == 14
+        )
 
 
 def test_database_constraint_and_concurrent_allocation_allow_only_one_winner() -> None:
@@ -94,21 +102,21 @@ def test_database_constraint_and_concurrent_allocation_allow_only_one_winner() -
                 Customer(
                     id=f"test-cust-a-{suffix}",
                     full_name="Synthetic Test A",
-                    phone=f"+919700{suffix[:6]}",
+                    phone=f"mock-test-a-{suffix}",
                     address="Test address",
                     landmark="Test landmark",
                 ),
                 Customer(
                     id=f"test-cust-b-{suffix}",
                     full_name="Synthetic Test B",
-                    phone=f"+919701{suffix[:6]}",
+                    phone=f"mock-test-b-{suffix}",
                     address="Test address",
                     landmark="Test landmark",
                 ),
                 RepairVisit(
                     id=f"test-visit-a-{suffix}",
                     customer_id=f"test-cust-a-{suffix}",
-                    service_date=settings.resolved_target_service_date(),
+                    service_date=TEST_DATE,
                     appliance_type="Refrigerator",
                     appliance_problem="Test",
                     preferred_language="en",
@@ -116,7 +124,7 @@ def test_database_constraint_and_concurrent_allocation_allow_only_one_winner() -
                 RepairVisit(
                     id=f"test-visit-b-{suffix}",
                     customer_id=f"test-cust-b-{suffix}",
-                    service_date=settings.resolved_target_service_date(),
+                    service_date=TEST_DATE,
                     appliance_type="Refrigerator",
                     appliance_problem="Test",
                     preferred_language="en",
@@ -129,7 +137,7 @@ def test_database_constraint_and_concurrent_allocation_allow_only_one_winner() -
         with SessionLocal() as db:
             barrier.wait()
             try:
-                allocate_visit(db, visit_id=visit_id, slot_id="slot-03-03")
+                allocate_visit(db, visit_id=visit_id, slot_id="sim-20261231-slot-03-03")
                 db.commit()
                 return "won"
             except SchedulingConflictError:
@@ -151,26 +159,26 @@ def test_database_constraint_and_concurrent_allocation_allow_only_one_winner() -
 
 def test_cancellation_releases_slot_and_preserves_allocation_history() -> None:
     with SessionLocal() as db:
-        cancel_visit(db, visit_id="visit-001", reason="integration-test")
+        cancel_visit(db, visit_id="sim-20261231-visit-001", reason="integration-test")
         db.commit()
         active = db.scalar(
             select(FinalScheduleAllocation).where(
-                FinalScheduleAllocation.visit_id == "visit-001",
+                FinalScheduleAllocation.visit_id == "sim-20261231-visit-001",
                 FinalScheduleAllocation.status == "active",
             )
         )
         released = db.scalar(
             select(FinalScheduleAllocation).where(
-                FinalScheduleAllocation.visit_id == "visit-001",
+                FinalScheduleAllocation.visit_id == "sim-20261231-visit-001",
                 FinalScheduleAllocation.status == "released",
             )
         )
         assert active is None
         assert released is not None
-        visit = db.get(RepairVisit, "visit-001")
+        visit = db.get(RepairVisit, "sim-20261231-visit-001")
         assert visit is not None
         visit.status = "scheduled"
-        allocate_visit(db, visit_id="visit-001", slot_id="slot-01-01")
+        allocate_visit(db, visit_id="sim-20261231-visit-001", slot_id="sim-20261231-slot-01-01")
         db.commit()
 
 
@@ -224,5 +232,7 @@ def test_api_readiness_and_validation() -> None:
         readiness = client.get("/api/v1/readiness")
         assert readiness.status_code == 200
         assert readiness.json() == {"ready": True, "postgres": True, "mongodb": True}
-        invalid = client.post("/api/v1/visits/visit-001/call-responses", json={"response_key": ""})
+        invalid = client.post(
+            "/api/v1/visits/sim-20261231-visit-001/call-responses", json={"response_key": ""}
+        )
         assert invalid.status_code == 422

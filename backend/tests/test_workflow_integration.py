@@ -1,0 +1,181 @@
+from datetime import date
+from uuid import uuid4
+
+import pytest
+from sqlalchemy import func, select
+
+from serviceops_api.db.models import (
+    CallResponse,
+    FinalScheduleAllocation,
+    WaitingListEntry,
+)
+from serviceops_api.db.mongo import mongo_database
+from serviceops_api.db.session import SessionLocal, mongodb_ready, postgres_ready
+from serviceops_api.seed import seed
+from serviceops_api.workflow.graph import compiled_graph
+from serviceops_api.workflow.simulation import run_full_day, start_interaction
+
+pytestmark = pytest.mark.integration
+SCENARIO_DATE = date(2027, 1, 1)
+PREFIX = SCENARIO_DATE.strftime("%Y%m%d")
+
+
+@pytest.fixture(scope="module", autouse=True)
+def seed_scenario_date() -> None:
+    assert postgres_ready() and mongodb_ready()
+    seed(SCENARIO_DATE)
+
+
+def identifiers(index: int) -> tuple[str, str]:
+    return f"sim-{PREFIX}-cust-{index:03d}", f"sim-{PREFIX}-visit-{index:03d}"
+
+
+def run_case(
+    index: int,
+    responses: list[str | None],
+    *,
+    waiting_acceptance: bool = False,
+    language: str = "en",
+):
+    customer_id, visit_id = identifiers(index)
+    return start_interaction(
+        customer_id=customer_id,
+        visit_id=visit_id,
+        service_date=SCENARIO_DATE,
+        preferred_language=language,
+        responses=responses,
+        waiting_acceptance=waiting_acceptance,
+    )
+
+
+def test_compiled_graph_has_real_agent_nodes_and_conditional_execution() -> None:
+    assert {"calling_agent", "detail_agent", "decision_agent", "human_handoff"}.issubset(
+        compiled_graph.nodes
+    )
+    state = run_case(1, ["1"])
+    assert [item["node"] for item in state["execution_history"]] == [
+        "calling_agent",
+        "decision_agent",
+    ]
+    assert state["decision"] == "confirmed"
+
+
+def test_eight_assignment_scenarios_have_expected_routes_and_messages() -> None:
+    cases = [
+        (1, ["7", "7", "7"], "escalated_to_human", "human_handoff"),
+        (2, [None, None], "escalated_to_human", "human_handoff"),
+        (3, ["1", "I will not be home tomorrow"], "escalated_to_human", "human_handoff"),
+        (
+            4,
+            ["3", "I may be available sometime after lunch"],
+            "escalated_to_human",
+            "human_handoff",
+        ),
+        (5, ["3", "11:00"], "escalated_to_human", "human_handoff"),
+        (6, ["3", "There is a burning smell"], "escalated_to_human", "human_handoff"),
+        (7, ["3", "How much will the repair cost?"], "escalated_to_human", "human_handoff"),
+        (8, ["do not call"], "do_not_call", "calling_agent"),
+    ]
+    results = [run_case(index, responses) for index, responses, _, _ in cases]
+    for result, (_, _, expected_decision, expected_node) in zip(results, cases, strict=True):
+        assert result["decision"] == expected_decision
+        assert result["execution_history"][-1]["node"] == expected_node
+    assert "stop using the appliance" in results[5]["customer_message"]
+    assert results[7]["do_not_call"] is True
+
+
+def test_hindi_prompt_and_mixed_language_detail_are_supported() -> None:
+    customer_id, visit_id = identifiers(9)
+    waiting = start_interaction(
+        customer_id=customer_id,
+        visit_id=visit_id,
+        service_date=SCENARIO_DATE,
+        preferred_language="hi",
+        responses=[],
+    )
+    assert "कल की विज़िट" in waiting["customer_message"]
+    result = run_case(
+        9, ["3", "fridge ka cooling नहीं हो रहा, landmark Metro station"], language="hi"
+    )
+    assert result["extracted_details"]["source_language"] == "mixed"
+
+
+def test_cancellation_promotes_one_waiting_customer_atomically() -> None:
+    before = None
+    with SessionLocal() as db:
+        before = db.scalar(
+            select(func.count())
+            .select_from(FinalScheduleAllocation)
+            .where(FinalScheduleAllocation.status == "active")
+        )
+    result = run_case(10, ["2"], waiting_acceptance=True)
+    assert result["decision"] == "cancelled"
+    with SessionLocal() as db:
+        promoted = db.scalar(
+            select(func.count())
+            .select_from(WaitingListEntry)
+            .where(
+                WaitingListEntry.service_date == SCENARIO_DATE,
+                WaitingListEntry.status == "promoted",
+            )
+        )
+        after = db.scalar(
+            select(func.count())
+            .select_from(FinalScheduleAllocation)
+            .where(FinalScheduleAllocation.status == "active")
+        )
+        assert promoted == 1
+        assert after == before
+
+
+def test_duplicate_run_request_is_idempotent_for_call_response_and_allocation() -> None:
+    run_id = f"duplicate-{uuid4().hex}"
+    customer_id, visit_id = identifiers(1)
+    first = start_interaction(
+        customer_id=customer_id,
+        visit_id=visit_id,
+        service_date=SCENARIO_DATE,
+        preferred_language="en",
+        responses=["1"],
+        run_id=run_id,
+    )
+    second = start_interaction(
+        customer_id=customer_id,
+        visit_id=visit_id,
+        service_date=SCENARIO_DATE,
+        preferred_language="en",
+        responses=["1"],
+        run_id=run_id,
+    )
+    assert first["decision"] == second["decision"] == "confirmed"
+    with SessionLocal() as db:
+        assert (
+            db.scalar(
+                select(func.count()).select_from(CallResponse).where(CallResponse.run_id == run_id)
+            )
+            == 1
+        )
+        assert (
+            db.scalar(
+                select(func.count())
+                .select_from(FinalScheduleAllocation)
+                .where(
+                    FinalScheduleAllocation.visit_id == visit_id,
+                    FinalScheduleAllocation.status == "active",
+                )
+            )
+            == 1
+        )
+
+
+def test_full_day_simulation_returns_ten_correlated_runs() -> None:
+    results = run_full_day(SCENARIO_DATE)
+    assert len(results) == 10
+    assert len({result["run_id"] for result in results}) == 10
+    assert all(result["execution_history"] for result in results)
+    assert (
+        mongo_database.workflow_runs.count_documents(
+            {"run_id": {"$in": [result["run_id"] for result in results]}}
+        )
+        == 10
+    )

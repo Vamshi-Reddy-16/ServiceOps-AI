@@ -14,6 +14,7 @@ from serviceops_api.db.models import (
     TechnicianTimeSlot,
     WaitingListEntry,
 )
+from serviceops_api.db.mongo import find_decision_logs, find_human_escalations, get_workflow_state
 from serviceops_api.db.session import get_db, mongodb_ready, postgres_ready
 from serviceops_api.schemas import (
     CallResponseCreate,
@@ -34,6 +35,12 @@ from serviceops_api.services import (
     cancel_visit,
     record_call_response,
 )
+from serviceops_api.simulation_schemas import (
+    InteractionResponseRequest,
+    InteractionStartRequest,
+    WorkflowStateResponse,
+)
+from serviceops_api.workflow.simulation import append_response, run_full_day, start_interaction
 
 router = APIRouter(prefix="/api/v1")
 
@@ -210,3 +217,71 @@ def create_call_response(
     except NotFoundError as exc:
         db.rollback()
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.post(
+    "/interactions",
+    response_model=WorkflowStateResponse,
+    status_code=status.HTTP_201_CREATED,
+    tags=["simulation"],
+)
+def start_simulated_interaction(payload: InteractionStartRequest) -> WorkflowStateResponse:
+    try:
+        state = start_interaction(**payload.model_dump())
+        return WorkflowStateResponse(**state)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.post(
+    "/interactions/{run_id}/responses", response_model=WorkflowStateResponse, tags=["simulation"]
+)
+def submit_simulated_response(
+    run_id: str, payload: InteractionResponseRequest
+) -> WorkflowStateResponse:
+    state = get_workflow_state(run_id)
+    if state is None:
+        raise HTTPException(status_code=404, detail="interaction run not found")
+    return WorkflowStateResponse(**append_response(state, payload.response))
+
+
+@router.get("/interactions/{run_id}", response_model=WorkflowStateResponse, tags=["simulation"])
+def get_simulated_interaction(run_id: str) -> WorkflowStateResponse:
+    state = get_workflow_state(run_id)
+    if state is None:
+        raise HTTPException(status_code=404, detail="interaction run not found")
+    return WorkflowStateResponse(**state)
+
+
+@router.post(
+    "/simulations/complete", response_model=list[WorkflowStateResponse], tags=["simulation"]
+)
+def complete_scripted_simulation(payload: InteractionStartRequest) -> list[WorkflowStateResponse]:
+    return [WorkflowStateResponse(**start_interaction(**payload.model_dump()))]
+
+
+@router.get("/interactions/{run_id}/history", tags=["simulation"])
+def get_execution_history(run_id: str) -> list[dict[str, object]]:
+    state = get_workflow_state(run_id)
+    if state is None:
+        raise HTTPException(status_code=404, detail="interaction run not found")
+    return state.get("execution_history", [])
+
+
+@router.get("/decision-logs", tags=["simulation"])
+def get_decision_logs(run_id: str | None = None) -> list[dict[str, object]]:
+    return find_decision_logs(run_id=run_id)
+
+
+@router.get("/human-escalations", tags=["simulation"])
+def get_human_escalations() -> list[dict[str, object]]:
+    return find_human_escalations()
+
+
+@router.post(
+    "/simulations/full-day", response_model=list[WorkflowStateResponse], tags=["simulation"]
+)
+def full_day_simulation(
+    service_date: date | None = Query(default=None),
+) -> list[WorkflowStateResponse]:
+    return [WorkflowStateResponse(**state) for state in run_full_day(service_date)]

@@ -30,6 +30,8 @@ class Customer(Base):
     preferred_language: Mapped[str] = mapped_column(String(10), nullable=False, default="en")
     address: Mapped[str] = mapped_column(Text, nullable=False)
     landmark: Mapped[str] = mapped_column(String(160), nullable=False)
+    do_not_call: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    do_not_call_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
@@ -142,7 +144,10 @@ class WaitingListEntry(Base):
 
 class CallResponse(Base):
     __tablename__ = "call_responses"
-    __table_args__ = (Index("ix_call_responses_visit_created", "visit_id", "recorded_at"),)
+    __table_args__ = (
+        Index("ix_call_responses_visit_created", "visit_id", "recorded_at"),
+        UniqueConstraint("run_id", "response_index", name="uq_call_response_run_index"),
+    )
 
     id: Mapped[str] = mapped_column(String(40), primary_key=True)
     visit_id: Mapped[str] = mapped_column(
@@ -152,6 +157,8 @@ class CallResponse(Base):
     outcome: Mapped[str] = mapped_column(String(30), nullable=False)
     raw_input: Mapped[str | None] = mapped_column(Text)
     notes: Mapped[str | None] = mapped_column(Text)
+    run_id: Mapped[str | None] = mapped_column(String(80))
+    response_index: Mapped[int | None] = mapped_column(Integer)
     recorded_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

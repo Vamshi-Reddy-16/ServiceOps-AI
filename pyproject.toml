@@ -25,6 +25,7 @@ dev = [
 ]
 ai = [
   "langchain>=0.3,<1.0",
+  "langchain-core>=0.3,<1.0",
   "langgraph>=0.2,<1.0",
   "langchain-google-genai>=2.0,<3.0",
   "langsmith>=0.2,<1.0",
@@ -46,4 +47,5 @@ src = ["backend"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
 

@@ -4,7 +4,7 @@ import argparse
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from serviceops_api.config import settings
 from serviceops_api.db.models import (
@@ -20,9 +20,9 @@ from serviceops_api.db.session import SessionLocal
 from serviceops_api.services import allocate_visit
 
 TECHNICIANS = [
-    ("tech-001", "Arjun Rao", "+919900000001", "West Hyderabad"),
-    ("tech-002", "Meera Nair", "+919900000002", "Central Hyderabad"),
-    ("tech-003", "Imran Khan", "+919900000003", "East Hyderabad"),
+    ("tech-001", "Arjun Rao", "West Hyderabad"),
+    ("tech-002", "Meera Nair", "Central Hyderabad"),
+    ("tech-003", "Imran Khan", "East Hyderabad"),
 ]
 APPLIANCES = [
     ("Refrigerator", "Cooling is inconsistent"),
@@ -32,12 +32,12 @@ APPLIANCES = [
 ]
 
 
-def _customer(index: int, waiting: bool = False) -> Customer:
+def _customer(index: int, prefix: str) -> Customer:
     language = "hi" if index % 3 == 0 else "en"
     return Customer(
-        id=f"cust-{index:03d}",
+        id=f"sim-{prefix}-cust-{index:03d}",
         full_name=f"Synthetic Customer {index:02d}",
-        phone=f"+91980000{index:04d}",
+        phone=f"mock-customer-{prefix}-{index:03d}",
         preferred_language=language,
         address=f"{100 + index}, Synthetic Residency, Hyderabad",
         landmark=("Hitech City Metro" if index % 2 else "Secunderabad Clock Tower"),
@@ -45,22 +45,46 @@ def _customer(index: int, waiting: bool = False) -> Customer:
 
 
 def seed(service_date) -> dict[str, int]:
+    prefix = service_date.strftime("%Y%m%d")
     tz = ZoneInfo(settings.service_timezone)
     with SessionLocal.begin() as db:
+        legacy_count = db.scalar(
+            select(func.count())
+            .select_from(RepairVisit)
+            .where(RepairVisit.service_date == service_date, RepairVisit.id.like("visit-%"))
+        )
+        if legacy_count and legacy_count >= 10:
+            for customer in db.scalars(select(Customer).where(Customer.phone.like("+%"))):
+                customer.phone = f"mock-cust-{customer.id}"[:30]
+            for technician in db.scalars(select(Technician).where(Technician.phone.like("+%"))):
+                technician.phone = f"mock-tech-{technician.id}"[:30]
+            return {
+                "dataset": "legacy-milestone-1-untouched",
+                "prefix": "legacy",
+                "customers": 14,
+                "technicians": 3,
+                "slots": 12,
+                "visits": 10,
+                "waiting_list": 4,
+                "call_responses": 3,
+            }
         technicians = []
-        for technician_id, name, phone, area in TECHNICIANS:
+        for technician_id, name, area in TECHNICIANS:
             technician = db.get(Technician, technician_id)
             if technician is None:
                 technician = Technician(
-                    id=technician_id, full_name=name, phone=phone, service_area=area
+                    id=technician_id,
+                    full_name=name,
+                    phone=f"mock-technician-{technician_id}",
+                    service_area=area,
                 )
                 db.add(technician)
             technicians.append(technician)
         customers = []
         for index in range(1, 15):
-            customer = db.get(Customer, f"cust-{index:03d}")
+            customer = db.get(Customer, f"sim-{prefix}-cust-{index:03d}")
             if customer is None:
-                customer = _customer(index)
+                customer = _customer(index, prefix)
                 db.add(customer)
             customers.append(customer)
         db.flush()
@@ -69,7 +93,7 @@ def seed(service_date) -> dict[str, int]:
         for technician_index, technician in enumerate(technicians):
             for slot_index in range(4):
                 start = datetime.combine(service_date, time(9 + slot_index * 2), tzinfo=tz)
-                slot_id = f"slot-{technician_index + 1:02d}-{slot_index + 1:02d}"
+                slot_id = f"sim-{prefix}-slot-{technician_index + 1:02d}-{slot_index + 1:02d}"
                 slot = db.get(TechnicianTimeSlot, slot_id)
                 if slot is None:
                     slot = TechnicianTimeSlot(
@@ -85,11 +109,11 @@ def seed(service_date) -> dict[str, int]:
 
         visits = []
         for index in range(1, 11):
-            visit = db.get(RepairVisit, f"visit-{index:03d}")
+            visit = db.get(RepairVisit, f"sim-{prefix}-visit-{index:03d}")
             appliance, problem = APPLIANCES[(index - 1) % len(APPLIANCES)]
             if visit is None:
                 visit = RepairVisit(
-                    id=f"visit-{index:03d}",
+                    id=f"sim-{prefix}-visit-{index:03d}",
                     customer_id=customers[index - 1].id,
                     service_date=service_date,
                     appliance_type=appliance,
@@ -110,7 +134,7 @@ def seed(service_date) -> dict[str, int]:
                 allocate_visit(db, visit_id=visit.id, slot_id=slot.id)
 
         for index in range(11, 15):
-            waiting_id = f"wait-{index - 10:03d}"
+            waiting_id = f"sim-{prefix}-wait-{index - 10:03d}"
             if db.get(WaitingListEntry, waiting_id) is None:
                 appliance, problem = APPLIANCES[(index - 1) % len(APPLIANCES)]
                 db.add(
@@ -126,9 +150,9 @@ def seed(service_date) -> dict[str, int]:
                 )
 
         call_fixtures = [
-            ("visit-001", "confirmed", "1", "English confirmation fixture"),
-            ("visit-002", "invalid", "9", "Invalid key fixture"),
-            ("visit-003", "unanswered", None, "No response after retry policy"),
+            (f"sim-{prefix}-visit-001", "confirmed", "1", "English confirmation fixture"),
+            (f"sim-{prefix}-visit-002", "invalid", "9", "Invalid key fixture"),
+            (f"sim-{prefix}-visit-003", "unanswered", None, "No response after retry policy"),
         ]
         for visit_id, outcome, raw_input, notes in call_fixtures:
             if (
@@ -141,7 +165,7 @@ def seed(service_date) -> dict[str, int]:
             ):
                 db.add(
                     CallResponse(
-                        id=f"call-fixture-{visit_id[-3:]}",
+                        id=f"call-fixture-{prefix}-{visit_id[-3:]}",
                         visit_id=visit_id,
                         response_key=raw_input or "unanswered",
                         outcome=outcome,
@@ -150,6 +174,7 @@ def seed(service_date) -> dict[str, int]:
                     )
                 )
     return {
+        "prefix": prefix,
         "customers": 14,
         "technicians": 3,
         "slots": 12,

@@ -92,3 +92,38 @@ def find_human_escalations(*, status: str = "open", limit: int = 100) -> list[di
         )
     except PyMongoError as exc:
         raise MongoPersistenceError("MongoDB escalation query failed") from exc
+
+
+def save_workflow_state(state: dict[str, Any]) -> None:
+    try:
+        mongo_database.workflow_runs.update_one(
+            {"run_id": state["run_id"]},
+            {"$set": {**state, "updated_at": datetime.now(UTC), "schema_version": 1}},
+            upsert=True,
+        )
+    except PyMongoError as exc:
+        raise MongoPersistenceError("MongoDB workflow state write failed") from exc
+
+
+def get_workflow_state(run_id: str) -> dict[str, Any] | None:
+    try:
+        return mongo_database.workflow_runs.find_one({"run_id": run_id}, {"_id": 0})
+    except PyMongoError as exc:
+        raise MongoPersistenceError("MongoDB workflow state read failed") from exc
+
+
+def list_workflow_history(run_id: str) -> list[dict[str, Any]]:
+    state = get_workflow_state(run_id)
+    return list(state.get("execution_history", [])) if state else []
+
+
+def find_decision_logs(*, run_id: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
+    query = {"run_id": run_id} if run_id else {}
+    try:
+        return list(
+            mongo_database.agent_decision_logs.find(query, {"_id": 0})
+            .sort("created_at", -1)
+            .limit(limit)
+        )
+    except PyMongoError as exc:
+        raise MongoPersistenceError("MongoDB decision log query failed") from exc

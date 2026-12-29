@@ -6,7 +6,6 @@ from pydantic import BaseModel
 
 from serviceops_api.api import router
 from serviceops_api.config import settings
-from serviceops_api.db.session import close_database_clients
 
 
 class HealthResponse(BaseModel):
@@ -19,7 +18,6 @@ class HealthResponse(BaseModel):
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     yield
-    close_database_clients()
 
 
 app = FastAPI(

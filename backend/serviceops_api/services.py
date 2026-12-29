@@ -8,10 +8,12 @@ from sqlalchemy.orm import Session
 from serviceops_api.db.models import (
     AllocationStatus,
     CallResponse,
+    Customer,
     FinalScheduleAllocation,
     RepairVisit,
     TechnicianTimeSlot,
     VisitStatus,
+    WaitingListEntry,
 )
 
 
@@ -91,11 +93,137 @@ def cancel_visit(db: Session, *, visit_id: str, reason: str) -> RepairVisit:
 
 
 def record_call_response(
-    db: Session, *, visit_id: str, payload: dict[str, str | None]
+    db: Session,
+    *,
+    visit_id: str,
+    payload: dict[str, str | None],
+    run_id: str | None = None,
+    response_index: int | None = None,
 ) -> CallResponse:
     if db.get(RepairVisit, visit_id) is None:
         raise NotFoundError("repair visit not found")
-    response = CallResponse(id=f"call-{uuid4().hex[:12]}", visit_id=visit_id, **payload)
+    if run_id is not None and response_index is not None:
+        existing = db.execute(
+            select(CallResponse).where(
+                CallResponse.run_id == run_id, CallResponse.response_index == response_index
+            )
+        ).scalar_one_or_none()
+        if existing:
+            return existing
+    response_id = (
+        f"call-{run_id[:24]}-{response_index}"
+        if run_id is not None and response_index is not None
+        else f"call-{uuid4().hex[:12]}"
+    )
+    response = CallResponse(
+        id=response_id[:40],
+        visit_id=visit_id,
+        run_id=run_id,
+        response_index=response_index,
+        **payload,
+    )
     db.add(response)
     db.flush()
     return response
+
+
+def set_do_not_call(db: Session, *, customer_id: str) -> Customer:
+    customer = db.get(Customer, customer_id)
+    if customer is None:
+        raise NotFoundError("customer not found")
+    customer.do_not_call = True
+    customer.do_not_call_at = datetime.now(UTC)
+    db.flush()
+    return customer
+
+
+def reschedule_visit(
+    db: Session, *, visit_id: str, new_slot_id: str, reason: str
+) -> FinalScheduleAllocation:
+    visit = db.execute(
+        select(RepairVisit).where(RepairVisit.id == visit_id).with_for_update()
+    ).scalar_one_or_none()
+    if visit is None:
+        raise NotFoundError("repair visit not found")
+    old = db.execute(
+        select(FinalScheduleAllocation)
+        .where(
+            FinalScheduleAllocation.visit_id == visit_id,
+            FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value,
+        )
+        .with_for_update()
+    ).scalar_one_or_none()
+    if old is None:
+        raise SchedulingConflictError("visit has no active allocation")
+    new_slot = db.execute(
+        select(TechnicianTimeSlot).where(TechnicianTimeSlot.id == new_slot_id).with_for_update()
+    ).scalar_one_or_none()
+    if new_slot is None:
+        raise NotFoundError("new time slot not found")
+    if new_slot.service_date != visit.service_date or new_slot.status != "available":
+        raise SchedulingConflictError("new slot is unavailable or on a different service date")
+    occupied = db.execute(
+        select(FinalScheduleAllocation).where(
+            FinalScheduleAllocation.slot_id == new_slot_id,
+            FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value,
+        )
+    ).scalar_one_or_none()
+    if occupied:
+        raise SchedulingConflictError("new slot is already allocated")
+    old.status = AllocationStatus.RELEASED.value
+    old.released_at = datetime.now(UTC)
+    old.release_reason = reason
+    allocation = FinalScheduleAllocation(
+        id=f"alloc-{uuid4().hex[:12]}", visit_id=visit_id, slot_id=new_slot_id
+    )
+    db.add(allocation)
+    db.flush()
+    return allocation
+
+
+def promote_waiting_customer(
+    db: Session, *, slot_id: str, accepted: bool, reason: str
+) -> RepairVisit | None:
+    """Promote exactly one compatible waiting entry inside the caller's transaction."""
+    if not accepted:
+        return None
+    slot = db.execute(
+        select(TechnicianTimeSlot).where(TechnicianTimeSlot.id == slot_id).with_for_update()
+    ).scalar_one_or_none()
+    if slot is None:
+        raise NotFoundError("time slot not found")
+    occupied = db.execute(
+        select(FinalScheduleAllocation).where(
+            FinalScheduleAllocation.slot_id == slot_id,
+            FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value,
+        )
+    ).scalar_one_or_none()
+    if occupied:
+        raise SchedulingConflictError("slot is already allocated")
+    waiting = db.execute(
+        select(WaitingListEntry)
+        .where(
+            WaitingListEntry.service_date == slot.service_date,
+            WaitingListEntry.status == "waiting",
+            WaitingListEntry.preferred_time_window == "09:00-17:00",
+        )
+        .order_by(WaitingListEntry.position)
+        .limit(1)
+        .with_for_update(skip_locked=True)
+    ).scalar_one_or_none()
+    if waiting is None:
+        return None
+    visit = RepairVisit(
+        id=f"promoted-{waiting.id}",
+        customer_id=waiting.customer_id,
+        service_date=waiting.service_date,
+        appliance_type=waiting.appliance_type,
+        appliance_problem=waiting.appliance_problem,
+        preferred_language="en",
+    )
+    db.add(visit)
+    db.flush()
+    allocate_visit(db, visit_id=visit.id, slot_id=slot_id)
+    waiting.status = "promoted"
+    db.flush()
+    return visit
