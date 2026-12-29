@@ -7,21 +7,22 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "tsc -b --pretty false",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test --config=playwright.config.mjs"
   },
   "dependencies": {
+    "@tailwindcss/vite": "latest",
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "typescript": "latest",
     "react": "latest",
     "react-dom": "latest",
     "tailwindcss": "latest",
-    "@tailwindcss/vite": "latest",
+    "typescript": "latest",
+    "vite": "latest",
     "vitest": "latest"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/react": "latest",
     "@types/react-dom": "latest"
   }
 }
-

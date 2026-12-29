@@ -60,14 +60,17 @@
 - [x] Add loading, empty, error and responsive states.
 - [x] Extend workflow API response schema without changing persistence or scheduling constraints.
 - [x] Verify backend regression, frontend tests, TypeScript and production build.
-- [ ] Browser screenshot/E2E capture (blocked: browser access host unavailable in this environment).
+- [x] Verify desktop and mobile dashboards with local Playwright Chromium.
+- [x] Capture genuine desktop, conversation and mobile dashboard screenshots.
 
-## Later milestones — not started
+## Milestone 5 — final verification and submission readiness
 
-1. Synthetic scheduling data model and persistence adapters.
-2. Text calling simulation and calling agent state machine.
-3. Bilingual detail extraction and structured transcript storage.
-4. Decision agent, technician allocation and human handoff.
-5. FAQ/price-list RAG and unsupported-question escalation.
-6. LangSmith instrumentation, end-to-end tests and review polish.
+- [x] Recheck original assignment requirements and update the compliance mapping.
+- [x] Run PostgreSQL, MongoDB, FastAPI and React together.
+- [x] Verify desktop/mobile UI and interactive conversation/full-day simulation with local Chromium.
+- [x] Validate all eight assignment scenarios and exactly ten JSONL training examples.
+- [x] Verify database readiness, allocation conflict protection, cancellation, rescheduling and escalation persistence.
+- [x] Confirm live Gemini and LangSmith evidence remains documented.
+- [x] Verify credentials are ignored, dependency installation is clean and the repository is synchronized.
+- [x] Run the complete regression, lint, formatting, frontend and production-build gates.
 

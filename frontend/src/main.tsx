@@ -3,6 +3,15 @@ import { createRoot } from 'react-dom/client'
 import './styles.css'
 import { api, formatDate, formatTime, type CallResponse, type Customer, type DecisionLog, type Escalation, type ScheduleAllocation, type Slot, type Technician, type Visit, type WaitingListEntry, type WorkflowState } from './api'
 
+function tomorrowServiceDate() {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
+  const year = Number(parts.find((part) => part.type === 'year')?.value)
+  const month = Number(parts.find((part) => part.type === 'month')?.value)
+  const day = Number(parts.find((part) => part.type === 'day')?.value)
+  const tomorrow = new Date(Date.UTC(year, month - 1, day + 1))
+  return tomorrow.toISOString().slice(0, 10)
+}
+
 function App() {
   const [date, setDate] = useState('')
   const [customers, setCustomers] = useState<Customer[]>([])
@@ -29,9 +38,7 @@ function App() {
     try {
       const [customerRows, technicianRows, allVisits, decisionRows, escalationRows] = await Promise.all([api.customers(), api.technicians(), api.visits(), api.decisions(), api.escalations()])
       const serviceDates = allVisits.map((item) => item.service_date).sort()
-      const tomorrow = new Date()
-      tomorrow.setDate(tomorrow.getDate() + 1)
-      const tomorrowDate = tomorrow.toISOString().slice(0, 10)
+      const tomorrowDate = tomorrowServiceDate()
       const nextDate = requestedDate || (serviceDates.includes(tomorrowDate) ? tomorrowDate : serviceDates[serviceDates.length - 1] || '')
       const [visitRows, slotRows, scheduleRows, waitingRows] = await Promise.all([api.visits(nextDate), api.slots(nextDate), api.schedule(nextDate), api.waitingList(nextDate)])
       setCustomers(customerRows); setTechnicians(technicianRows); setVisits(visitRows); setSlots(slotRows); setSchedule(scheduleRows); setWaiting(waitingRows); setDecisions(decisionRows); setEscalations(escalationRows); setDate(nextDate)

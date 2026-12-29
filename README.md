@@ -2,7 +2,7 @@
 
 AI-powered appliance repair appointment confirmation and technician scheduling system for the Shramii AI/ML internship assignment.
 
-## Milestone 4 status
+## Milestone 5 status
 
 The repository is a modular monolith with:
 
@@ -16,7 +16,7 @@ Milestone 3 adds multi-turn detail collection, optional Gemini structured extrac
 
 Live verification is now recorded in [docs/live-verification.md](docs/live-verification.md): Gemini `gemini-3.5-flash-lite`, multilingual extraction, grounded RAG, and genuine success/failure LangSmith traces were verified with bounded synthetic calls.
 
-Milestone 4 adds the responsive command center at `http://localhost:5173`: live schedule board, visit roster, waiting list, decisions, escalations, persisted conversation evidence, interactive text simulation and full-day simulation controls.
+Milestone 4 adds the responsive command center at `http://localhost:5173`: live schedule board, visit roster, waiting list, decisions, escalations, persisted conversation evidence, interactive text simulation and full-day simulation controls. Milestone 5 completes final verification and submission-readiness evidence.
 
 ## Local development
 
@@ -39,6 +39,14 @@ In a second terminal:
 cd frontend
 npm install
 npm run dev
+```
+
+For local Chromium E2E verification:
+
+```bash
+cd frontend
+npm install
+npx playwright test --config=playwright.config.mjs
 ```
 
 Run checks from the repository root:
@@ -91,7 +99,7 @@ make frontend-test
 make frontend-build
 ```
 
-Milestone 4 tests use the actual Compose PostgreSQL and MongoDB services for workflow integration; they are not mock-only database tests. Seeded rows and scripted interactions are synthetic fixtures, not genuine AI execution. The dashboard reports each run's deterministic or Gemini mode and never invents metrics. Mongo write failures raise explicit errors; an outbox/retry worker is deferred. Browser automation screenshots were blocked in this environment because the browser access host was unavailable; HTTP API integration and production build verification were completed.
+Milestone 5 tests use the actual Compose PostgreSQL and MongoDB services for workflow integration; they are not mock-only database tests. Seeded rows and scripted interactions are synthetic fixtures, not genuine AI execution. The dashboard reports each run's deterministic or Gemini mode and never invents metrics. Mongo write failures raise explicit errors; an outbox/retry worker is deferred. Local Chromium screenshots and E2E results are recorded in [docs/submission-readiness.md](docs/submission-readiness.md).
 
 Run all eight assignment fixtures against a date-scoped dataset:
 
