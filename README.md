@@ -2,12 +2,12 @@
 
 AI-powered appliance repair appointment confirmation and technician scheduling system for the Shramii AI/ML internship assignment.
 
-## Milestone 3 status
+## Milestone 4 status
 
-Milestone 2 extends the database foundation with a small, explainable agent workflow:
+The repository is a modular monolith with:
 
 - `backend/`: FastAPI service with a versioned health endpoint and pytest coverage.
-- `frontend/`: React + TypeScript + Vite shell styled with Tailwind CSS.
+- `frontend/`: React + TypeScript + Vite + Tailwind operations dashboard connected to FastAPI.
 - `infra/`: Docker Compose definitions for PostgreSQL and MongoDB.
 - `docs/`: architecture, requirements mapping, database evidence and milestone tracking.
 - `backend/alembic/`: versioned SQLAlchemy schema migration.
@@ -15,6 +15,8 @@ Milestone 2 extends the database foundation with a small, explainable agent work
 Milestone 3 adds multi-turn detail collection, optional Gemini structured extraction, a deterministic multilingual adapter, a version-controlled synthetic knowledge base, local LangChain-compatible retrieval and grounded answers. Deterministic mode remains the default for reproducible tests; bounded live Gemini and LangSmith verification has been completed with authorized local credentials.
 
 Live verification is now recorded in [docs/live-verification.md](docs/live-verification.md): Gemini `gemini-3.5-flash-lite`, multilingual extraction, grounded RAG, and genuine success/failure LangSmith traces were verified with bounded synthetic calls.
+
+Milestone 4 adds the responsive command center at `http://localhost:5173`: live schedule board, visit roster, waiting list, decisions, escalations, persisted conversation evidence, interactive text simulation and full-day simulation controls.
 
 ## Local development
 
@@ -89,7 +91,7 @@ make frontend-test
 make frontend-build
 ```
 
-Milestone 3 tests use the actual Compose PostgreSQL and MongoDB services for workflow integration; they are not mock-only database tests. Seeded rows and scripted interactions are synthetic fixtures, not genuine AI execution. The deterministic adapter and local retriever are verified offline. Gemini calls and LangSmith traces are not reported as verified without credentials, quota confirmation and observed provider results. Mongo write failures raise explicit errors; an outbox/retry worker is deferred.
+Milestone 4 tests use the actual Compose PostgreSQL and MongoDB services for workflow integration; they are not mock-only database tests. Seeded rows and scripted interactions are synthetic fixtures, not genuine AI execution. The dashboard reports each run's deterministic or Gemini mode and never invents metrics. Mongo write failures raise explicit errors; an outbox/retry worker is deferred. Browser automation screenshots were blocked in this environment because the browser access host was unavailable; HTTP API integration and production build verification were completed.
 
 Run all eight assignment fixtures against a date-scoped dataset:
 

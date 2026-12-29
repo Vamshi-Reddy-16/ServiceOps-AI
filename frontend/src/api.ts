@@ -1,0 +1,30 @@
+export type Customer = { id: string; full_name: string; phone: string; preferred_language: 'en' | 'hi'; address: string; landmark: string }
+export type Technician = { id: string; full_name: string; phone: string; service_area: string; is_active: boolean }
+export type Visit = { id: string; customer_id: string; service_date: string; appliance_type: string; appliance_problem: string; preferred_language: string; status: string }
+export type Slot = { id: string; technician_id: string; service_date: string; starts_at: string; ends_at: string; status: string }
+export type WaitingListEntry = { id: string; customer_id: string; service_date: string; appliance_type: string; appliance_problem: string; preferred_time_window: string; status: string; position: number }
+export type ScheduleAllocation = { allocation_id: string; visit_id: string; slot_id: string; technician_id: string; starts_at: string; ends_at: string; status: string }
+export type CallResponse = { id: string; visit_id: string; response_key: string; outcome: string; raw_input: string | null; notes: string | null; recorded_at: string }
+export type WorkflowState = {
+  run_id: string; customer_id?: string; visit_id?: string; service_date?: string; preferred_language?: string
+  current_node: string; customer_message: string; action?: string | null; decision?: string | null; decision_reason?: string | null; human_escalation_status: string
+  conversation_transcript: Array<{ speaker: string; text: string; language?: string }>; extracted_details: Record<string, unknown>; validation_issues: string[]; requested_time_slot?: string | null; urgency?: string | null; do_not_call: boolean; customer_questions: string[]; retrieved_sources: Array<Record<string, unknown>>; rag_answer?: string | null; model_execution: Record<string, unknown>; awaiting_customer: boolean; terminal: boolean; alternatives: string[]; execution_history: Array<Record<string, unknown>>; persistence_outcomes: Array<Record<string, unknown>>
+}
+export type DecisionLog = { run_id: string; customer_id: string; visit_id: string; decision: string; reason: string; created_at: string }
+export type Escalation = { run_id: string; customer_id: string; visit_id: string; reason: string; status: string; created_at: string }
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`, { headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) }, ...init })
+  if (!response.ok) { const body = await response.json().catch(() => null) as { detail?: string } | null; throw new Error(body?.detail ?? `Request failed (${response.status})`) }
+  return response.json() as Promise<T>
+}
+export const api = {
+  customers: () => request<Customer[]>('/customers'), technicians: () => request<Technician[]>('/technicians'),
+  visits: (date?: string) => request<Visit[]>(`/visits${date ? `?service_date=${date}` : ''}`), slots: (date: string) => request<Slot[]>(`/slots?service_date=${date}`), schedule: (date: string) => request<ScheduleAllocation[]>(`/schedule?service_date=${date}`), waitingList: (date: string) => request<WaitingListEntry[]>(`/waiting-list?service_date=${date}`), callResponses: (visitId: string) => request<CallResponse[]>(`/visits/${visitId}/call-responses`), decisions: () => request<DecisionLog[]>('/decision-logs'), escalations: () => request<Escalation[]>('/human-escalations'),
+  startInteraction: (payload: { customer_id: string; visit_id: string; service_date: string; preferred_language: string }) => request<WorkflowState>('/interactions', { method: 'POST', body: JSON.stringify(payload) }),
+  submitResponse: (runId: string, response: string | null) => request<WorkflowState>(`/interactions/${runId}/responses`, { method: 'POST', body: JSON.stringify({ response }) }),
+  fullDay: (date: string) => request<WorkflowState[]>(`/simulations/full-day?service_date=${date}`, { method: 'POST' }),
+}
+export function formatTime(value: string) { return new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(value)) }
+export function formatDate(value: string) { return new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${value}T00:00:00`)) }

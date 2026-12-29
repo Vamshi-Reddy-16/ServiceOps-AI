@@ -37,6 +37,10 @@ React + TypeScript + Vite + Tailwind
 
 The application is intentionally a modular monolith. One FastAPI service hosts the LangGraph workflow and domain APIs; PostgreSQL remains the source of truth for transactional scheduling, while MongoDB stores conversation-oriented records and workflow snapshots. Docker Compose provides local infrastructure only.
 
+## Milestone 4 dashboard boundary
+
+The dashboard uses only versioned FastAPI endpoints. PostgreSQL-backed endpoints provide the schedule board, visits, technicians, slots and waiting list. MongoDB-backed endpoints provide call decisions and human escalations, while the interaction endpoint exposes the correlated transcript, extraction JSON, model execution mode and RAG evidence. The UI does not connect directly to either database and cannot mutate allocations outside the existing transactional API services.
+
 ## Planned agent boundary
 
 - Calling agent: confirmation, cancellation, rescheduling, invalid input and unanswered-call states.

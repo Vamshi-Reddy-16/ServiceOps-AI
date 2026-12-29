@@ -37,7 +37,7 @@
 - [x] Add transactional rescheduling and explicit waiting-list promotion.
 - [x] Add persistent simulation API and correlated workflow state/history.
 - [x] Add all eight assignment scenario fixtures and live integration tests.
-- [ ] Gemini model calls, production RAG and LangSmith tracing (deferred by scope).
+- [x] Gemini model calls, production RAG and LangSmith tracing were delivered in Milestone 3.
 
 ## Milestone 3 — Gemini, multilingual intelligence, RAG and LangSmith
 
@@ -47,8 +47,20 @@
 - [x] Add synthetic FAQ/price-list documents and local grounded retrieval with stable evidence IDs.
 - [x] Route supported questions through the compiled graph and escalate unsupported questions.
 - [x] Add prompt-injection regression coverage and provider-failure-safe fallback metadata.
-- [ ] Live Gemini smoke evaluation (blocked: no `GOOGLE_API_KEY` configured in this environment).
-- [ ] Genuine LangSmith traces and shareable URLs (blocked: no `LANGSMITH_API_KEY` configured).
+- [x] Live Gemini smoke evaluation with bounded synthetic English/Hindi/Hinglish cases.
+- [x] Genuine LangSmith success/failure traces and shareable URLs.
+
+## Milestone 4 — operations dashboard
+
+- [x] Build responsive React/TypeScript/Tailwind operations dashboard.
+- [x] Connect schedule, visits, technicians, slots, waiting list and readiness data to FastAPI.
+- [x] Display decisions, transcripts, extracted JSON, RAG evidence and human escalations.
+- [x] Add interactive text conversation simulation with deterministic/Gemini mode labeling.
+- [x] Add full-day simulation controls and result reconciliation view.
+- [x] Add loading, empty, error and responsive states.
+- [x] Extend workflow API response schema without changing persistence or scheduling constraints.
+- [x] Verify backend regression, frontend tests, TypeScript and production build.
+- [ ] Browser screenshot/E2E capture (blocked: browser access host unavailable in this environment).
 
 ## Later milestones — not started
 
