@@ -2,15 +2,20 @@ from datetime import date
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import func, select
+from fastapi.testclient import TestClient
+from sqlalchemy import delete, func, select
 
 from serviceops_api.db.models import (
     CallResponse,
+    Customer,
     FinalScheduleAllocation,
+    RepairVisit,
+    TechnicianTimeSlot,
     WaitingListEntry,
 )
 from serviceops_api.db.mongo import mongo_database
 from serviceops_api.db.session import SessionLocal, mongodb_ready, postgres_ready
+from serviceops_api.main import app
 from serviceops_api.seed import seed
 from serviceops_api.workflow.graph import compiled_graph
 from serviceops_api.workflow.simulation import run_full_day, start_interaction
@@ -23,6 +28,34 @@ PREFIX = SCENARIO_DATE.strftime("%Y%m%d")
 @pytest.fixture(scope="module", autouse=True)
 def seed_scenario_date() -> None:
     assert postgres_ready() and mongodb_ready()
+    with SessionLocal.begin() as db:
+        db.execute(
+            delete(FinalScheduleAllocation).where(
+                FinalScheduleAllocation.visit_id.like(f"sim-{PREFIX}-%")
+            )
+        )
+        db.execute(
+            delete(FinalScheduleAllocation).where(
+                FinalScheduleAllocation.visit_id.like(f"promoted-sim-{PREFIX}-%")
+            )
+        )
+        db.execute(delete(CallResponse).where(CallResponse.visit_id.like(f"sim-{PREFIX}-%")))
+        db.execute(
+            delete(CallResponse).where(CallResponse.visit_id.like(f"promoted-sim-{PREFIX}-%"))
+        )
+        db.execute(delete(RepairVisit).where(RepairVisit.id.like(f"sim-{PREFIX}-%")))
+        db.execute(delete(RepairVisit).where(RepairVisit.id.like(f"promoted-sim-{PREFIX}-%")))
+        db.execute(delete(WaitingListEntry).where(WaitingListEntry.id.like(f"sim-{PREFIX}-%")))
+        db.execute(delete(TechnicianTimeSlot).where(TechnicianTimeSlot.id.like(f"sim-{PREFIX}-%")))
+        db.execute(delete(Customer).where(Customer.id.like(f"sim-{PREFIX}-%")))
+    for collection in [
+        mongo_database.call_transcripts,
+        mongo_database.extracted_customer_details,
+        mongo_database.agent_decision_logs,
+        mongo_database.human_escalations,
+        mongo_database.workflow_runs,
+    ]:
+        collection.delete_many({"visit_id": {"$regex": f"^sim-{PREFIX}-"}})
     seed(SCENARIO_DATE)
 
 
@@ -179,3 +212,26 @@ def test_full_day_simulation_returns_ten_correlated_runs() -> None:
         )
         == 10
     )
+
+
+def test_simulation_api_start_submit_and_retrieve() -> None:
+    customer_id, visit_id = identifiers(9)
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/interactions",
+            json={
+                "customer_id": customer_id,
+                "visit_id": visit_id,
+                "service_date": SCENARIO_DATE.isoformat(),
+                "preferred_language": "en",
+            },
+        )
+        assert response.status_code == 201
+        run_id = response.json()["run_id"]
+        assert "Press 1" in response.json()["customer_message"]
+        submitted = client.post(f"/api/v1/interactions/{run_id}/responses", json={"response": "1"})
+        assert submitted.status_code == 200
+        assert submitted.json()["decision"] == "confirmed"
+        retrieved = client.get(f"/api/v1/interactions/{run_id}")
+        assert retrieved.status_code == 200
+        assert retrieved.json()["run_id"] == run_id

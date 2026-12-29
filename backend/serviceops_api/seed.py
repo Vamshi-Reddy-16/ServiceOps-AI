@@ -124,6 +124,8 @@ def seed(service_date) -> dict[str, int]:
             visits.append(visit)
         db.flush()
         for visit, slot in zip(visits, slots[:10], strict=True):
+            if visit.status != "scheduled":
+                continue
             active = db.execute(
                 select(FinalScheduleAllocation).where(
                     FinalScheduleAllocation.visit_id == visit.id,

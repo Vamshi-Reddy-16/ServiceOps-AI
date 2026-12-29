@@ -28,7 +28,7 @@ from serviceops_api.seed import seed
 from serviceops_api.services import SchedulingConflictError, allocate_visit, cancel_visit
 
 pytestmark = pytest.mark.integration
-TEST_DATE = date(2026, 12, 31)
+TEST_DATE = date(2027, 1, 2)
 
 
 def test_real_databases_are_ready_and_seed_counts_are_exact() -> None:
@@ -79,7 +79,7 @@ def test_seed_is_idempotent_and_call_history_keeps_invalid_and_unanswered() -> N
     seed(service_date)
     with SessionLocal() as db:
         responses = db.scalars(
-            select(CallResponse).where(CallResponse.id.like("call-fixture-20261231-%"))
+            select(CallResponse).where(CallResponse.id.like("call-fixture-20270102-%"))
         ).all()
         assert {response.outcome for response in responses} >= {
             "confirmed",
@@ -88,7 +88,7 @@ def test_seed_is_idempotent_and_call_history_keeps_invalid_and_unanswered() -> N
         }
         assert (
             db.scalar(
-                select(func.count()).select_from(Customer).where(Customer.id.like("sim-20261231-%"))
+                select(func.count()).select_from(Customer).where(Customer.id.like("sim-20270102-%"))
             )
             == 14
         )
@@ -137,7 +137,7 @@ def test_database_constraint_and_concurrent_allocation_allow_only_one_winner() -
         with SessionLocal() as db:
             barrier.wait()
             try:
-                allocate_visit(db, visit_id=visit_id, slot_id="sim-20261231-slot-03-03")
+                allocate_visit(db, visit_id=visit_id, slot_id="sim-20270102-slot-03-03")
                 db.commit()
                 return "won"
             except SchedulingConflictError:
@@ -159,26 +159,26 @@ def test_database_constraint_and_concurrent_allocation_allow_only_one_winner() -
 
 def test_cancellation_releases_slot_and_preserves_allocation_history() -> None:
     with SessionLocal() as db:
-        cancel_visit(db, visit_id="sim-20261231-visit-001", reason="integration-test")
+        cancel_visit(db, visit_id="sim-20270102-visit-001", reason="integration-test")
         db.commit()
         active = db.scalar(
             select(FinalScheduleAllocation).where(
-                FinalScheduleAllocation.visit_id == "sim-20261231-visit-001",
+                FinalScheduleAllocation.visit_id == "sim-20270102-visit-001",
                 FinalScheduleAllocation.status == "active",
             )
         )
         released = db.scalar(
             select(FinalScheduleAllocation).where(
-                FinalScheduleAllocation.visit_id == "sim-20261231-visit-001",
+                FinalScheduleAllocation.visit_id == "sim-20270102-visit-001",
                 FinalScheduleAllocation.status == "released",
             )
         )
         assert active is None
         assert released is not None
-        visit = db.get(RepairVisit, "sim-20261231-visit-001")
+        visit = db.get(RepairVisit, "sim-20270102-visit-001")
         assert visit is not None
         visit.status = "scheduled"
-        allocate_visit(db, visit_id="sim-20261231-visit-001", slot_id="sim-20261231-slot-01-01")
+        allocate_visit(db, visit_id="sim-20270102-visit-001", slot_id="sim-20270102-slot-01-01")
         db.commit()
 
 
@@ -233,6 +233,6 @@ def test_api_readiness_and_validation() -> None:
         assert readiness.status_code == 200
         assert readiness.json() == {"ready": True, "postgres": True, "mongodb": True}
         invalid = client.post(
-            "/api/v1/visits/sim-20261231-visit-001/call-responses", json={"response_key": ""}
+            "/api/v1/visits/sim-20270102-visit-001/call-responses", json={"response_key": ""}
         )
         assert invalid.status_code == 422

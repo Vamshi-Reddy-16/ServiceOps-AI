@@ -1,6 +1,25 @@
 # Architecture
 
-## Milestone 1 shape
+## Milestone 2 agent flow
+
+```mermaid
+flowchart TD
+  S([Start interaction]) --> C[Calling agent]
+  C --> R{Conditional route}
+  R -->|needs details| D[Detail collection agent<br/>Deterministic development adapter]
+  R -->|valid action| X[Decision agent]
+  R -->|retry exhausted| H[Human handoff]
+  D --> V{Validation and urgency}
+  V -->|complete and safe| X
+  V -->|ambiguous, unsafe or unsupported| H
+  X -->|confirm, cancel or reschedule| T([Terminal completion])
+  X -->|occupied or unsafe transition| H
+  H --> E([Escalated terminal])
+```
+
+The graph is a compiled `langgraph.graph.StateGraph`, not a wrapper around sequential Python calls. Its typed state carries run, customer and visit IDs, transcript, extraction, validation issues, urgency, preferences, decision, persistence outcomes and node execution history.
+
+## Milestone 2 shape
 
 ```text
 React + TypeScript + Vite + Tailwind
@@ -11,7 +30,7 @@ React + TypeScript + Vite + Tailwind
 (authoritative) (conversation artifacts)
 ```
 
-The application is intentionally a modular monolith. One FastAPI service will host the LangGraph workflow and domain APIs; PostgreSQL will remain the source of truth for transactional scheduling, while MongoDB will store conversation-oriented records. Docker Compose provides local infrastructure only.
+The application is intentionally a modular monolith. One FastAPI service hosts the LangGraph workflow and domain APIs; PostgreSQL remains the source of truth for transactional scheduling, while MongoDB stores conversation-oriented records and workflow snapshots. Docker Compose provides local infrastructure only.
 
 ## Planned agent boundary
 
@@ -26,4 +45,6 @@ LangGraph will own stateful orchestration and conditional routing. LangChain wil
 PostgreSQL holds customers, technicians, canonical time slots, repair visits, waiting-list entries, call-response history and final schedule allocations. MongoDB holds call transcripts, extracted detail JSON, decision logs and human escalation records with `schema_version`, customer/visit/run IDs and timestamps. PostgreSQL is the scheduling authority.
 
 Allocation is transactional: the scheduling service locks the slot and visit rows, then the database partial unique indexes allow only one active allocation per slot and per visit. Released allocations remain as historical rows. Mongo failures raise an explicit `MongoPersistenceError`; they are observable and retryable without changing the PostgreSQL booking transaction.
+
+The deterministic detail adapter is explicitly development/test-only. It provides replaceable Pydantic extraction for English, Hindi and mixed-language fixtures; no Gemini call is made. LangSmith is not claimed or simulated.
 

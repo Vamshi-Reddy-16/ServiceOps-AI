@@ -23,13 +23,9 @@ class DeterministicDetailAdapter:
         value = (text or "").strip()
         lower = value.lower()
         is_hindi = any(token in value for token in ("घर", "गैस", "ठंडा", "जलने", "बाद", "नहीं"))
-        result = DetailExtraction(
-            source_language="hi"
-            if is_hindi and not any(c.isascii() is False for c in value)
-            else "mixed"
-            if is_hindi
-            else "en"
-        )
+        has_english = any(character.isascii() and character.isalpha() for character in value)
+        source_language = "mixed" if is_hindi and has_english else "hi" if is_hindi else "en"
+        result = DetailExtraction(source_language=source_language)
         if any(token in lower for token in ("burning", "smell", "smoke", "जलने", "धुआँ", "आग")):
             result.appliance_problem = value
             result.urgency = "high"
