@@ -32,3 +32,10 @@ class GraphState(TypedDict, total=False):
     terminal: bool
     waiting_acceptance: bool
     alternatives: list[str]
+    customer_questions: list[str]
+    retrieved_sources: list[dict[str, Any]]
+    rag_answer: str | None
+    model_execution: dict[str, Any]
+    detail_response_pending: bool
+    awaiting_detail: bool
+    details_collected: bool

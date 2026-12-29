@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from langgraph.graph import END, START, StateGraph
 from sqlalchemy import select
 
+from serviceops_api.ai import ModelProviderError, extract_with_gemini
 from serviceops_api.config import settings
 from serviceops_api.db.models import (
     AllocationStatus,
@@ -22,6 +23,12 @@ from serviceops_api.db.mongo import (
     save_workflow_state,
 )
 from serviceops_api.db.session import SessionLocal
+from serviceops_api.knowledge import (
+    LocalKnowledgeRetriever,
+    grounded_answer,
+    is_question,
+    is_supported_question,
+)
 from serviceops_api.services import (
     NotFoundError,
     SchedulingConflictError,
@@ -61,6 +68,19 @@ def _append_transcript(state: GraphState, speaker: str, text: str | None) -> lis
         *state.get("conversation_transcript", []),
         {"speaker": speaker, "text": text or "", "language": state.get("preferred_language", "en")},
     ]
+
+
+def _append_agent_message(state: GraphState, text: str) -> None:
+    state["conversation_transcript"] = _append_transcript(state, "agent", text)
+
+
+def _persist_transcript(state: GraphState) -> None:
+    record_call_transcript(
+        customer_id=state["customer_id"],
+        visit_id=state["visit_id"],
+        run_id=state["run_id"],
+        transcript=state.get("conversation_transcript", []),
+    )
 
 
 def calling_agent(state: GraphState) -> GraphState:
@@ -187,7 +207,17 @@ def calling_agent(state: GraphState) -> GraphState:
             "cancel": "We will cancel this visit.",
             "reschedule": "Please tell us your preferred time slot.",
         }[action]
-        state.update(action=action, customer_message=message, terminal=False)
+        state.update(
+            action=action,
+            awaiting_detail=action in {"confirm", "reschedule"},
+            details_collected=False,
+            customer_message=(
+                "Please share the appliance problem, a nearby address landmark, and your preferred time slot."
+                if action in {"confirm", "reschedule"}
+                else message
+            ),
+            terminal=False,
+        )
         with SessionLocal.begin() as db:
             record_call_response(
                 db,
@@ -202,8 +232,10 @@ def calling_agent(state: GraphState) -> GraphState:
                 },
             )
     else:
+        preserved_action = state.get("action")
         state.update(
-            action="detail",
+            action=preserved_action or "detail",
+            detail_response_pending=True,
             customer_message="Thank you. We will use that information to review the visit.",
             terminal=False,
         )
@@ -220,12 +252,8 @@ def calling_agent(state: GraphState) -> GraphState:
                     "notes": "customer statement",
                 },
             )
-    record_call_transcript(
-        customer_id=state["customer_id"],
-        visit_id=state["visit_id"],
-        run_id=state["run_id"],
-        transcript=transcript,
-    )
+    _append_agent_message(state, state.get("customer_message", ""))
+    _persist_transcript(state)
     state["execution_history"] = _history(
         state, "calling_agent", "response_processed", response_index=index
     )
@@ -235,7 +263,11 @@ def calling_agent(state: GraphState) -> GraphState:
 
 def detail_agent(state: GraphState) -> GraphState:
     index = state.get("response_index", 0)
-    if index < len(state.get("responses", [])):
+    response: str | None
+    if state.get("detail_response_pending"):
+        response = state.get("call_response")
+        state["detail_response_pending"] = False
+    elif index < len(state.get("responses", [])):
         response = state["responses"][index]
         state["response_index"] = index + 1
         state["call_response"] = response
@@ -253,30 +285,131 @@ def detail_agent(state: GraphState) -> GraphState:
                     "notes": "detail collection response",
                 },
             )
-    extraction = DeterministicDetailAdapter().extract(state.get("call_response"))
+    else:
+        missing = []
+        details = state.get("extracted_details", {})
+        if state.get("action") in {"confirm", "reschedule"}:
+            missing = [
+                label
+                for field, label in (
+                    ("appliance_problem", "appliance problem"),
+                    ("address_landmark", "address landmark"),
+                    ("preferred_time_slot", "preferred time slot"),
+                )
+                if not details.get(field)
+            ]
+        prompt = (
+            "Please provide " + ", ".join(missing) + "."
+            if missing
+            else "Please share any additional visit details."
+        )
+        state.update(
+            current_node="detail_agent",
+            customer_message=prompt,
+            awaiting_customer=True,
+            awaiting_detail=True,
+            terminal=True,
+        )
+        _append_agent_message(state, prompt)
+        _persist_transcript(state)
+        state["execution_history"] = _history(
+            state, "detail_agent", "awaiting_details", missing=missing
+        )
+        _persist(state)
+        return state
+
+    try:
+        if settings.ai_mode == "gemini":
+            extraction, model_meta = extract_with_gemini(
+                message=response or "", language=state.get("preferred_language", "en")
+            )
+        else:
+            extraction = DeterministicDetailAdapter().extract(response)
+            model_meta = {"mode": "deterministic", "status": "completed"}
+    except ModelProviderError as exc:
+        extraction = DeterministicDetailAdapter().extract(response)
+        model_meta = {
+            "mode": "deterministic_fallback",
+            "status": "provider_failed",
+            "error": str(exc),
+        }
+    state["model_execution"] = model_meta
     details = extraction.model_dump()
     issues = list(details.pop("issues", []))
     previous = state.get("extracted_details", {})
-    if previous.get("availability") == "available" and extraction.availability == "unavailable":
+    previous_availability = previous.get("availability")
+    if (
+        previous_availability
+        and extraction.availability != "unclear"
+        and previous_availability != extraction.availability
+    ):
         issues.append("later customer statement contradicts earlier availability")
-    state.update(
-        extracted_details=details,
-        validation_issues=issues,
-        urgency=extraction.urgency,
-        requested_time_slot=extraction.preferred_time_slot,
-        do_not_call=extraction.do_not_call,
-        current_node="detail_agent",
-        customer_message="We have captured the details.",
-        terminal=False,
-    )
+    merged = {**previous}
+    for key, value in details.items():
+        if value not in (None, "", [], "unclear", False):
+            if key == "customer_questions":
+                merged[key] = list(dict.fromkeys([*(previous.get(key) or []), *value]))
+            else:
+                merged[key] = value
+        elif key not in merged:
+            merged[key] = value
+    if extraction.do_not_call:
+        with SessionLocal.begin() as db:
+            set_do_not_call(db, customer_id=state["customer_id"])
+        state.update(
+            do_not_call=True,
+            action="do_not_call",
+            decision="do_not_call",
+            decision_reason="Customer requested no further calls.",
+            customer_message="We will not call you again. Your preference has been recorded.",
+            terminal=True,
+            awaiting_detail=False,
+        )
+    else:
+        required_fields = ("appliance_problem", "address_landmark", "preferred_time_slot")
+        missing_required = (
+            [field for field in required_fields if not merged.get(field)]
+            if state.get("action") in {"confirm", "reschedule"}
+            else []
+        )
+        if missing_required:
+            issues.extend(f"missing {field.replace('_', ' ')}" for field in missing_required)
+        state.update(
+            extracted_details=merged,
+            validation_issues=list(dict.fromkeys(issues)),
+            urgency=extraction.urgency,
+            requested_time_slot=extraction.preferred_time_slot
+            or previous.get("preferred_time_slot"),
+            customer_questions=list(
+                dict.fromkeys(
+                    [*(state.get("customer_questions") or []), *extraction.customer_questions]
+                )
+            ),
+            current_node="detail_agent",
+            customer_message="We have captured the details.",
+            terminal=False,
+            awaiting_customer=bool(missing_required or extraction.clarification_required),
+            awaiting_detail=True,
+            details_collected=not missing_required and not extraction.clarification_required,
+        )
     record_extracted_details(
         customer_id=state["customer_id"],
         visit_id=state["visit_id"],
         run_id=state["run_id"],
-        details={**details, "validation_issues": issues},
+        details={
+            **state.get("extracted_details", merged),
+            "validation_issues": state.get("validation_issues", issues),
+            "model_execution": model_meta,
+        },
     )
+    _append_agent_message(state, state.get("customer_message", ""))
+    _persist_transcript(state)
     state["execution_history"] = _history(
-        state, "detail_agent", "details_extracted", issues=issues, urgency=extraction.urgency
+        state,
+        "detail_agent",
+        "details_extracted",
+        issues=state.get("validation_issues", []),
+        urgency=extraction.urgency,
     )
     _persist(state)
     return state
@@ -290,6 +423,16 @@ def decision_agent(state: GraphState) -> GraphState:
             if action == "confirm":
                 if state.get("validation_issues"):
                     raise SchedulingConflictError("confirmation has unresolved validation issues")
+                active_allocation = db.scalar(
+                    select(FinalScheduleAllocation.id).where(
+                        FinalScheduleAllocation.visit_id == state["visit_id"],
+                        FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value,
+                    )
+                )
+                if active_allocation is None:
+                    raise SchedulingConflictError(
+                        "confirmation requires an existing active allocation"
+                    )
                 state.update(
                     decision="confirmed",
                     decision_reason="Customer confirmed the existing allocation.",
@@ -430,6 +573,10 @@ def human_handoff(state: GraphState) -> GraphState:
         decision_reason=reason,
         current_node="human_handoff",
     )
+    _append_agent_message(
+        state, state.get("customer_message", "A human specialist will follow up.")
+    )
+    _persist_transcript(state)
     record_human_escalation(
         customer_id=state["customer_id"],
         visit_id=state["visit_id"],
@@ -462,7 +609,7 @@ def route_after_call(state: GraphState) -> str:
     if state.get("action") in {"confirm", "cancel", "reschedule", "detail"}:
         return (
             "detail_agent"
-            if state.get("response_index", 0) < len(state.get("responses", []))
+            if state.get("awaiting_detail") or state.get("action") == "detail"
             else "decision_agent"
         )
     return END
@@ -474,10 +621,56 @@ def route_after_detail(state: GraphState) -> str:
         state.get("urgency") == "high"
         or details.get("safety_concern")
         or details.get("unsupported_question")
-        or state.get("validation_issues")
+        or details.get("availability") == "unavailable"
+        or any(
+            any(
+                token in issue
+                for token in ("contradict", "unsupported", "ambiguous", "broad time", "unavailable")
+            )
+            for issue in state.get("validation_issues", [])
+        )
     ):
         return "human_handoff"
+    question = state.get("call_response") or ""
+    if state.get("customer_questions") and is_question(question):
+        documents = LocalKnowledgeRetriever().invoke(question)
+        return "rag_agent" if is_supported_question(question, documents) else "human_handoff"
+    if state.get("awaiting_detail") and not state.get("details_collected"):
+        return END
     return "decision_agent"
+
+
+def rag_agent(state: GraphState) -> GraphState:
+    question = state.get("call_response") or ""
+    documents = LocalKnowledgeRetriever().invoke(question)
+    if not documents:
+        state["validation_issues"] = [
+            *state.get("validation_issues", []),
+            "unsupported knowledge question",
+        ]
+        return human_handoff(state)
+    answer, evidence = grounded_answer(
+        question, documents, language=state.get("preferred_language", "en")
+    )
+    state.update(
+        current_node="rag_agent",
+        rag_answer=answer,
+        retrieved_sources=evidence,
+        customer_message=answer,
+        terminal=True,
+        awaiting_customer=True,
+    )
+    _append_agent_message(state, answer)
+    _persist_transcript(state)
+    state["execution_history"] = _history(
+        state, "rag_agent", "grounded_answer", source_ids=[item["entry_id"] for item in evidence]
+    )
+    _persist(state)
+    return state
+
+
+def route_after_rag(state: GraphState) -> str:
+    return END
 
 
 def route_after_decision(state: GraphState) -> str:
@@ -490,6 +683,7 @@ def build_graph():
     graph.add_node("detail_agent", detail_agent)
     graph.add_node("decision_agent", decision_agent)
     graph.add_node("human_handoff", human_handoff)
+    graph.add_node("rag_agent", rag_agent)
     graph.add_edge(START, "calling_agent")
     graph.add_conditional_edges(
         "calling_agent",
@@ -505,8 +699,14 @@ def build_graph():
     graph.add_conditional_edges(
         "detail_agent",
         route_after_detail,
-        {"decision_agent": "decision_agent", "human_handoff": "human_handoff"},
+        {
+            "decision_agent": "decision_agent",
+            "human_handoff": "human_handoff",
+            "rag_agent": "rag_agent",
+            END: END,
+        },
     )
+    graph.add_conditional_edges("rag_agent", route_after_rag, {END: END})
     graph.add_conditional_edges(
         "decision_agent", route_after_decision, {"human_handoff": "human_handoff", END: END}
     )
@@ -551,6 +751,13 @@ def new_run_state(
         terminal=False,
         waiting_acceptance=waiting_acceptance,
         alternatives=[],
+        awaiting_detail=False,
+        details_collected=False,
+        customer_questions=[],
+        retrieved_sources=[],
+        rag_answer=None,
+        model_execution={},
+        detail_response_pending=False,
     )
 
 

@@ -4,6 +4,7 @@ from sqlalchemy import select
 
 from serviceops_api.config import settings
 from serviceops_api.db.models import Customer, RepairVisit
+from serviceops_api.db.mongo import get_workflow_state
 from serviceops_api.db.session import SessionLocal
 from serviceops_api.workflow.graph import GraphState, new_run_state, run_simulation
 
@@ -18,6 +19,11 @@ def start_interaction(
     waiting_acceptance: bool = False,
     run_id: str | None = None,
 ) -> GraphState:
+    if run_id:
+        existing = get_workflow_state(run_id)
+        if existing:
+            existing.pop("_id", None)
+            return GraphState(**existing)
     with SessionLocal() as db:
         customer = db.get(Customer, customer_id)
         visit = db.get(RepairVisit, visit_id)

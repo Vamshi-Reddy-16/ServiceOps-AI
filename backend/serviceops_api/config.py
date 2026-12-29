@@ -1,4 +1,6 @@
+import os
 from datetime import date, datetime, timedelta
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 from pydantic import Field, field_validator
@@ -19,6 +21,12 @@ class Settings(BaseSettings):
     service_timezone: str = "Asia/Kolkata"
     langsmith_tracing: bool = False
     langsmith_project: str = "serviceops-ai"
+    langsmith_api_key: str | None = None
+    google_api_key: str | None = None
+    gemini_model: str = "gemini-2.5-flash-lite"
+    ai_mode: Literal["deterministic", "gemini"] = "deterministic"
+    gemini_timeout_seconds: float = Field(default=20.0, ge=1.0, le=120.0)
+    gemini_max_retries: int = Field(default=2, ge=0, le=5)
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -34,3 +42,10 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+if settings.langsmith_tracing and settings.langsmith_api_key:
+    # LangChain/LangGraph read these standard names. The value is never logged or
+    # included in workflow state; this only enables tracing for an authorized run.
+    os.environ.setdefault("LANGCHAIN_TRACING_V2", "true")
+    os.environ.setdefault("LANGCHAIN_API_KEY", settings.langsmith_api_key)
+    os.environ.setdefault("LANGCHAIN_PROJECT", settings.langsmith_project)

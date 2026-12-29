@@ -13,6 +13,8 @@ class DetailExtraction(BaseModel):
     unsupported_question: bool = False
     do_not_call: bool = False
     source_language: Literal["en", "hi", "mixed"] = "en"
+    customer_questions: list[str] = Field(default_factory=list)
+    clarification_required: bool = False
     issues: list[str] = Field(default_factory=list)
 
 
@@ -31,7 +33,24 @@ class DeterministicDetailAdapter:
             result.urgency = "high"
             result.safety_concern = True
             result.issues.append("safety concern requires immediate human escalation")
-        if any(token in lower for token in ("cost", "price", "how much", "कितना", "कीमत")):
+        if "?" in value or any(
+            token in lower
+            for token in (
+                "how much",
+                "price",
+                "cost",
+                "payment",
+                "warranty",
+                "coverage",
+                "कितना",
+                "कीमत",
+                "भुगतान",
+            )
+        ):
+            result.customer_questions.append(value)
+        if any(
+            token in lower for token in ("cost", "price", "how much", "कितना", "कीमत")
+        ) and not any(token in lower for token in ("inspection", "visit charge", "जांच शुल्क")):
             result.unsupported_question = True
             result.issues.append("unsupported repair-cost question")
         if any(
@@ -47,7 +66,8 @@ class DeterministicDetailAdapter:
         if any(
             token in lower for token in ("after lunch", "post lunch", "दोपहर के बाद", "लंच के बाद")
         ):
-            result.preferred_time_slot = "13:00-15:00"
+            # A broad availability statement is not a schedulable slot.
+            result.clarification_required = True
             result.issues.append("broad time preference needs confirmation")
         for slot in ("09:00", "11:00", "13:00", "15:00"):
             if slot in lower or slot.replace(":", "") in lower:
@@ -64,6 +84,8 @@ class DeterministicDetailAdapter:
                 result.issues.append("missing customer detail")
         if "landmark" in lower:
             result.address_landmark = value.split("landmark", 1)[-1].strip(" :,-") or None
+        elif "near " in lower:
+            result.address_landmark = value[lower.index("near ") + 5 :].strip(" :,-") or None
         if (
             result.availability == "unclear"
             and not result.preferred_time_slot
@@ -72,4 +94,5 @@ class DeterministicDetailAdapter:
             and not result.do_not_call
         ):
             result.issues.append("availability or preferred slot is ambiguous")
+            result.clarification_required = True
         return result
