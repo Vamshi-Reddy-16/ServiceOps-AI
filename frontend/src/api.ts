@@ -12,6 +12,7 @@ export type WorkflowState = {
 }
 export type AuthUser = { id: string; email: string; full_name: string; role: string; is_active: boolean }
 export type AuditEvent = { id: string; actor_user_id: string | null; action: string; resource_type: string; resource_id: string | null; request_id: string | null; created_at: string }
+export type UserSession = { id: string; created_at: string; last_seen_at: string; expires_at: string; revoked_at: string | null; current: boolean }
 export type DecisionLog = { run_id: string; customer_id: string; visit_id: string; decision: string; reason: string; created_at: string }
 export type Escalation = { run_id: string; customer_id: string; visit_id: string; reason: string; status: string; created_at: string }
 
@@ -29,6 +30,8 @@ export const api = {
   logout: (csrf: string) => request<void>('/auth/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrf } }),
   users: () => request<AuthUser[]>('/auth/users'),
   audit: () => request<AuditEvent[]>('/auth/audit'),
+  sessions: () => request<UserSession[]>('/auth/sessions'),
+  revokeSession: (id: string, csrf: string) => request<void>(`/auth/sessions/${id}`, { method: 'DELETE', headers: { 'X-CSRF-Token': csrf } }),
   customers: () => request<Customer[]>('/customers'), technicians: () => request<Technician[]>('/technicians'),
   visits: (date?: string) => request<Visit[]>(`/visits${date ? `?service_date=${date}` : ''}`), slots: (date: string) => request<Slot[]>(`/slots?service_date=${date}`), schedule: (date: string) => request<ScheduleAllocation[]>(`/schedule?service_date=${date}`), waitingList: (date: string) => request<WaitingListEntry[]>(`/waiting-list?service_date=${date}`), callResponses: (visitId: string) => request<CallResponse[]>(`/visits/${visitId}/call-responses`), decisions: () => request<DecisionLog[]>('/decision-logs'), escalations: () => request<Escalation[]>('/human-escalations'),
   startInteraction: (payload: { customer_id: string; visit_id: string; service_date: string; preferred_language: string }) => request<WorkflowState>('/interactions', { method: 'POST', body: JSON.stringify(payload) }),

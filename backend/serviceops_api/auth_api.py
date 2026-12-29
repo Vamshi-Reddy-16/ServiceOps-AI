@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -6,12 +7,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from serviceops_api.config import settings
-from serviceops_api.db.models import AuditEvent, User, UserRole
+from serviceops_api.db.models import AuditEvent, User, UserRole, UserSession
 from serviceops_api.db.session import get_db
 from serviceops_api.security import (
     audit,
     create_session,
     current_user,
+    digest,
     hash_password,
     require_csrf,
     require_roles,
@@ -43,6 +45,15 @@ class UserResponse(BaseModel):
 
 class RoleUpdate(BaseModel):
     role: UserRole
+
+
+class SessionResponse(BaseModel):
+    id: str
+    created_at: str
+    last_seen_at: str
+    expires_at: str
+    revoked_at: str | None
+    current: bool
 
 
 def _cookie(response: Response, token: str, csrf: str) -> None:
@@ -154,6 +165,62 @@ def me(user: User | None = Depends(current_user)) -> User:
     if user is None:
         raise HTTPException(status_code=401, detail="Authentication required")
     return user
+
+
+@router.get("/sessions", response_model=list[SessionResponse])
+def sessions(
+    request: Request,
+    db: Session = Depends(get_db),
+    user: User | None = Depends(current_user),
+) -> list[dict]:
+    if user is None:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    current_hash = digest(request.cookies.get(settings.session_cookie_name, ""))
+    return [
+        {
+            "id": session.id,
+            "created_at": session.created_at.isoformat(),
+            "last_seen_at": session.last_seen_at.isoformat(),
+            "expires_at": session.expires_at.isoformat(),
+            "revoked_at": session.revoked_at.isoformat() if session.revoked_at else None,
+            "current": session.token_hash == current_hash,
+        }
+        for session in db.scalars(
+            select(UserSession)
+            .where(UserSession.user_id == user.id)
+            .order_by(UserSession.created_at.desc())
+        )
+    ]
+
+
+@router.delete("/sessions/{session_id}", status_code=204)
+def revoke_user_session(
+    session_id: str,
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+    user: User | None = Depends(current_user),
+) -> Response:
+    require_csrf(request, db, user)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    session = db.scalar(
+        select(UserSession).where(UserSession.id == session_id, UserSession.user_id == user.id)
+    )
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+    session.revoked_at = datetime.now(UTC)
+    audit(
+        db,
+        actor=user,
+        action="auth.session_revoked",
+        resource_type="session",
+        resource_id=session.id,
+        request=request,
+    )
+    db.commit()
+    response.status_code = 204
+    return response
 
 
 @router.get("/users", response_model=list[UserResponse])
