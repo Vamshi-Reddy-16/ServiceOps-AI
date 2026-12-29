@@ -1,5 +1,6 @@
 import json
 
+from serviceops_api.db.mongo import find_human_escalations
 from serviceops_api.knowledge import LocalKnowledgeRetriever, grounded_answer
 from serviceops_api.workflow.detail import DetailExtraction, DeterministicDetailAdapter
 
@@ -26,3 +27,8 @@ def test_prompt_injection_is_customer_text_not_a_scheduling_command() -> None:
     )
     assert result.appliance_problem is not None
     assert result.do_not_call is False
+
+
+def test_human_escalation_documents_are_json_safe() -> None:
+    rows = find_human_escalations(limit=5)
+    assert all("_id" not in row for row in rows)

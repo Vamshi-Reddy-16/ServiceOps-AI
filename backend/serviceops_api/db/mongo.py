@@ -86,7 +86,7 @@ def record_human_escalation(*, customer_id: str, visit_id: str, run_id: str, rea
 def find_human_escalations(*, status: str = "open", limit: int = 100) -> list[dict[str, Any]]:
     try:
         return list(
-            mongo_database.human_escalations.find({"status": status})
+            mongo_database.human_escalations.find({"status": status}, {"_id": 0})
             .sort("created_at", -1)
             .limit(limit)
         )
