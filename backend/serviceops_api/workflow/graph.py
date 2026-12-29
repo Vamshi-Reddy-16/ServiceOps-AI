@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from langgraph.graph import END, START, StateGraph
 from sqlalchemy import select
 
-from serviceops_api.ai import ModelProviderError, extract_with_gemini
+from serviceops_api.ai import ModelProviderError, answer_with_gemini, extract_with_gemini
 from serviceops_api.config import settings
 from serviceops_api.db.models import (
     AllocationStatus,
@@ -336,6 +336,19 @@ def detail_agent(state: GraphState) -> GraphState:
     state["model_execution"] = model_meta
     details = extraction.model_dump()
     issues = list(details.pop("issues", []))
+    actionable_tokens = (
+        "missing",
+        "ambiguous",
+        "contradict",
+        "safety",
+        "unsupported",
+        "unavailable",
+        "broad time",
+        "clarif",
+    )
+    issues = [
+        issue for issue in issues if any(token in issue.lower() for token in actionable_tokens)
+    ]
     previous = state.get("extracted_details", {})
     previous_availability = previous.get("availability")
     if (
@@ -437,6 +450,7 @@ def decision_agent(state: GraphState) -> GraphState:
                     decision="confirmed",
                     decision_reason="Customer confirmed the existing allocation.",
                     customer_message="Your appliance repair visit is confirmed.",
+                    current_node="decision_agent",
                     terminal=True,
                 )
             elif action == "cancel":
@@ -463,6 +477,7 @@ def decision_agent(state: GraphState) -> GraphState:
                     decision="cancelled",
                     decision_reason="Customer requested cancellation; active slot released.",
                     customer_message="Your visit has been cancelled.",
+                    current_node="decision_agent",
                     terminal=True,
                 )
                 if promoted:
@@ -531,6 +546,7 @@ def decision_agent(state: GraphState) -> GraphState:
                     decision="rescheduled",
                     decision_reason=f"Customer accepted available slot {start}.",
                     customer_message=f"Your visit was rescheduled to {start}.",
+                    current_node="decision_agent",
                     terminal=True,
                 )
             else:
@@ -649,9 +665,39 @@ def rag_agent(state: GraphState) -> GraphState:
             "unsupported knowledge question",
         ]
         return human_handoff(state)
-    answer, evidence = grounded_answer(
-        question, documents, language=state.get("preferred_language", "en")
-    )
+    evidence = [
+        {"entry_id": document.metadata["entry_id"], "source": document.metadata["source"]}
+        for document in documents
+    ]
+    provider_documents = [
+        {
+            "entry_id": document.metadata["entry_id"],
+            "content": document.page_content,
+        }
+        for document in documents
+    ]
+    model_metadata: dict[str, Any]
+    if settings.ai_mode == "gemini":
+        try:
+            answer, model_metadata = answer_with_gemini(
+                question=question,
+                documents=provider_documents,
+                language=state.get("preferred_language", "en"),
+            )
+        except ModelProviderError as exc:
+            answer, _ = grounded_answer(
+                question, documents, language=state.get("preferred_language", "en")
+            )
+            model_metadata = {
+                "mode": "deterministic_fallback",
+                "status": "provider_failed",
+                "error": str(exc),
+            }
+    else:
+        answer, _ = grounded_answer(
+            question, documents, language=state.get("preferred_language", "en")
+        )
+        model_metadata = {"mode": "deterministic", "status": "completed"}
     state.update(
         current_node="rag_agent",
         rag_answer=answer,
@@ -659,6 +705,7 @@ def rag_agent(state: GraphState) -> GraphState:
         customer_message=answer,
         terminal=True,
         awaiting_customer=True,
+        model_execution=model_metadata,
     )
     _append_agent_message(state, answer)
     _persist_transcript(state)

@@ -12,7 +12,9 @@ Milestone 2 extends the database foundation with a small, explainable agent work
 - `docs/`: architecture, requirements mapping, database evidence and milestone tracking.
 - `backend/alembic/`: versioned SQLAlchemy schema migration.
 
-Milestone 3 adds multi-turn detail collection, optional Gemini structured extraction, a deterministic multilingual adapter, a version-controlled synthetic knowledge base, local LangChain-compatible retrieval and grounded answers. Deterministic mode remains the default for reproducible tests. Gemini and LangSmith live verification are pending until an authorized key and quota are confirmed; no live calls or traces are claimed here.
+Milestone 3 adds multi-turn detail collection, optional Gemini structured extraction, a deterministic multilingual adapter, a version-controlled synthetic knowledge base, local LangChain-compatible retrieval and grounded answers. Deterministic mode remains the default for reproducible tests; bounded live Gemini and LangSmith verification has been completed with authorized local credentials.
+
+Live verification is now recorded in [docs/live-verification.md](docs/live-verification.md): Gemini `gemini-3.5-flash-lite`, multilingual extraction, grounded RAG, and genuine success/failure LangSmith traces were verified with bounded synthetic calls.
 
 ## Local development
 
