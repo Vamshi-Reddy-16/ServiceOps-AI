@@ -6,10 +6,9 @@ import hmac
 import re
 from datetime import date
 from urllib.parse import urlencode
-from urllib.request import Request as UrlRequest
-from urllib.request import urlopen
 from uuid import uuid4
 
+import httpx
 from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field, field_validator
 from starlette.responses import Response
@@ -27,6 +26,8 @@ from serviceops_api.workflow.simulation import append_response, start_interactio
 
 router = APIRouter(prefix="/api/v1/twilio", tags=["twilio"])
 E164 = re.compile(r"^\+[1-9]\d{7,14}$")
+TWILIO_SID = re.compile(r"^AC[0-9a-fA-F]{32}$")
+TWILIO_API_HOST = "api.twilio.com"
 
 
 class OutboundCallRequest(BaseModel):
@@ -54,6 +55,19 @@ def _configured() -> bool:
         and settings.twilio_from_number
         and settings.twilio_webhook_base_url
     )
+
+
+def _test_number_allowed(number: str) -> bool:
+    return E164.fullmatch(number) is not None and number in settings.twilio_test_numbers
+
+
+def _twilio_endpoint(account_sid: str) -> str:
+    if not TWILIO_SID.fullmatch(account_sid):
+        raise ValueError("TWILIO_ACCOUNT_SID must be a valid Twilio AC SID")
+    endpoint = f"https://{TWILIO_API_HOST}/2010-04-01/Accounts/{account_sid}/Calls.json"
+    if not endpoint.startswith(f"https://{TWILIO_API_HOST}/"):
+        raise ValueError("Twilio endpoint must use the pinned HTTPS host")
+    return endpoint
 
 
 def _twiml(action_url: str, language: str) -> str:
@@ -103,7 +117,7 @@ def create_call(payload: OutboundCallRequest, request: Request) -> dict[str, obj
         run_id=run_id,
     )
     number = payload.test_number
-    if not _configured() or not payload.consent or not number:
+    if not _configured() or not payload.consent or not number or not _test_number_allowed(number):
         record_telephony_call(
             run_id=run_id,
             customer_id=payload.customer_id,
@@ -121,23 +135,17 @@ def create_call(payload: OutboundCallRequest, request: Request) -> dict[str, obj
     action = f"{settings.twilio_webhook_base_url.rstrip('/')}/api/v1/twilio/webhook/voice?run_id={run_id}"
     twiml = _twiml(action, payload.preferred_language)
     body = urlencode({"To": number, "From": settings.twilio_from_number, "Twiml": twiml}).encode()
-    url = f"https://api.twilio.com/2010-04-01/Accounts/{settings.twilio_account_sid}/Calls.json"
-    auth = base64.b64encode(
-        f"{settings.twilio_account_sid}:{settings.twilio_auth_token}".encode()
-    ).decode()
     try:
-        with urlopen(
-            UrlRequest(
+        url = _twilio_endpoint(settings.twilio_account_sid or "")
+        with httpx.Client(follow_redirects=False, timeout=15.0) as client:
+            response = client.post(
                 url,
-                data=body,
-                headers={
-                    "Authorization": f"Basic {auth}",
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
-            ),
-            timeout=15,
-        ) as response:
-            result = response.read().decode()
+                content=body,
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                auth=(settings.twilio_account_sid or "", settings.twilio_auth_token or ""),
+            )
+            response.raise_for_status()
+            result = response.text
         record_telephony_call(
             run_id=run_id,
             customer_id=payload.customer_id,

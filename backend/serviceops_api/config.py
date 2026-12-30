@@ -72,6 +72,7 @@ class Settings(BaseSettings):
     twilio_from_number: str | None = None
     twilio_webhook_base_url: str | None = None
     twilio_verify_webhook: bool = True
+    twilio_test_numbers: Annotated[list[str], NoDecode] = []
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -97,6 +98,13 @@ class Settings(BaseSettings):
     @field_validator("voice_allowed_audio_types", mode="before")
     @classmethod
     def parse_voice_audio_types(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [item.strip() for item in value.split(",") if item.strip()]
+        return value
+
+    @field_validator("twilio_test_numbers", mode="before")
+    @classmethod
+    def parse_twilio_test_numbers(cls, value: object) -> object:
         if isinstance(value, str):
             return [item.strip() for item in value.split(",") if item.strip()]
         return value
