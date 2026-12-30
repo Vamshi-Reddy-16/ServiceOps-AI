@@ -53,3 +53,11 @@ conda run -n serviceops-ai-m6 pip-audit -r requirements.lock
 The GitHub Actions workflow repeats pip-audit, Bandit, Ruff, pytest, npm audit,
 frontend tests/build and secret scanning. Dependabot is configured for pip, npm
 and GitHub Actions updates.
+# Milestone 7 dependency note
+
+The M7 audit initially found `pypdf 6.21.4` affected by `CVE-2026-150312`.
+The project constraint and lockfile were updated to `pypdf 7.4.2`; a rerun of
+`pip-audit -r requirements.lock` reported no known vulnerabilities. The
+optional `sentence-transformers` extra is intentionally not in the default
+application lock because deterministic mode is the zero-cost test path; its
+version is constrained in `pyproject.toml` for explicit opt-in installation.

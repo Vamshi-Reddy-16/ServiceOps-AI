@@ -177,12 +177,16 @@ pygments==2.21.1
     # via pytest
 pymongo==4.20.3
     # via serviceops-ai (pyproject.toml)
+pypdf==7.4.2
+    # via serviceops-ai (pyproject.toml)
 pytest==9.2.0
     # via serviceops-ai (pyproject.toml)
 python-dotenv==1.2.5
     # via
     #   pydantic-settings
     #   uvicorn
+python-multipart==0.0.37
+    # via serviceops-ai (pyproject.toml)
 pyyaml==6.0.5
     # via
     #   langchain-core

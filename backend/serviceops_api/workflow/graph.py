@@ -13,6 +13,7 @@ from serviceops_api.config import settings
 from serviceops_api.db.models import (
     AllocationStatus,
     FinalScheduleAllocation,
+    KnowledgeDocument,
     TechnicianTimeSlot,
 )
 from serviceops_api.db.mongo import (
@@ -25,10 +26,10 @@ from serviceops_api.db.mongo import (
 from serviceops_api.db.session import SessionLocal
 from serviceops_api.knowledge import (
     LocalKnowledgeRetriever,
-    grounded_answer,
     is_question,
     is_supported_question,
 )
+from serviceops_api.retrieval import hybrid_search
 from serviceops_api.services import (
     NotFoundError,
     SchedulingConflictError,
@@ -658,24 +659,42 @@ def route_after_detail(state: GraphState) -> str:
 
 def rag_agent(state: GraphState) -> GraphState:
     question = state.get("call_response") or ""
+    advanced_hits: list[dict[str, Any]] = []
+    advanced_result: dict[str, Any] | None = None
+    with SessionLocal() as db:
+        if db.scalar(select(KnowledgeDocument.id).limit(1)):
+            advanced_result = hybrid_search(db, question, k=3)
+            advanced_hits = advanced_result["hits"]
+    if advanced_result and advanced_result.get("abstained"):
+        state["validation_issues"] = [
+            *state.get("validation_issues", []),
+            "retrieval evidence below configured threshold",
+        ]
+        return human_handoff(state)
     documents = LocalKnowledgeRetriever().invoke(question)
-    if not documents:
+    if advanced_hits:
+        provider_documents = [
+            {"entry_id": item["source_id"], "content": item["text"]} for item in advanced_hits
+        ]
+        evidence = [
+            {"entry_id": item["source_id"], "source": item["metadata"].get("filename", "uploaded")}
+            for item in advanced_hits
+        ]
+    elif documents:
+        evidence = [
+            {"entry_id": document.metadata["entry_id"], "source": document.metadata["source"]}
+            for document in documents
+        ]
+        provider_documents = [
+            {"entry_id": document.metadata["entry_id"], "content": document.page_content}
+            for document in documents
+        ]
+    else:
         state["validation_issues"] = [
             *state.get("validation_issues", []),
             "unsupported knowledge question",
         ]
         return human_handoff(state)
-    evidence = [
-        {"entry_id": document.metadata["entry_id"], "source": document.metadata["source"]}
-        for document in documents
-    ]
-    provider_documents = [
-        {
-            "entry_id": document.metadata["entry_id"],
-            "content": document.page_content,
-        }
-        for document in documents
-    ]
     model_metadata: dict[str, Any]
     if settings.ai_mode == "gemini":
         try:
@@ -685,18 +704,14 @@ def rag_agent(state: GraphState) -> GraphState:
                 language=state.get("preferred_language", "en"),
             )
         except ModelProviderError as exc:
-            answer, _ = grounded_answer(
-                question, documents, language=state.get("preferred_language", "en")
-            )
+            answer = " ".join(item["content"] for item in provider_documents[:2])
             model_metadata = {
                 "mode": "deterministic_fallback",
                 "status": "provider_failed",
                 "error": str(exc),
             }
     else:
-        answer, _ = grounded_answer(
-            question, documents, language=state.get("preferred_language", "en")
-        )
+        answer = " ".join(item["content"] for item in provider_documents[:2])
         model_metadata = {"mode": "deterministic", "status": "completed"}
     state.update(
         current_node="rag_agent",

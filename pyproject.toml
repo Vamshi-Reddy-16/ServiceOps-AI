@@ -19,6 +19,8 @@ dependencies = [
   "slowapi>=0.1.9,<1.0",
   "redis>=5.2,<7.0",
   "email-validator>=2.2,<3.0",
+  "pypdf>=7.2,<8.0",
+  "python-multipart>=0.0.20,<1.0",
 ]
 
 [project.optional-dependencies]
@@ -36,6 +38,9 @@ ai = [
   "tenacity>=9.0,<10.0",
 ]
 data = []
+retrieval = [
+  "sentence-transformers>=3.3,<6.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["backend"]

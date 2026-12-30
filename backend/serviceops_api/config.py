@@ -37,6 +37,13 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
     ]
     redis_url: str | None = None
+    retrieval_mode: Literal["deterministic", "sentence_transformer"] = "deterministic"
+    embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    retrieval_reranker: Literal["none", "cross_encoder"] = "none"
+    cross_encoder_model: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+    retrieval_evidence_threshold: float = Field(default=0.08, ge=0.0, le=1.0)
+    retrieval_chunk_size: int = Field(default=700, ge=100, le=4000)
+    retrieval_chunk_overlap: int = Field(default=100, ge=0, le=1000)
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

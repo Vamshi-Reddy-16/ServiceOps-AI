@@ -1,0 +1,54 @@
+{
+  "dataset": {
+    "path": "data/retrieval_queries.jsonl",
+    "sha256": "314a1bd61813914bf26149e5505dbed729bbb2b3d2f455e507ad3a0f098b2624",
+    "records": 200,
+    "splits": {
+      "dev": 140,
+      "test": 60
+    }
+  },
+  "configuration": {
+    "k": 3,
+    "corpus_version": "synthetic_faq_v1",
+    "embedding": "deterministic-hash-256 (offline proxy; sentence-transformer optional)",
+    "hardware": "local Apple Silicon/CI CPU"
+  },
+  "methods": {
+    "bm25": {
+      "precision_at_3": 0.1,
+      "recall_at_3": 0.3,
+      "mrr": 0.3,
+      "ndcg_at_3": 0.3,
+      "latency_ms_total": 3.803,
+      "latency_ms_avg": 0.019,
+      "average_latency_ms": 0.019,
+      "unsupported_rejection_count": 0
+    },
+    "dense_hash_proxy": {
+      "precision_at_3": 0.16833333333333333,
+      "recall_at_3": 0.505,
+      "mrr": 0.3375,
+      "ndcg_at_3": 0.38053130194643425,
+      "latency_ms_total": 40.711,
+      "latency_ms_avg": 0.2036,
+      "average_latency_ms": 0.2036,
+      "unsupported_rejection_count": 0
+    },
+    "hybrid_rrf": {
+      "precision_at_3": 0.16833333333333333,
+      "recall_at_3": 0.505,
+      "mrr": 0.385,
+      "ndcg_at_3": 0.4155929753571458,
+      "latency_ms_total": 44.621,
+      "latency_ms_avg": 0.2231,
+      "average_latency_ms": 0.2231,
+      "unsupported_rejection_count": 0
+    }
+  },
+  "limitations": [
+    "Synthetic domain only; not real-world customer performance.",
+    "Dense results use an offline hashed proxy in deterministic evaluation; sentence-transformer mode is an optional runtime integration.",
+    "Unsupported rejection is measured only for queries with no lexical/semantic corpus overlap."
+  ]
+}

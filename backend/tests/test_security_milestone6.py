@@ -105,6 +105,8 @@ def test_all_roles_and_protected_endpoint_matrix(monkeypatch: pytest.MonkeyPatch
         "/api/v1/human-escalations",
         "/api/v1/interactions/unknown/history",
         "/api/v1/visits/unknown/call-responses",
+        "/api/v1/knowledge/documents",
+        "/api/v1/knowledge/benchmark",
     ]
     with TestClient(app) as anonymous:
         for path in protected_reads:
@@ -120,7 +122,20 @@ def test_all_roles_and_protected_endpoint_matrix(monkeypatch: pytest.MonkeyPatch
             )
             csrf = client.cookies.get(settings.csrf_cookie_name)
             for path in protected_reads:
-                assert client.get(path).status_code in {200, 404}
+                response = client.get(path)
+                if path == "/api/v1/knowledge/benchmark":
+                    assert response.status_code == (
+                        200
+                        if role
+                        in {
+                            UserRole.ADMINISTRATOR.value,
+                            UserRole.OPERATIONS_MANAGER.value,
+                            UserRole.READ_ONLY_ANALYST.value,
+                        }
+                        else 403
+                    )
+                else:
+                    assert response.status_code in {200, 404}
             user_status = client.get("/api/v1/auth/users").status_code
             assert user_status == (200 if role == UserRole.ADMINISTRATOR.value else 403)
             audit_status = client.get("/api/v1/auth/audit").status_code

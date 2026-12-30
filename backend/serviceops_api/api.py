@@ -193,7 +193,8 @@ def allocate(
         db.commit()
         db.refresh(allocation)
         slot = db.get(TechnicianTimeSlot, slot_id)
-        assert slot is not None
+        if slot is None:
+            raise HTTPException(status_code=500, detail="Allocated slot could not be reloaded")
         return ScheduleAllocationResponse(
             allocation_id=allocation.id,
             visit_id=visit_id,
