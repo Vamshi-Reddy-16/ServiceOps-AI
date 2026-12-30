@@ -243,3 +243,13 @@ findings for both application images. See
 [docs/security-remediation-m14.md](docs/security-remediation-m14.md) and the
 machine-readable reports under `docs/evidence/`. The `v1.0.0-rc.1` tag is only
 created after the final hosted security workflow passes.
+
+### Milestone 15 — premium dashboard and optional telephony
+
+The Operations Studio now uses the local InsureTwin Sprint visual reference for
+its light editorial workspace, with responsive navigation, refined cards,
+consistent spacing and a retained dark theme. Existing scheduling,
+conversation, voice, RAG, jobs, evaluation and security modules remain backed
+by FastAPI APIs. Optional Twilio setup and deterministic no-call behavior are
+documented in [docs/milestone15.md](docs/milestone15.md). Twilio credentials
+remain server-side; never commit `.env`.

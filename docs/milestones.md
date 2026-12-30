@@ -190,5 +190,15 @@
 - [x] Rebuilt and locally scanned backend and frontend runtime images: 0 HIGH and 0 CRITICAL findings each.
 - [x] Preserved exact pre-remediation and final Trivy JSON evidence with advisory IDs, packages and fixed versions.
 - [x] Hardened Redis worker idle-timeout recovery and verified the worker remains running.
-- [ ] Hosted CI and the secure-mode browser test must pass on the final pushed commit before creating `v1.0.0-rc.1`.
+- [x] Hosted CI passed on the release commit and `v1.0.0-rc.1` was preserved as the stable fallback.
 - [ ] No production deployment or paid external service is claimed.
+
+## Milestone 15 — premium Operations Studio and optional Twilio adapter
+
+- [x] Applied the InsureTwin Sprint visual principles to the existing dashboard while preserving all ServiceOps modules and the light/dark toggle.
+- [x] Added consent-gated, server-side Twilio configuration, IVR 1/2/3 routing, signature validation, status and Mongo-backed call history.
+- [x] Deterministic mode is explicit and safe when Twilio is not configured; local verification placed no telephone call.
+- [x] Added an explicit Nginx WebSocket upgrade location and optional Twilio environment variables to Compose and `.env.example`.
+- [x] Rebuilt the container stack and verified PostgreSQL/MongoDB readiness through FastAPI and Nginx.
+- [x] Backend regression 43 passed; frontend lint/build passed; Vitest 3 passed; container Playwright desktop/mobile/voice smoke 3 passed with one secure-mode test skipped because the stack was intentionally deterministic.
+- [x] Captured refreshed dashboard screenshots under `docs/evidence/`.

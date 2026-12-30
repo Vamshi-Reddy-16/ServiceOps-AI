@@ -22,13 +22,16 @@ export type Escalation = { run_id: string; customer_id: string; visit_id: string
 export type VoiceCapabilities = { stt_mode: string; whisper_available: boolean; configured_model: string; supported_languages: string[]; tts: string; raw_audio_retained_by_default: boolean; max_audio_bytes: number; max_duration_seconds: number }
 export type TranscriptionResult = { transcript: string; language: string; mode: string; model: string; latency_ms: number; warning?: string }
 export type VoiceBenchmark = { results: Record<string, { mean_wer: number; mean_cer: number; mean_latency_ms: number; real_time_factor: number }>; dataset: { name: string; samples_per_language: number; license: string } }
+export type TwilioStatus = { provider: string; enabled: boolean; mode: 'twilio' | 'deterministic'; webhook_validation: boolean; message: string }
+export type TelephonyCall = { run_id: string; customer_id: string; visit_id: string; provider: string; status: string; reason: string; created_at: string }
 export type OptimizationRun = { id: string; service_date: string; status: string; engine: string; objective_weights: Record<string, number>; proposal: { assignments: Array<{ visit_id: string; slot_id: string; reason: string }>; unassigned_visit_ids: string[] }; metrics: Record<string, number>; created_at: string }
 export type BackgroundJob = { id: string; job_type: string; status: string; priority: number; progress: number; result?: Record<string, unknown> | null; error?: string | null; correlation_id: string; attempts: number; worker_id?: string | null; created_at: string; finished_at?: string | null }
 export type EvaluationReport = { evaluation_version: string; run_id: string; mode: string; dataset: { label_status: string; sha256: string }; metrics: Record<string, { cases: number; passed: number; accuracy: number; status: string }>; provider_evaluations: Record<string, { status: string; reason?: string }>; reliability: { status: string; reason?: string }; limitations: string[] }
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, { credentials: 'include', headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) }, ...init })
+  const csrf = document.cookie.split('; ').find((item) => item.startsWith('serviceops_csrf='))?.split('=')[1]
+  const response = await fetch(`${API_BASE}${path}`, { credentials: 'include', headers: { 'Content-Type': 'application/json', ...(csrf && init?.method && init.method !== 'GET' ? { 'X-CSRF-Token': csrf } : {}), ...(init?.headers ?? {}) }, ...init })
   if (!response.ok) { const body = await response.json().catch(() => null) as { detail?: string } | null; throw new Error(body?.detail ?? `Request failed (${response.status})`) }
   if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
@@ -80,6 +83,9 @@ export const api = {
     if (!response.ok) throw new Error('Local TTS unavailable; use browser speech synthesis.')
     return response.blob()
   },
+  twilioStatus: () => request<TwilioStatus>('/twilio/status'),
+  twilioCalls: () => request<TelephonyCall[]>('/twilio/calls'),
+  startTwilioCall: (payload: { customer_id: string; visit_id: string; service_date: string; preferred_language: string; test_number?: string; consent: boolean; run_id?: string }) => request<{ run_id: string; status: string; provider: string; placed: boolean }>('/twilio/calls', { method: 'POST', body: JSON.stringify(payload) }),
   uploadKnowledgeDocument: async (file: File) => {
     const form = new FormData(); form.append('file', file)
     const response = await fetch(`${API_BASE}/knowledge/documents`, { method: 'POST', credentials: 'include', body: form, headers: { 'X-CSRF-Token': document.cookie.split('; ').find((item) => item.startsWith('serviceops_csrf='))?.split('=')[1] ?? '' } })

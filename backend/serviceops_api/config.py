@@ -66,6 +66,12 @@ class Settings(BaseSettings):
         "audio/webm",
         "audio/ogg",
     ]
+    twilio_enabled: bool = False
+    twilio_account_sid: str | None = None
+    twilio_auth_token: str | None = None
+    twilio_from_number: str | None = None
+    twilio_webhook_base_url: str | None = None
+    twilio_verify_webhook: bool = True
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

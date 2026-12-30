@@ -127,3 +127,30 @@ def find_decision_logs(*, run_id: str | None = None, limit: int = 100) -> list[d
         )
     except PyMongoError as exc:
         raise MongoPersistenceError("MongoDB decision log query failed") from exc
+
+
+def record_telephony_call(
+    *, run_id: str, customer_id: str, visit_id: str, provider: str, status: str, reason: str
+) -> str:
+    return _insert(
+        mongo_database.telephony_calls,
+        {
+            "schema_version": 1,
+            "run_id": run_id,
+            "customer_id": customer_id,
+            "visit_id": visit_id,
+            "provider": provider,
+            "status": status,
+            "reason": reason,
+            "created_at": datetime.now(UTC),
+        },
+    )
+
+
+def find_telephony_calls(*, limit: int = 50) -> list[dict[str, Any]]:
+    try:
+        return list(
+            mongo_database.telephony_calls.find({}, {"_id": 0}).sort("created_at", -1).limit(limit)
+        )
+    except PyMongoError as exc:
+        raise MongoPersistenceError("MongoDB telephony query failed") from exc

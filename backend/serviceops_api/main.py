@@ -19,6 +19,7 @@ from serviceops_api.jobs_api import router as jobs_router
 from serviceops_api.reporting_api import router as reporting_router
 from serviceops_api.retrieval_api import router as retrieval_router
 from serviceops_api.telemetry import increment, prometheus_text
+from serviceops_api.twilio_api import router as twilio_router
 from serviceops_api.voice_api import router as voice_router
 
 
@@ -122,6 +123,7 @@ app.include_router(voice_router)
 app.include_router(jobs_router)
 app.include_router(evaluation_router)
 app.include_router(reporting_router)
+app.include_router(twilio_router)
 
 
 @app.get("/api/v1/health", response_model=HealthResponse, tags=["system"])

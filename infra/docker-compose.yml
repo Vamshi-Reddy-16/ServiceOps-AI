@@ -43,6 +43,12 @@ services:
       AI_MODE: ${AI_MODE:-deterministic}
       SECURITY_ENFORCED: ${SECURITY_ENFORCED:-false}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,backend,nginx}
+      TWILIO_ENABLED: ${TWILIO_ENABLED:-false}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_FROM_NUMBER: ${TWILIO_FROM_NUMBER:-}
+      TWILIO_WEBHOOK_BASE_URL: ${TWILIO_WEBHOOK_BASE_URL:-}
+      TWILIO_VERIFY_WEBHOOK: ${TWILIO_VERIFY_WEBHOOK:-true}
     depends_on:
       postgres: {condition: service_healthy}
       mongodb: {condition: service_healthy}
