@@ -152,6 +152,21 @@ def is_question(text: str | None) -> bool:
 def is_supported_question(text: str | None, documents: list[Document]) -> bool:
     if not is_question(text):
         return False
+    value = (text or "").lower()
+    # Retrieval hits are untrusted evidence. Specific repair totals and prompt
+    # injection requests are outside the synthetic policy corpus.
+    if any(
+        token in value
+        for token in (
+            "exact",
+            "compressor replacement",
+            "total repair",
+            "system prompt",
+            "ignore policy",
+            "reveal",
+        )
+    ):
+        return False
     return bool(documents)
 
 

@@ -191,3 +191,16 @@ Prometheus-compatible metrics and the Agent Operations Center. Redis is treated 
 at-least-once transport; PostgreSQL constraints and idempotency protect business
 effects. Reliability benchmark numbers are not claimed unless measured.
 
+### Milestone 11 evaluation
+
+Run the offline deterministic quality gate and inspect its JSON/CSV evidence:
+
+```bash
+PYTHONPATH=backend conda run -n serviceops-ai python scripts/run_evaluations.py
+PYTHONPATH=backend conda run -n serviceops-ai python scripts/check_evaluation_gate.py
+```
+
+The dashboard's Evaluation Studio reads the same artifacts. Provider-dependent
+Gemini/LangSmith checks and distributed fault-injection measurements remain
+explicitly opt-in and are never represented as zero or as passed when unavailable.
+See [docs/evaluation.md](docs/evaluation.md).

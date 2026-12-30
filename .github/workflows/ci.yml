@@ -67,6 +67,10 @@ jobs:
         run: pip-audit -r requirements.lock
       - name: Backend tests
         run: pytest -q
+      - name: Deterministic evaluation gate
+        run: |
+          PYTHONPATH=backend python scripts/run_evaluations.py
+          PYTHONPATH=backend python scripts/check_evaluation_gate.py
       - name: Frontend checks
         working-directory: frontend
         run: |

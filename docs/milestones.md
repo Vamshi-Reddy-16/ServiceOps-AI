@@ -154,3 +154,13 @@
 - [x] Verified real local Redis enqueue/worker execution, duplicate suppression, PostgreSQL checkpoints and MongoDB outbox synchronization.
 - [ ] Controlled worker-kill, Redis-outage and concurrent throughput experiments remain unmeasured; no recovery-time or throughput claims are made.
 
+## Milestone 11 — empirical evaluation and reliability
+
+- [x] Deterministic versioned evaluation suites for extraction, intent, grounding and escalation.
+- [x] JSON and CSV evidence artifacts with dataset fingerprint and explicit thresholds.
+- [x] CI deterministic regression gate.
+- [x] Evaluation Studio API and dashboard with unavailable-state handling and downloads.
+- [x] Safe local reliability script measuring real PostgreSQL enqueue latency.
+- [ ] Controlled worker termination, Redis/Mongo outage and dead-letter experiments (opt-in; not run automatically).
+- [ ] Bounded live Gemini comparisons and fresh LangSmith trace references (credential/quota dependent).
+- [ ] Hosted CI verification for this milestone.

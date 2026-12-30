@@ -24,6 +24,7 @@ export type TranscriptionResult = { transcript: string; language: string; mode: 
 export type VoiceBenchmark = { results: Record<string, { mean_wer: number; mean_cer: number; mean_latency_ms: number; real_time_factor: number }>; dataset: { name: string; samples_per_language: number; license: string } }
 export type OptimizationRun = { id: string; service_date: string; status: string; engine: string; objective_weights: Record<string, number>; proposal: { assignments: Array<{ visit_id: string; slot_id: string; reason: string }>; unassigned_visit_ids: string[] }; metrics: Record<string, number>; created_at: string }
 export type BackgroundJob = { id: string; job_type: string; status: string; priority: number; progress: number; result?: Record<string, unknown> | null; error?: string | null; correlation_id: string; attempts: number; worker_id?: string | null; created_at: string; finished_at?: string | null }
+export type EvaluationReport = { evaluation_version: string; run_id: string; mode: string; dataset: { label_status: string; sha256: string }; metrics: Record<string, { cases: number; passed: number; accuracy: number; status: string }>; provider_evaluations: Record<string, { status: string; reason?: string }>; reliability: { status: string; reason?: string }; limitations: string[] }
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -58,6 +59,10 @@ export const api = {
   retryJob: (id: string) => request<BackgroundJob>(`/jobs/${id}/retry`, { method: 'POST' }),
   jobMetrics: () => request<{ counts: Record<string, number>; redis_available?: boolean; worker_transport: string; delivery_semantics: string }>('/jobs/metrics'),
   jobEvents: (id: string) => new EventSource(`${API_BASE}/jobs/${id}/events`, { withCredentials: true }),
+  evaluationLatest: () => request<EvaluationReport>('/evaluations/latest'),
+  evaluationReliability: () => request<Record<string, unknown>>('/evaluations/reliability'),
+  runEvaluation: (idempotency_key: string) => request<{ job_id: string; status: string; mode: string }>('/evaluations/run', { method: 'POST', body: JSON.stringify({ suite: 'deterministic', idempotency_key: idempotency_key }) }),
+  evaluationDownload: (format: 'json' | 'csv') => `${API_BASE}/evaluations/download?format=${format}`,
   voiceCapabilities: () => request<VoiceCapabilities>('/voice/capabilities'),
   voiceBenchmark: () => request<VoiceBenchmark>('/voice/benchmark'),
   transcribe: async (file: File, language: string, fallbackText: string) => {

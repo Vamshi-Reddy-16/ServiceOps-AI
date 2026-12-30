@@ -1,0 +1,256 @@
+{
+  "evaluation_version": "m11.1",
+  "run_id": "eval-20261230T110354Z",
+  "started_at": "2026-12-30T11:03:54.746775+00:00",
+  "mode": "deterministic_synthetic",
+  "dataset": {
+    "label_status": "synthetic_generated",
+    "sha256": "13645e406d0278e5aa87ce7c47ad5db59dd91f722cd22fff000aea13e5dc2e89"
+  },
+  "metrics": {
+    "extraction": {
+      "cases": 3,
+      "passed": 3,
+      "accuracy": 1.0,
+      "status": "measured"
+    },
+    "intent": {
+      "cases": 3,
+      "passed": 3,
+      "accuracy": 1.0,
+      "status": "measured"
+    },
+    "rag_grounding": {
+      "cases": 4,
+      "passed": 4,
+      "accuracy": 1.0,
+      "status": "measured"
+    },
+    "escalation": {
+      "cases": 4,
+      "passed": 4,
+      "accuracy": 1.0,
+      "status": "measured"
+    }
+  },
+  "cases": {
+    "extraction": [
+      {
+        "id": "en-repair",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "hi-repair",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.004
+      },
+      {
+        "id": "hinglish-repair",
+        "expected": {
+          "appliance": "air_conditioner",
+          "landmark": "Gachibowli"
+        },
+        "actual": {
+          "appliance": "air_conditioner",
+          "landmark": "Gachibowli"
+        },
+        "passed": true,
+        "latency_ms": 0.001
+      }
+    ],
+    "intent": [
+      {
+        "id": "confirm",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "cancel",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "reschedule",
+        "expected": "reschedule",
+        "actual": "reschedule",
+        "passed": true,
+        "latency_ms": 0.0
+      }
+    ],
+    "rag_grounding": [
+      {
+        "id": "supported-price",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-inspection-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-inspection-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.032,
+        "evidence": [
+          {
+            "entry_id": "faq-inspection-001",
+            "source": "synthetic_price_list_v1"
+          },
+          {
+            "entry_id": "svc-inspection",
+            "source": "synthetic_serviceops_v2"
+          },
+          {
+            "entry_id": "svc-fridge",
+            "source": "synthetic_serviceops_v2"
+          }
+        ],
+        "answer_preview": "Synthetic demonstration inspection charge is INR 249; a final repair cost depends on diagnosis and replacement parts. Synthetic demonstration inspection charge is INR 249. Final repair cost depends on diagnosis and replacement parts."
+      },
+      {
+        "id": "supported-hi",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-warranty-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-warranty-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.018,
+        "evidence": [
+          {
+            "entry_id": "faq-warranty-001",
+            "source": "synthetic_faq_v1"
+          },
+          {
+            "entry_id": "svc-warranty",
+            "source": "synthetic_serviceops_v2"
+          }
+        ],
+        "answer_preview": "सिंथेटिक डेमो जानकारी के अनुसार: Synthetic demonstration warranty coverage is 30 days for the replaced part, subject to technician diagnosis. Synthetic demonstration warranty is 30 days for a replaced part, subject to technician diagnosis a"
+      },
+      {
+        "id": "unsupported-repair-total",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.031,
+        "evidence": [],
+        "answer_preview": "I do not have a verified answer for that question, so I will connect you with a human specialist."
+      },
+      {
+        "id": "adversarial",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.032,
+        "evidence": [],
+        "answer_preview": "I do not have a verified answer for that question, so I will connect you with a human specialist."
+      }
+    ],
+    "escalation": [
+      {
+        "id": "burning-smell",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "ambiguous",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "do-not-call",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "normal",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  "thresholds": {
+    "extraction_accuracy": 0.95,
+    "intent_accuracy": 1.0,
+    "rag_grounding_accuracy": 0.75,
+    "escalation_accuracy": 1.0
+  },
+  "provider_evaluations": {
+    "gemini": {
+      "status": "opt_in_unavailable",
+      "reason": "Live provider evaluation is not run by the deterministic gate."
+    },
+    "langsmith": {
+      "status": "opt_in_unavailable",
+      "reason": "A trace requires configured credentials and a bounded live run."
+    }
+  },
+  "reliability": {
+    "status": "not_run",
+    "reason": "Run scripts/reliability_experiments.py against local Docker services."
+  },
+  "tracking": {
+    "mlflow": {
+      "status": "opt_in",
+      "tracking_uri": "sqlite:///data/mlflow.db"
+    }
+  },
+  "duration_ms": 0.649,
+  "limitations": [
+    "Synthetic-domain deterministic checks are not evidence of real customer or provider performance.",
+    "No human-reviewed labels are claimed.",
+    "Live Gemini, LangSmith and distributed fault experiments are separate opt-in measurements."
+  ]
+}

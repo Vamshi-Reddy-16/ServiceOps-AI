@@ -1,0 +1,15 @@
+suite,case_id,passed,latency_ms
+extraction,en-repair,True,0.001
+extraction,hi-repair,True,0.004
+extraction,hinglish-repair,True,0.001
+intent,confirm,True,0.0
+intent,cancel,True,0.0
+intent,reschedule,True,0.0
+rag_grounding,supported-price,True,0.032
+rag_grounding,supported-hi,True,0.018
+rag_grounding,unsupported-repair-total,True,0.031
+rag_grounding,adversarial,True,0.032
+escalation,burning-smell,True,0.001
+escalation,ambiguous,True,0.001
+escalation,do-not-call,True,0.001
+escalation,normal,True,0.0

@@ -46,8 +46,16 @@ def transcription(payload: dict, job_id: str) -> dict:
 
 
 def ai_evaluation(payload: dict, job_id: str) -> dict:
+    from serviceops_api.evaluation import run_deterministic_evaluation
+
     update_progress(job_id, 50)
-    return {"mode": payload.get("mode", "deterministic"), "status": "completed", "synthetic": True}
+    if payload.get("mode", "deterministic") != "deterministic":
+        raise ValueError(
+            "live evaluation is opt-in and must be executed by an authorized bounded runner"
+        )
+    result = run_deterministic_evaluation()
+    update_progress(job_id, 90, result["metrics"])
+    return result
 
 
 def full_day_simulation(payload: dict, job_id: str) -> dict:

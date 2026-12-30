@@ -1,0 +1,46 @@
+{
+  "evaluation_version": "m11.1",
+  "started_at": "2026-12-30T11:05:50.224444+00:00",
+  "services": {
+    "postgres": true,
+    "mongodb": true,
+    "redis_configured": true,
+    "redis_reachable": true
+  },
+  "measurements": [
+    {
+      "name": "durable_enqueue",
+      "status": "measured",
+      "jobs": 20,
+      "p50_ms": 2.7931249933317304,
+      "p95_ms": 5.141375004313886,
+      "p99_ms": 5.141375004313886,
+      "note": "PostgreSQL enqueue latency; completion requires a running worker."
+    },
+    {
+      "name": "worker_termination_recovery",
+      "status": "not_run",
+      "reason": "Requires an isolated worker process and explicit lease-expiry experiment."
+    },
+    {
+      "name": "redis_outage_recovery",
+      "status": "not_run",
+      "reason": "Shared Redis is not stopped automatically."
+    },
+    {
+      "name": "mongodb_outage_outbox_recovery",
+      "status": "not_run",
+      "reason": "Requires operator-controlled container stop/start."
+    },
+    {
+      "name": "dead_letter_processing",
+      "status": "not_run",
+      "reason": "No failure injection was executed."
+    }
+  ],
+  "duration_ms": 119.796,
+  "limitations": [
+    "No fault is inferred from an idle worker.",
+    "This script never stops shared Docker services automatically."
+  ]
+}
