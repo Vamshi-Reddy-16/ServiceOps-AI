@@ -93,10 +93,17 @@ jobs:
           docker compose -f infra/docker-compose.yml config -q
           docker build --file infra/backend.Dockerfile --tag serviceops-ai-backend:ci .
           docker build --file infra/frontend.Dockerfile --tag serviceops-ai-frontend:ci .
-      - name: Container vulnerability scan
+      - name: Scan backend container image
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: serviceops-ai-backend:ci
+          format: table
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+      - name: Scan frontend container image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: serviceops-ai-frontend:ci
           format: table
           severity: CRITICAL,HIGH
           exit-code: '1'

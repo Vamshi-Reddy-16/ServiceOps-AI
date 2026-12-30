@@ -1,9 +1,10 @@
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.12-alpine3.22@sha256:a190708a2dec1bd18b1decb539f8e8f5407abaa9bf39cacda583f7f8c11db322 AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app/backend
 RUN addgroup --system serviceops && adduser --system --ingroup serviceops serviceops
 WORKDIR /app
-COPY requirements.lock /tmp/requirements.lock
-RUN pip install --no-cache-dir -r /tmp/requirements.lock
+RUN apk upgrade --no-cache
+COPY requirements.runtime.lock /tmp/requirements.runtime.lock
+RUN pip install --no-cache-dir -r /tmp/requirements.runtime.lock
 COPY pyproject.toml README.md ./
 COPY alembic.ini ./
 COPY backend ./backend

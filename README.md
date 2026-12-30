@@ -234,3 +234,12 @@ lease recovery, Redis wake-up outage recovery, MongoDB outbox recovery and
 dead-letter processing. Live Gemini and LangSmith remain unavailable unless the
 current shell has authorized credentials and quota; the implementation does not
 turn that absence into a fabricated result.
+
+### Milestone 14 release audit
+
+The backend and frontend runtime images use pinned Alpine digests and separate
+runtime dependencies. Final local Trivy scans report zero HIGH/CRITICAL
+findings for both application images. See
+[docs/security-remediation-m14.md](docs/security-remediation-m14.md) and the
+machine-readable reports under `docs/evidence/`. The `v1.0.0-rc.1` tag is only
+created after the final hosted security workflow passes.

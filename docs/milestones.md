@@ -179,6 +179,16 @@
 - [x] Added full Compose stack with migration ordering, health checks, persistent volumes, worker, Nginx, Prometheus and Grafana.
 - [x] Added real Prometheus scrape configuration and provisioned Grafana dashboards.
 - [x] Added PostgreSQL/MongoDB backup and restore scripts and executed a local round-trip.
-- [x] Verified the containerized dashboard through Playwright: 5 passed, 1 security-mode test skipped by its existing environment guard.
+- [x] Verified the containerized dashboard through Playwright: 5 default-mode tests passed; the opt-in secure-mode test also passed separately with enforced security.
 - [x] Verified local ARM64 image builds, API readiness, report export and resource snapshot.
 - [ ] No cloud/production deployment is claimed; live Gemini/LangSmith remain credential-dependent.
+
+## Milestone 14 — final security remediation and release preparation
+
+- [x] Evaluated maintained Python, Node and Nginx Alpine images and pinned verified digests.
+- [x] Added package upgrades in both runtime images and removed test/lint packages from the backend runtime lock.
+- [x] Rebuilt and locally scanned backend and frontend runtime images: 0 HIGH and 0 CRITICAL findings each.
+- [x] Preserved exact pre-remediation and final Trivy JSON evidence with advisory IDs, packages and fixed versions.
+- [x] Hardened Redis worker idle-timeout recovery and verified the worker remains running.
+- [ ] Hosted CI and the secure-mode browser test must pass on the final pushed commit before creating `v1.0.0-rc.1`.
+- [ ] No production deployment or paid external service is claimed.

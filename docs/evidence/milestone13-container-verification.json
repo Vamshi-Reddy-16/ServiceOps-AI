@@ -30,7 +30,7 @@
     "restore_result": "1817 MongoDB documents restored with 0 failures; PostgreSQL restore completed",
     "post_restore_checks": {"customers": 138, "visits": 52, "call_transcripts": 900, "readiness": true}
   },
-  "browser": {"base_url": "http://127.0.0.1:8080", "passed": 5, "skipped": 1, "failed": 0, "screenshot": "docs/evidence/dashboard-agent-operations.png"},
+  "browser": {"base_url": "http://127.0.0.1:8080", "passed": 5, "secure_mode_passed": 1, "skipped_in_default_mode": 1, "failed": 0, "screenshot": "docs/evidence/dashboard-agent-operations.png"},
   "resource_snapshot": {"backend_mib": 106.9, "postgres_mib": 33.81, "mongodb_mib": 192.1, "redis_mib": 10.62, "prometheus_mib": 22.04, "grafana_mib": 78.57, "nginx_mib": 8.41},
-  "limitations": ["No cloud or production deployment was performed.", "The existing security-mode Playwright test was skipped by its environment guard.", "Resource values are one local idle snapshot, not capacity benchmarks."]
+  "limitations": ["No cloud or production deployment was performed.", "The security-mode test is opt-in in the default deterministic run; it passed separately with SECURITY_E2E=1 and SECURITY_ENFORCED=true.", "Resource values are one local idle snapshot, not capacity benchmarks."]
 }

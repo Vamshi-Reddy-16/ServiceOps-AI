@@ -18,6 +18,12 @@ Prometheus and Grafana data. Backend and frontend application images run as the
 non-root `serviceops` user; credentials are supplied only through environment
 variables and are never copied into images.
 
+The backend runtime is pinned to a Python 3.12 Alpine digest and the frontend
+runtime is pinned to an Nginx 1.29 Alpine digest. Both runtime images upgrade
+their base package set during the build. The runtime dependency lock excludes
+test and lint tools; see `docs/security-remediation-m14.md` for exact digests
+and Trivy evidence.
+
 Endpoints:
 
 - Dashboard: `http://localhost:8080`
