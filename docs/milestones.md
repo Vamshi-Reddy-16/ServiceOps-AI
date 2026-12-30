@@ -172,3 +172,13 @@
 - [x] Expanded deterministic synthetic evaluation to exactly 100 labeled scenarios.
 - [x] Executed controlled local worker recovery, Redis/Mongo outage, outbox recovery and dead-letter tests.
 - [ ] Live Gemini model comparison and fresh LangSmith traces require configured credentials and confirmed quota; no live call is claimed when unavailable.
+
+## Milestone 13 — containerized infrastructure and observability
+
+- [x] Added non-root multi-stage backend and frontend images.
+- [x] Added full Compose stack with migration ordering, health checks, persistent volumes, worker, Nginx, Prometheus and Grafana.
+- [x] Added real Prometheus scrape configuration and provisioned Grafana dashboards.
+- [x] Added PostgreSQL/MongoDB backup and restore scripts and executed a local round-trip.
+- [x] Verified the containerized dashboard through Playwright: 5 passed, 1 security-mode test skipped by its existing environment guard.
+- [x] Verified local ARM64 image builds, API readiness, report export and resource snapshot.
+- [ ] No cloud/production deployment is claimed; live Gemini/LangSmith remain credential-dependent.

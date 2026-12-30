@@ -88,3 +88,15 @@ jobs:
         with:
           path: .
           artifact-name: serviceops-ai-sbom.spdx.json
+      - name: Validate and build container images
+        run: |
+          docker compose -f infra/docker-compose.yml config -q
+          docker build --file infra/backend.Dockerfile --tag serviceops-ai-backend:ci .
+          docker build --file infra/frontend.Dockerfile --tag serviceops-ai-frontend:ci .
+      - name: Container vulnerability scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: serviceops-ai-backend:ci
+          format: table
+          severity: CRITICAL,HIGH
+          exit-code: '1'

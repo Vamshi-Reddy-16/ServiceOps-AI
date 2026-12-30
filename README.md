@@ -212,6 +212,22 @@ navigation, command palette (`Ctrl/Cmd+K`), dark/light theme toggle and report
 downloads. Reports are generated from PostgreSQL/job/evaluation evidence, redact
 customer PII and are available as JSON, CSV or PDF through `/api/v1/reports`.
 
+### Milestone 13 containerized deployment
+
+Run the complete local stack with Docker Compose:
+
+```bash
+export PATH="$HOME/.docker/bin:/Applications/Docker.app/Contents/Resources/bin:$PATH"
+docker compose -f infra/docker-compose.yml up -d --build
+curl http://localhost:8080/api/v1/readiness
+```
+
+This starts the migration job, FastAPI, worker, React/Nginx, PostgreSQL,
+MongoDB, Redis, Prometheus and Grafana. See
+[docs/deployment.md](docs/deployment.md) for health checks, backups, restore
+verification and observability. This is local deployment readiness evidence,
+not a claim of production or cloud deployment.
+
 The controlled local reliability evidence is written to
 `docs/evidence/milestone11-reliability.json`. It includes worker termination and
 lease recovery, Redis wake-up outage recovery, MongoDB outbox recovery and

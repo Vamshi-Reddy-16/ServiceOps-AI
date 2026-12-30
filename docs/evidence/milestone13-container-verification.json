@@ -1,0 +1,36 @@
+{
+  "milestone": "13",
+  "verified_at": "2026-12-30T11:48:00+05:30",
+  "deployment_scope": "local Docker Compose on Apple Silicon; not a production deployment",
+  "architecture": "aarch64",
+  "images": {
+    "backend": "linux/arm64",
+    "frontend": "linux/arm64"
+  },
+  "services": {
+    "postgres": "healthy",
+    "mongodb": "healthy",
+    "redis": "healthy",
+    "migrate": "completed_successfully",
+    "backend": "healthy",
+    "worker": "running; healthcheck disabled because it is not an HTTP server",
+    "frontend": "healthy",
+    "nginx": "running",
+    "prometheus": "running and ready",
+    "grafana": "running"
+  },
+  "api": {
+    "proxy_health": true,
+    "proxy_readiness": {"ready": true, "postgres": true, "mongodb": true},
+    "pdf_export": {"http_status": 200, "bytes": 1397, "valid_pdf": true}
+  },
+  "backup_restore": {
+    "postgres_before": {"customers": 138, "visits": 52, "checkpoints": 697, "outbox": 701},
+    "mongodb_backup_documents": {"workflow_runs": 350, "call_transcripts": 900, "agent_decision_logs": 223, "human_escalations": 210, "extracted_customer_details": 134},
+    "restore_result": "1817 MongoDB documents restored with 0 failures; PostgreSQL restore completed",
+    "post_restore_checks": {"customers": 138, "visits": 52, "call_transcripts": 900, "readiness": true}
+  },
+  "browser": {"base_url": "http://127.0.0.1:8080", "passed": 5, "skipped": 1, "failed": 0, "screenshot": "docs/evidence/dashboard-agent-operations.png"},
+  "resource_snapshot": {"backend_mib": 106.9, "postgres_mib": 33.81, "mongodb_mib": 192.1, "redis_mib": 10.62, "prometheus_mib": 22.04, "grafana_mib": 78.57, "nginx_mib": 8.41},
+  "limitations": ["No cloud or production deployment was performed.", "The existing security-mode Playwright test was skipped by its environment guard.", "Resource values are one local idle snapshot, not capacity benchmarks."]
+}
