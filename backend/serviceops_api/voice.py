@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import math
 import platform
 import subprocess
 import tempfile
@@ -97,10 +98,34 @@ def validate_audio(*, content: bytes, media_type: str | None) -> float | None:
 def audio_activity(content: bytes, *, media_type: str | None = None) -> dict[str, float | bool]:
     """Small local energy VAD used only for turn boundaries, not speech recognition."""
     validate_audio(content=content, media_type=media_type)
-    import numpy as np
+    # Keep the VAD available in the base API install. Transformer transcription
+    # may use NumPy, but an absent optional voice dependency must not disable
+    # silence detection or the deterministic fallback.
+    if content.startswith(b"RIFF"):
+        import wave
+        from array import array
 
-    samples = _decode_audio(content)
-    rms = float(np.sqrt(np.mean(np.square(samples)))) if len(samples) else 0.0
+        try:
+            with wave.open(io.BytesIO(content), "rb") as handle:
+                raw = handle.readframes(handle.getnframes())
+                channels = handle.getnchannels()
+                sample_width = handle.getsampwidth()
+            if sample_width == 2:
+                values = array("h")
+                values.frombytes(raw)
+                if values and channels > 1:
+                    values = array("h", values[::channels])
+                rms = (
+                    math.sqrt(sum(value * value for value in values) / len(values)) / 32768.0
+                    if values
+                    else 0.0
+                )
+            else:
+                rms = 0.0
+        except (EOFError, wave.Error):
+            rms = 0.0
+    else:
+        rms = 0.0
     return {"rms": round(rms, 6), "speech_present": rms >= settings.voice_vad_rms_threshold}
 
 
