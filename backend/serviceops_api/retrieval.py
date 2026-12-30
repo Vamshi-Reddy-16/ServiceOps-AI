@@ -95,8 +95,11 @@ class EmbeddingProvider:
     def name(self) -> str:
         return settings.embedding_model if self.model else "deterministic-hash-256"
 
-    def encode(self, texts: list[str]) -> list[list[float]]:
+    def encode(self, texts: list[str], *, kind: str = "passage") -> list[list[float]]:
         if self.model:
+            if "multilingual-e5" in settings.embedding_model:
+                prefix = "query: " if kind == "query" else "passage: "
+                texts = [prefix + text for text in texts]
             return [
                 vector.tolist() for vector in self.model.encode(texts, normalize_embeddings=True)
             ]
@@ -143,7 +146,7 @@ def ingest_document(
     db.flush()
     chunks = chunk_text(text)
     provider = EmbeddingProvider()
-    vectors = provider.encode(chunks)
+    vectors = provider.encode(chunks, kind="passage")
     for index, (chunk, vector) in enumerate(zip(chunks, vectors, strict=True)):
         db.add(
             KnowledgeChunk(
@@ -221,7 +224,7 @@ def hybrid_search(db: Session, query: str, *, k: int = 5) -> dict[str, Any]:
         )
     )
     provider = EmbeddingProvider()
-    query_vector = provider.encode([query])[0]
+    query_vector = provider.encode([query], kind="query")[0]
     lexical = _bm25(query, chunks)
     semantic = {chunk.id: _cosine(chunk.embedding, query_vector) for chunk in chunks}
     lexical_order = sorted(chunks, key=lambda item: lexical.get(item.id, 0.0), reverse=True)

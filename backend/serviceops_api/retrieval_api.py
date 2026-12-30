@@ -93,7 +93,11 @@ def benchmark_report(
         import json
         from pathlib import Path
 
-        return json.loads(Path("docs/evidence/retrieval-benchmark.json").read_text())
+        real_report = Path("docs/evidence/retrieval-benchmark-real.json")
+        report = (
+            real_report if real_report.exists() else Path("docs/evidence/retrieval-benchmark.json")
+        )
+        return json.loads(report.read_text())
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="No benchmark report has been generated")
 

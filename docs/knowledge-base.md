@@ -15,9 +15,10 @@ scheduling state, not for generated answers.
 
 Retrieval combines BM25 lexical scores, cosine similarity and reciprocal-rank
 fusion. Deterministic hashed vectors are the offline default. Optional
-`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` embeddings and a
+`intfloat/multilingual-e5-small` embeddings and a multilingual mMARCO
 CrossEncoder reranker are configurable without introducing a paid vector
-database. Below-threshold queries abstain and escalate rather than inventing
-evidence. The checked-in 200-query report is a synthetic-domain fixture with
-an offline dense proxy, not manually reviewed customer data or production
-performance.
+database. E5 query and passage prefixes are applied explicitly. Below-threshold
+queries abstain and escalate rather than inventing evidence. The real-weight
+evaluation and its data-quality audit are documented in
+`docs/retrieval-evaluation.md`; the hash-proxy report remains a separately
+labelled offline baseline.

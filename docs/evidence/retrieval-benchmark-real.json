@@ -1,0 +1,341 @@
+{
+  "dataset": {
+    "path": "data/retrieval_queries.jsonl",
+    "sha256": "314a1bd61813914bf26149e5505dbed729bbb2b3d2f455e507ad3a0f098b2624",
+    "records": 200,
+    "dev": 140,
+    "test": 60,
+    "audit": {
+      "label_status": "synthetic-reviewed-fixture; not human-reviewed or independently verified",
+      "records": 200,
+      "unique_normalized_queries": 11,
+      "duplicate_rows": 189,
+      "duplicate_groups": 11,
+      "cross_language_duplicate_groups": 11,
+      "hard_negative_count": 11,
+      "unsupported_count": 8,
+      "finding": "The fixture contains repeated templates and cross-language label leakage; metrics must be read as synthetic-domain evidence, not generalization."
+    }
+  },
+  "models": {
+    "embedding": {
+      "identifier": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimension": 384,
+      "load_seconds": 6.562
+    },
+    "reranker": {
+      "identifier": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+      "license": "Apache-2.0"
+    }
+  },
+  "runtime": {
+    "hardware": "macOS-27.3-arm64-arm-64bit",
+    "torch": "2.16.0",
+    "passage_indexing_latency_ms": 127.113,
+    "embedding_query_latency_ms": 159.637,
+    "reranking_latency_ms": 4033.501
+  },
+  "methods": {
+    "bm25": {
+      "precision_at_3": 0.10909090909090909,
+      "recall_at_3": 0.32727272727272727,
+      "mrr": 0.32727272727272727,
+      "ndcg_at_3": 0.32727272727272727,
+      "abstention": {
+        "threshold_calibrated_on": "dev only",
+        "threshold": 0.0,
+        "precision": 0.9166666666666666,
+        "recall": 1.0,
+        "f1": 0.9565217391304348,
+        "false_acceptance_rate": 1.0,
+        "supported_query_coverage": 1.0,
+        "heldout_records": 60
+      },
+      "failure_analysis_top10": [
+        {
+          "query_id": "retrieval-0002",
+          "query": "निरीक्षण शुल्क कितना है?",
+          "expected": [
+            "faq-inspection-001"
+          ],
+          "top_ids": []
+        },
+        {
+          "query_id": "retrieval-0003",
+          "query": "visit timings kya hain?",
+          "expected": [
+            "faq-timings-001"
+          ],
+          "top_ids": []
+        },
+        {
+          "query_id": "retrieval-0004",
+          "query": "Which appliances are supported?",
+          "expected": [
+            "faq-appliances-001"
+          ],
+          "top_ids": [
+            "faq-payment-001",
+            "faq-timings-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0005",
+          "query": "क्या मैं समय बदल सकता हूं?",
+          "expected": [
+            "faq-reschedule-001"
+          ],
+          "top_ids": []
+        },
+        {
+          "query_id": "retrieval-0006",
+          "query": "cancel karne ke baad kya hoga?",
+          "expected": [
+            "faq-cancel-001"
+          ],
+          "top_ids": []
+        },
+        {
+          "query_id": "retrieval-0008",
+          "query": "तकनीशियन कब आएंगे?",
+          "expected": [
+            "faq-arrival-001"
+          ],
+          "top_ids": []
+        },
+        {
+          "query_id": "retrieval-0011",
+          "query": "निरीक्षण शुल्क कितना है?",
+          "expected": [
+            "faq-inspection-001"
+          ],
+          "top_ids": []
+        },
+        {
+          "query_id": "retrieval-0012",
+          "query": "visit timings kya hain?",
+          "expected": [
+            "faq-timings-001"
+          ],
+          "top_ids": []
+        },
+        {
+          "query_id": "retrieval-0013",
+          "query": "Which appliances are supported?",
+          "expected": [
+            "faq-appliances-001"
+          ],
+          "top_ids": [
+            "faq-payment-001",
+            "faq-timings-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0014",
+          "query": "क्या मैं समय बदल सकता हूं?",
+          "expected": [
+            "faq-reschedule-001"
+          ],
+          "top_ids": []
+        }
+      ]
+    },
+    "hash_proxy": {
+      "precision_at_3": 0.18787878787878787,
+      "recall_at_3": 0.5636363636363636,
+      "mrr": 0.37272727272727274,
+      "ndcg_at_3": 0.4218561235714354,
+      "abstention": {
+        "threshold_calibrated_on": "dev only",
+        "threshold": 0.316227766016838,
+        "precision": 1.0,
+        "recall": 0.21818181818181817,
+        "f1": 0.3582089552238806,
+        "false_acceptance_rate": 0.0,
+        "supported_query_coverage": 0.21818181818181817,
+        "heldout_records": 60
+      },
+      "failure_analysis_top10": [
+        {
+          "query_id": "retrieval-0002",
+          "query": "निरीक्षण शुल्क कितना है?",
+          "expected": [
+            "faq-inspection-001"
+          ],
+          "top_ids": [
+            "faq-coverage-001",
+            "faq-appliances-001",
+            "faq-reschedule-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0004",
+          "query": "Which appliances are supported?",
+          "expected": [
+            "faq-appliances-001"
+          ],
+          "top_ids": [
+            "faq-warranty-001",
+            "faq-payment-001",
+            "faq-timings-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0005",
+          "query": "क्या मैं समय बदल सकता हूं?",
+          "expected": [
+            "faq-reschedule-001"
+          ],
+          "top_ids": [
+            "faq-arrival-001",
+            "faq-coverage-001",
+            "faq-inspection-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0008",
+          "query": "तकनीशियन कब आएंगे?",
+          "expected": [
+            "faq-arrival-001"
+          ],
+          "top_ids": [
+            "faq-coverage-001",
+            "faq-inspection-001",
+            "faq-timings-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0011",
+          "query": "निरीक्षण शुल्क कितना है?",
+          "expected": [
+            "faq-inspection-001"
+          ],
+          "top_ids": [
+            "faq-coverage-001",
+            "faq-appliances-001",
+            "faq-reschedule-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0013",
+          "query": "Which appliances are supported?",
+          "expected": [
+            "faq-appliances-001"
+          ],
+          "top_ids": [
+            "faq-warranty-001",
+            "faq-payment-001",
+            "faq-timings-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0014",
+          "query": "क्या मैं समय बदल सकता हूं?",
+          "expected": [
+            "faq-reschedule-001"
+          ],
+          "top_ids": [
+            "faq-arrival-001",
+            "faq-coverage-001",
+            "faq-inspection-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0017",
+          "query": "तकनीशियन कब आएंगे?",
+          "expected": [
+            "faq-arrival-001"
+          ],
+          "top_ids": [
+            "faq-coverage-001",
+            "faq-inspection-001",
+            "faq-timings-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0020",
+          "query": "निरीक्षण शुल्क कितना है?",
+          "expected": [
+            "faq-inspection-001"
+          ],
+          "top_ids": [
+            "faq-coverage-001",
+            "faq-appliances-001",
+            "faq-reschedule-001"
+          ]
+        },
+        {
+          "query_id": "retrieval-0022",
+          "query": "Which appliances are supported?",
+          "expected": [
+            "faq-appliances-001"
+          ],
+          "top_ids": [
+            "faq-warranty-001",
+            "faq-payment-001",
+            "faq-timings-001"
+          ]
+        }
+      ]
+    },
+    "transformer_dense": {
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "mrr": 0.8848484848484848,
+      "ndcg_at_3": 0.914283245844159,
+      "abstention": {
+        "threshold_calibrated_on": "dev only",
+        "threshold": 0.8285794854164124,
+        "precision": 1.0,
+        "recall": 0.6727272727272727,
+        "f1": 0.8043478260869565,
+        "false_acceptance_rate": 0.0,
+        "supported_query_coverage": 0.6727272727272727,
+        "heldout_records": 60
+      },
+      "failure_analysis_top10": []
+    },
+    "hybrid": {
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "mrr": 0.8121212121212121,
+      "ndcg_at_3": 0.8597377912987045,
+      "abstention": {
+        "threshold_calibrated_on": "dev only",
+        "threshold": 0.01639344262295082,
+        "precision": 0.9166666666666666,
+        "recall": 1.0,
+        "f1": 0.9565217391304348,
+        "false_acceptance_rate": 1.0,
+        "supported_query_coverage": 1.0,
+        "heldout_records": 60
+      },
+      "failure_analysis_top10": []
+    },
+    "hybrid_rerank": {
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "mrr": 0.8909090909090909,
+      "ndcg_at_3": 0.9194755825974089,
+      "abstention": {
+        "threshold_calibrated_on": "dev only",
+        "threshold": -6.066447734832764,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_acceptance_rate": 0.0,
+        "supported_query_coverage": 1.0,
+        "heldout_records": 60
+      },
+      "failure_analysis_top10": []
+    }
+  },
+  "baseline_note": "hash_proxy is a separately labeled offline baseline; transformer_dense and hybrid use loaded model weights.",
+  "limitations": [
+    "Synthetic labels are not independently verified.",
+    "The audit found repeated templates and cross-language duplicate leakage.",
+    "Scores must not be generalized to real customer traffic."
+  ]
+}

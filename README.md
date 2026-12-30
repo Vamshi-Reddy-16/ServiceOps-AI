@@ -120,7 +120,12 @@ Generate the exact 200-record evaluation fixture and report with:
 ```bash
 PYTHONPATH=backend python scripts/generate_retrieval_dataset.py
 PYTHONPATH=backend python scripts/evaluate_retrieval.py
+HF_HUB_DISABLE_XET=1 PYTHONPATH=backend python scripts/evaluate_real_retrieval.py
 ```
+
+The second command requires `requirements-retrieval.lock` and downloads the
+MIT-licensed E5-small and Apache-2.0 multilingual mMARCO weights. It fails if
+weights cannot load; it does not fall back to the hash proxy.
 
 PostgreSQL is used for customers, technicians, canonical time slots, visits, call-response history and final allocations because these records require foreign keys, constraints and transactions. MongoDB is used for transcripts, extracted details, decision logs and human escalation records because these documents are append-oriented, schema-versioned conversation artifacts. PostgreSQL remains the authoritative scheduling source.
 

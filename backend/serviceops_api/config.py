@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     ]
     redis_url: str | None = None
     retrieval_mode: Literal["deterministic", "sentence_transformer"] = "deterministic"
-    embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    embedding_model: str = "intfloat/multilingual-e5-small"
     retrieval_reranker: Literal["none", "cross_encoder"] = "none"
     cross_encoder_model: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
     retrieval_evidence_threshold: float = Field(default=0.08, ge=0.0, le=1.0)

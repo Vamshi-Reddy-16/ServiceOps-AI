@@ -68,3 +68,17 @@ def test_benchmark_is_versioned_and_exactly_two_hundred_rows() -> None:
     assert report["dataset"]["records"] == 200
     assert report["dataset"]["splits"] == {"dev": 140, "test": 60}
     assert {"bm25", "dense_hash_proxy", "hybrid_rrf"} <= report["methods"].keys()
+
+
+def test_real_benchmark_is_explicitly_model_backed() -> None:
+    report = json.loads(Path("docs/evidence/retrieval-benchmark-real.json").read_text())
+    assert report["models"]["embedding"]["identifier"] == "intfloat/multilingual-e5-small"
+    assert report["models"]["embedding"]["dimension"] == 384
+    assert (
+        report["models"]["reranker"]["identifier"] == "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+    )
+    assert (
+        report["methods"]["transformer_dense"]["abstention"]["threshold_calibrated_on"]
+        == "dev only"
+    )
+    assert report["dataset"]["audit"]["label_status"].startswith("synthetic")

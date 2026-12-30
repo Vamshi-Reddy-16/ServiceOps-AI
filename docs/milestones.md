@@ -104,3 +104,13 @@
 - [x] Measured BM25, dense hashed offline proxy and hybrid RRF metrics in `docs/evidence/retrieval-benchmark.json`.
 - [ ] A manually reviewed, real-world multilingual relevance set and downloaded sentence-transformer benchmark remain follow-up work; the checked-in benchmark explicitly uses synthetic fixtures and an offline deterministic proxy.
 
+## Milestone 7B — real semantic retrieval verification
+
+- [x] Downloaded and executed `intfloat/multilingual-e5-small` weights locally on Apple Silicon; recorded 384-dimensional embeddings and runtime metadata.
+- [x] Downloaded and executed the Apache-2.0 multilingual mMARCO MiniLM CrossEncoder; recorded real reranker inference latency.
+- [x] Added a separate real-weight evaluator for BM25, hash proxy, transformer dense, hybrid RRF and hybrid reranking.
+- [x] Added development-only threshold calibration, held-out abstention metrics and query-level failure analysis.
+- [x] Added an explicit relevance-data audit documenting duplicate templates, cross-language leakage and synthetic label status.
+- [x] Updated the dashboard benchmark view to label real model-weight results separately from the hash baseline.
+- [ ] Replacing the synthetic fixture with an independently verified, manually reviewed relevance set remains required before claiming production-quality evaluation.
+
