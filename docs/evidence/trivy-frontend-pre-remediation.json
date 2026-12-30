@@ -8,294 +8,6 @@
   "ArtifactID": "sha256:f0b7c0f6a73012214d81e37e7ab482b794dc5f469da221806238be109621283c",
   "ArtifactName": "/work/serviceops-release-frontend2.tar",
   "ArtifactType": "container_image",
-  "Metadata": {
-    "Size": 63260672,
-    "OS": {
-      "Family": "alpine",
-      "Name": "3.23.4"
-    },
-    "ImageID": "sha256:3699325539b19486120ab6cbede0c394e688988a2211b13f391c0d4038f8d5ae",
-    "DiffIDs": [
-      "sha256:a8d26d037006414043b277ecb95287692d0960219289d9e27b0bcea0ce233b02",
-      "sha256:257e65be0ed4bf3534235b52fda54bd942788b6baf7d5666061a2f361b062c4a",
-      "sha256:33a80384617ddb8d6265698a2c457fcff4ece9efff9e634b800f9f9909b2ebce",
-      "sha256:331ddb8f920db402ea6824dc03ea0f36c33dd7634fdf55588e8457d807e59105",
-      "sha256:741a05ecf745cbe2819f97d1b8b4a58ed6cc9d718046f3fde16746c998b25c4e",
-      "sha256:1eb24dfa6d46b4230eedc1749c46925e6e7af799004cfe1fe4be485600a31a39",
-      "sha256:e7d873bb729e5649bd2e75cae267fdea3a27566dbdfdfde940931790459725fa",
-      "sha256:0d0ac2b1a7779aca4f67fee492b376599d7b435ef5cb322da9c7e3329a197255",
-      "sha256:945c78a25f2fe038a22c1bfb140c177e627ba3f6cbcb8498ad7ddfa93fec04b0",
-      "sha256:1ddb5593cfca2f30b9cad29cfb0a89046a61851c120e885ce021a01b254b1d36",
-      "sha256:a8688272f2cc0448950f234efdaecf3eac6d570f2c905a14d33b22534452e034"
-    ],
-    "RepoTags": [
-      "serviceops-ai-frontend:release-check2"
-    ],
-    "Reference": "serviceops-ai-frontend:release-check2",
-    "ImageConfig": {
-      "architecture": "arm64",
-      "created": "2026-12-30T12:10:18.649101305Z",
-      "history": [
-        {
-          "created": "2026-04-15T20:01:25.793704917Z",
-          "created_by": "ADD alpine-minirootfs-3.23.4-aarch64.tar.gz / # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-15T20:01:25.793704917Z",
-          "created_by": "CMD [\"/bin/sh\"]",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T20:16:18.347590372Z",
-          "created_by": "LABEL maintainer=NGINX Docker Maintainers \u003cdocker-maint@nginx.com\u003e",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T20:16:18.347590372Z",
-          "created_by": "ENV NGINX_VERSION=1.29.8",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T20:16:18.347590372Z",
-          "created_by": "ENV PKG_RELEASE=1",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T20:16:18.347590372Z",
-          "created_by": "ENV DYNPKG_RELEASE=1",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T20:16:18.347590372Z",
-          "created_by": "RUN /bin/sh -c set -x     \u0026\u0026 addgroup -g 101 -S nginx     \u0026\u0026 adduser -S -D -H -u 101 -h /var/cache/nginx -s /sbin/nologin -G nginx -g nginx nginx     \u0026\u0026 apkArch=\"$(cat /etc/apk/arch)\"     \u0026\u0026 nginxPackages=\"         nginx=${NGINX_VERSION}-r${PKG_RELEASE}     \"     \u0026\u0026 apk add --no-cache --virtual .checksum-deps         openssl     \u0026\u0026 case \"$apkArch\" in         x86_64|aarch64)             set -x             \u0026\u0026 KEY_SHA512=\"e09fa32f0a0eab2b879ccbbc4d0e4fb9751486eedda75e35fac65802cc9faa266425edf83e261137a2f4d16281ce2c1a5f4502930fe75154723da014214f0655\"             \u0026\u0026 wget -O /tmp/nginx_signing.rsa.pub https://nginx.org/keys/nginx_signing.rsa.pub             \u0026\u0026 if echo \"$KEY_SHA512 */tmp/nginx_signing.rsa.pub\" | sha512sum -c -; then                 echo \"key verification succeeded!\";                 mv /tmp/nginx_signing.rsa.pub /etc/apk/keys/;             else                 echo \"key verification failed!\";                 exit 1;             fi             \u0026\u0026 DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository \"@nginxorg https://nginx.org/packages/mainline/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\"                        ${nginxPackages/=/@nginxorg=})             \u0026\u0026 apk add --no-cache $DEPS             \u0026\u0026 apk add --repositories-file /dev/null -X \"https://nginx.org/packages/mainline/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\" --no-cache $nginxPackages             ;;         *)             set -x             \u0026\u0026 tempDir=\"$(mktemp -d)\"             \u0026\u0026 chown nobody:nobody $tempDir             \u0026\u0026 apk add --no-cache --virtual .build-deps                 gcc                 libc-dev                 make                 openssl-dev                 pcre2-dev                 zlib-dev                 linux-headers                 bash                 alpine-sdk                 findutils                 curl             \u0026\u0026 su nobody -s /bin/sh -c \"                 export HOME=${tempDir}                 \u0026\u0026 cd ${tempDir}                 \u0026\u0026 curl -f -L -O https://github.com/nginx/pkg-oss/archive/${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 PKGOSSCHECKSUM=\\\"7074c3ba1ece708140afd0220b16df77651fbb56cc012e901bc1c4a80531872b7a58ad97a28357646575ce625e94a0540796c045f95d33e40e6d3874ce7b3d79 *${NGINX_VERSION}-${PKG_RELEASE}.tar.gz\\\"                 \u0026\u0026 if [ \\\"\\$(openssl sha512 -r ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz)\\\" = \\\"\\$PKGOSSCHECKSUM\\\" ]; then                     echo \\\"pkg-oss tarball checksum verification succeeded!\\\";                 else                     echo \\\"pkg-oss tarball checksum verification failed!\\\";                     exit 1;                 fi                 \u0026\u0026 tar xzvf ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 cd pkg-oss-${NGINX_VERSION}-${PKG_RELEASE}                 \u0026\u0026 cd alpine                 \u0026\u0026 make base                 \u0026\u0026 apk index --allow-untrusted -o ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz ${tempDir}/packages/alpine/${apkArch}/*.apk                 \u0026\u0026 abuild-sign -k ${tempDir}/.abuild/abuild-key.rsa ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz                 \"             \u0026\u0026 cp ${tempDir}/.abuild/abuild-key.rsa.pub /etc/apk/keys/             \u0026\u0026 apk del --no-network .build-deps             \u0026\u0026 DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository \"@nginxorg ${tempDir}/packages/alpine/\"                        ${nginxPackages/=/@nginxorg=})             \u0026\u0026 apk add --no-cache $DEPS             \u0026\u0026 apk add --repositories-file /dev/null -X ${tempDir}/packages/alpine/ --no-cache $nginxPackages             ;;     esac     \u0026\u0026 apk del --no-network .checksum-deps     \u0026\u0026 if [ -n \"$tempDir\" ]; then rm -rf \"$tempDir\"; fi     \u0026\u0026 if [ -f \"/etc/apk/keys/abuild-key.rsa.pub\" ]; then rm -f /etc/apk/keys/abuild-key.rsa.pub; fi     \u0026\u0026 apk add --no-cache gettext-envsubst     \u0026\u0026 apk add --no-cache tzdata     \u0026\u0026 ln -sf /dev/stdout /var/log/nginx/access.log     \u0026\u0026 ln -sf /dev/stderr /var/log/nginx/error.log     \u0026\u0026 mkdir /docker-entrypoint.d # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-15T20:16:18.376788024Z",
-          "created_by": "COPY docker-entrypoint.sh / # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-15T20:16:18.40780046Z",
-          "created_by": "COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-15T20:16:18.436809335Z",
-          "created_by": "COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-15T20:16:18.46569048Z",
-          "created_by": "COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-15T20:16:18.494225475Z",
-          "created_by": "COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-15T20:16:18.494225475Z",
-          "created_by": "ENTRYPOINT [\"/docker-entrypoint.sh\"]",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T20:16:18.494225475Z",
-          "created_by": "EXPOSE map[80/tcp:{}]",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T20:16:18.494225475Z",
-          "created_by": "STOPSIGNAL SIGQUIT",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T20:16:18.494225475Z",
-          "created_by": "CMD [\"nginx\" \"-g\" \"daemon off;\"]",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T21:33:45.189575645Z",
-          "created_by": "ENV NJS_VERSION=0.9.6",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T21:33:45.189575645Z",
-          "created_by": "ENV NJS_RELEASE=1",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T21:33:45.189575645Z",
-          "created_by": "ENV ACME_VERSION=0.3.1",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-15T21:33:45.189575645Z",
-          "created_by": "RUN /bin/sh -c set -x     \u0026\u0026 apkArch=\"$(cat /etc/apk/arch)\"     \u0026\u0026 nginxPackages=\"         nginx=${NGINX_VERSION}-r${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}.${NJS_VERSION}-r${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}.${ACME_VERSION}-r${PKG_RELEASE}     \"     \u0026\u0026 apk add --no-cache --virtual .checksum-deps         openssl     \u0026\u0026 case \"$apkArch\" in         x86_64|aarch64)             apk add -X \"https://nginx.org/packages/mainline/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\" --no-cache $nginxPackages             ;;         *)             set -x             \u0026\u0026 tempDir=\"$(mktemp -d)\"             \u0026\u0026 chown nobody:nobody $tempDir             \u0026\u0026 apk add --no-cache --virtual .build-deps                 gcc                 libc-dev                 make                 openssl-dev                 pcre2-dev                 zlib-dev                 linux-headers                 libxslt-dev                 gd-dev                 geoip-dev                 libedit-dev                 bash                 alpine-sdk                 findutils                 curl                 cargo                 clang-libclang             \u0026\u0026 su nobody -s /bin/sh -c \"                 export HOME=${tempDir}                 \u0026\u0026 cd ${tempDir}                 \u0026\u0026 curl -f -L -O https://github.com/nginx/pkg-oss/archive/${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 PKGOSSCHECKSUM=\\\"7074c3ba1ece708140afd0220b16df77651fbb56cc012e901bc1c4a80531872b7a58ad97a28357646575ce625e94a0540796c045f95d33e40e6d3874ce7b3d79 *${NGINX_VERSION}-${PKG_RELEASE}.tar.gz\\\"                 \u0026\u0026 if [ \\\"\\$(openssl sha512 -r ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz)\\\" = \\\"\\$PKGOSSCHECKSUM\\\" ]; then                     echo \\\"pkg-oss tarball checksum verification succeeded!\\\";                 else                     echo \\\"pkg-oss tarball checksum verification failed!\\\";                     exit 1;                 fi                 \u0026\u0026 tar xzvf ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 cd pkg-oss-${NGINX_VERSION}-${PKG_RELEASE}                 \u0026\u0026 cd alpine                 \u0026\u0026 export BUILDTARGET=\\\"module-geoip module-image-filter module-njs module-xslt module-acme\\\"                 \u0026\u0026 if [ \\\"\\$(apk --print-arch)\\\" = \\\"armhf\\\" ]; then BUILDTARGET=\\\"\\$( echo \\$BUILDTARGET | sed 's,module-acme,,' )\\\"; fi                 \u0026\u0026 make \\$BUILDTARGET                 \u0026\u0026 apk index --allow-untrusted -o ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz ${tempDir}/packages/alpine/${apkArch}/*.apk                 \u0026\u0026 abuild-sign -k ${tempDir}/.abuild/abuild-key.rsa ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz                 \"             \u0026\u0026 cp ${tempDir}/.abuild/abuild-key.rsa.pub /etc/apk/keys/             \u0026\u0026 apk del --no-network .build-deps             \u0026\u0026 if [ \"$apkArch\" = \"armhf\" ]; then nginxPackages=\"$( echo $nginxPackages | sed 's,nginx-module-acme=.*,,')\"; fi             \u0026\u0026 apk add -X ${tempDir}/packages/alpine/ --no-cache $nginxPackages             ;;     esac     \u0026\u0026 apk del --no-network .checksum-deps     \u0026\u0026 if [ -n \"$tempDir\" ]; then rm -rf \"$tempDir\"; fi     \u0026\u0026 if [ -f \"/etc/apk/keys/abuild-key.rsa.pub\" ]; then rm -f /etc/apk/keys/abuild-key.rsa.pub; fi     \u0026\u0026 apk add --no-cache curl ca-certificates # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:10:18.627804888Z",
-          "created_by": "RUN /bin/sh -c addgroup -S serviceops \u0026\u0026 adduser -S serviceops -G serviceops \u0026\u0026 mkdir -p /var/cache/nginx /var/run /var/log/nginx \u0026\u0026 chown -R serviceops:serviceops /var/cache/nginx /var/run /var/log/nginx /usr/share/nginx/html # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:10:18.63753218Z",
-          "created_by": "COPY infra/nginx.conf /etc/nginx/nginx.conf # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:10:18.649101305Z",
-          "created_by": "COPY /app/dist /usr/share/nginx/html # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:10:18.649101305Z",
-          "created_by": "USER serviceops",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-12-30T12:10:18.649101305Z",
-          "created_by": "EXPOSE 8080/tcp",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-12-30T12:10:18.649101305Z",
-          "created_by": "HEALTHCHECK {Test:[CMD-SHELL wget -q -O /dev/null http://127.0.0.1:8080/] Interval:10s Timeout:5s StartPeriod:0s StartInterval:0s Retries:6}",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        }
-      ],
-      "os": "linux",
-      "rootfs": {
-        "type": "layers",
-        "diff_ids": [
-          "sha256:a8d26d037006414043b277ecb95287692d0960219289d9e27b0bcea0ce233b02",
-          "sha256:257e65be0ed4bf3534235b52fda54bd942788b6baf7d5666061a2f361b062c4a",
-          "sha256:33a80384617ddb8d6265698a2c457fcff4ece9efff9e634b800f9f9909b2ebce",
-          "sha256:331ddb8f920db402ea6824dc03ea0f36c33dd7634fdf55588e8457d807e59105",
-          "sha256:741a05ecf745cbe2819f97d1b8b4a58ed6cc9d718046f3fde16746c998b25c4e",
-          "sha256:1eb24dfa6d46b4230eedc1749c46925e6e7af799004cfe1fe4be485600a31a39",
-          "sha256:e7d873bb729e5649bd2e75cae267fdea3a27566dbdfdfde940931790459725fa",
-          "sha256:0d0ac2b1a7779aca4f67fee492b376599d7b435ef5cb322da9c7e3329a197255",
-          "sha256:945c78a25f2fe038a22c1bfb140c177e627ba3f6cbcb8498ad7ddfa93fec04b0",
-          "sha256:1ddb5593cfca2f30b9cad29cfb0a89046a61851c120e885ce021a01b254b1d36",
-          "sha256:a8688272f2cc0448950f234efdaecf3eac6d570f2c905a14d33b22534452e034"
-        ]
-      },
-      "config": {
-        "Cmd": [
-          "nginx",
-          "-g",
-          "daemon off;"
-        ],
-        "Healthcheck": {
-          "Test": [
-            "CMD-SHELL",
-            "wget -q -O /dev/null http://127.0.0.1:8080/"
-          ],
-          "Interval": 10000000000,
-          "Timeout": 5000000000,
-          "Retries": 6
-        },
-        "Entrypoint": [
-          "/docker-entrypoint.sh"
-        ],
-        "Env": [
-          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-          "NGINX_VERSION=1.29.8",
-          "PKG_RELEASE=1",
-          "DYNPKG_RELEASE=1",
-          "NJS_VERSION=0.9.6",
-          "NJS_RELEASE=1",
-          "ACME_VERSION=0.3.1"
-        ],
-        "Labels": {
-          "maintainer": "NGINX Docker Maintainers \u003cdocker-maint@nginx.com\u003e"
-        },
-        "User": "serviceops",
-        "WorkingDir": "/",
-        "ExposedPorts": {
-          "80/tcp": {},
-          "8080/tcp": {}
-        },
-        "StopSignal": "SIGQUIT"
-      }
-    },
-    "Layers": [
-      {
-        "Size": 8977920,
-        "Digest": "sha256:d17f077ada118cc762df373ff803592abf2dfa3ddafaa7381e364dd27a88fca7",
-        "DiffID": "sha256:a8d26d037006414043b277ecb95287692d0960219289d9e27b0bcea0ce233b02"
-      },
-      {
-        "Size": 4968960,
-        "Digest": "sha256:910c2a6cad6dc66c2058f7ef9d3dbb2dfded05a92d6ba4d7ebfc39fc3f74a1e3",
-        "DiffID": "sha256:257e65be0ed4bf3534235b52fda54bd942788b6baf7d5666061a2f361b062c4a"
-      },
-      {
-        "Size": 3584,
-        "Digest": "sha256:a89d14ef5abe21dda8850d86d557cfa12c57a34bdcbe1c782fb851ec0c52b750",
-        "DiffID": "sha256:33a80384617ddb8d6265698a2c457fcff4ece9efff9e634b800f9f9909b2ebce"
-      },
-      {
-        "Size": 4608,
-        "Digest": "sha256:a96b658a00feada62d1fac10d4f49ff5da15023f0e29708ff59127bf7b0e03d2",
-        "DiffID": "sha256:331ddb8f920db402ea6824dc03ea0f36c33dd7634fdf55588e8457d807e59105"
-      },
-      {
-        "Size": 2560,
-        "Digest": "sha256:10cbc192f783597fdf87a6e883b139c1b18228e8ee4313665026137d6a31077d",
-        "DiffID": "sha256:741a05ecf745cbe2819f97d1b8b4a58ed6cc9d718046f3fde16746c998b25c4e"
-      },
-      {
-        "Size": 5120,
-        "Digest": "sha256:634f1d1ce0f777ef20ee9c698a3022175abda8611de03efb010559c7c411f23c",
-        "DiffID": "sha256:1eb24dfa6d46b4230eedc1749c46925e6e7af799004cfe1fe4be485600a31a39"
-      },
-      {
-        "Size": 7168,
-        "Digest": "sha256:83fbf849ee89c6ab0fe1aadcf6a85dcc275070854ee1ca76ee88eb24d9f524af",
-        "DiffID": "sha256:e7d873bb729e5649bd2e75cae267fdea3a27566dbdfdfde940931790459725fa"
-      },
-      {
-        "Size": 48973824,
-        "Digest": "sha256:662c8d6f66200adef0cf551c6decc52e200f0a30d11eb042708157398efaeb48",
-        "DiffID": "sha256:0d0ac2b1a7779aca4f67fee492b376599d7b435ef5cb322da9c7e3329a197255"
-      },
-      {
-        "Size": 19456,
-        "Digest": "sha256:9ae4d5234290d2c320239542a04db6b2929d90a967aca41b212204274a12b233",
-        "DiffID": "sha256:945c78a25f2fe038a22c1bfb140c177e627ba3f6cbcb8498ad7ddfa93fec04b0"
-      },
-      {
-        "Size": 3584,
-        "Digest": "sha256:86e66e0d1044f10cd057b1f26381b32d3b076aa5bda26db1d1e6b1488c098d4b",
-        "DiffID": "sha256:1ddb5593cfca2f30b9cad29cfb0a89046a61851c120e885ce021a01b254b1d36"
-      },
-      {
-        "Size": 293888,
-        "Digest": "sha256:fd69048c6ef6b1dd6c04443f5ad625578830b65895ccc7c5af35a0f5c68c7fc5",
-        "DiffID": "sha256:a8688272f2cc0448950f234efdaecf3eac6d570f2c905a14d33b22534452e034"
-      }
-    ]
-  },
   "Results": [
     {
       "Target": "/work/serviceops-release-frontend2.tar (alpine 3.23.4)",
@@ -306,7 +18,7 @@
           "ID": "alpine-baselayout@3.7.2-r0",
           "Name": "alpine-baselayout",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "3e836d04bd2aec3c"
           },
           "Version": "3.7.2-r0",
@@ -316,7 +28,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "alpine-baselayout-data@3.7.2-r0",
             "busybox-binsh@1.37.0-r30"
@@ -347,7 +59,7 @@
           "ID": "alpine-baselayout-data@3.7.2-r0",
           "Name": "alpine-baselayout-data",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "45030c6120d17023"
           },
           "Version": "3.7.2-r0",
@@ -357,7 +69,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:d17f077ada118cc762df373ff803592abf2dfa3ddafaa7381e364dd27a88fca7",
             "DiffID": "sha256:a8d26d037006414043b277ecb95287692d0960219289d9e27b0bcea0ce233b02"
@@ -386,7 +98,7 @@
           "ID": "alpine-keys@2.6-r0",
           "Name": "alpine-keys",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "eef5bbd499c35822"
           },
           "Version": "2.6-r0",
@@ -396,7 +108,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:d17f077ada118cc762df373ff803592abf2dfa3ddafaa7381e364dd27a88fca7",
             "DiffID": "sha256:a8d26d037006414043b277ecb95287692d0960219289d9e27b0bcea0ce233b02"
@@ -450,7 +162,7 @@
           "ID": "alpine-release@3.23.4-r0",
           "Name": "alpine-release",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/alpine-release@3.23.4-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/alpine-release@3.23.4-r0?arch=aarch64&distro=3.23.4",
             "UID": "907551e829ff2743"
           },
           "Version": "3.23.4-r0",
@@ -460,7 +172,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "alpine-keys@2.6-r0"
           ],
@@ -482,7 +194,7 @@
           "ID": "aom-libs@3.13.1-r1",
           "Name": "aom-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=aarch64&distro=3.23.4",
             "UID": "c93edb0cae0907e7"
           },
           "Version": "3.13.1-r1",
@@ -493,7 +205,7 @@
             "BSD-2-Clause",
             "custom"
           ],
-          "Maintainer": "Oleg Titov \u003coleg.titov@gmail.com\u003e",
+          "Maintainer": "Oleg Titov <oleg.titov@gmail.com>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -512,7 +224,7 @@
           "ID": "apk-tools@3.0.6-r0",
           "Name": "apk-tools",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/apk-tools@3.0.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/apk-tools@3.0.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "93d32a8fc8570dcc"
           },
           "Version": "3.0.6-r0",
@@ -522,7 +234,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "ca-certificates-bundle@20260413-r0",
             "libapk@3.0.6-r0",
@@ -544,7 +256,7 @@
           "ID": "brotli-libs@1.2.0-r0",
           "Name": "brotli-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=aarch64&distro=3.23.4",
             "UID": "59c7c65b8d2f1117"
           },
           "Version": "1.2.0-r0",
@@ -554,7 +266,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "prspkt \u003cprspkt@protonmail.com\u003e",
+          "Maintainer": "prspkt <prspkt@protonmail.com>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -577,7 +289,7 @@
           "ID": "busybox@1.37.0-r30",
           "Name": "busybox",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/busybox@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "961acdffc157ee00"
           },
           "Version": "1.37.0-r30",
@@ -587,7 +299,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "Maintainer": "Sören Tempel <soeren+alpine@soeren-tempel.net>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -611,7 +323,7 @@
           "ID": "busybox-binsh@1.37.0-r30",
           "Name": "busybox-binsh",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "cc5cd489c4f06e08"
           },
           "Version": "1.37.0-r30",
@@ -621,7 +333,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "Maintainer": "Sören Tempel <soeren+alpine@soeren-tempel.net>",
           "DependsOn": [
             "busybox@1.37.0-r30"
           ],
@@ -639,7 +351,7 @@
           "ID": "c-ares@1.34.6-r0",
           "Name": "c-ares",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "f48008473b5e1f9c"
           },
           "Version": "1.34.6-r0",
@@ -649,7 +361,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Carlo Landmeter \u003cclandmeter@alpinelinux.org\u003e",
+          "Maintainer": "Carlo Landmeter <clandmeter@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -668,7 +380,7 @@
           "ID": "ca-certificates@20260413-r0",
           "Name": "ca-certificates",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ca-certificates@20260413-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/ca-certificates@20260413-r0?arch=aarch64&distro=3.23.4",
             "UID": "8be593473a930154"
           },
           "Version": "20260413-r0",
@@ -679,7 +391,7 @@
             "MPL-2.0",
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r30",
             "libcrypto3@3.5.6-r0",
@@ -848,7 +560,7 @@
           "ID": "ca-certificates-bundle@20260413-r0",
           "Name": "ca-certificates-bundle",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ca-certificates-bundle@20260413-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/ca-certificates-bundle@20260413-r0?arch=aarch64&distro=3.23.4",
             "UID": "39b77a7241297f9d"
           },
           "Version": "20260413-r0",
@@ -859,7 +571,7 @@
             "MPL-2.0",
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:d17f077ada118cc762df373ff803592abf2dfa3ddafaa7381e364dd27a88fca7",
             "DiffID": "sha256:a8d26d037006414043b277ecb95287692d0960219289d9e27b0bcea0ce233b02"
@@ -877,7 +589,7 @@
           "ID": "curl@8.17.0-r1",
           "Name": "curl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "Version": "8.17.0-r1",
@@ -887,7 +599,7 @@
           "Licenses": [
             "curl"
           ],
-          "Maintainer": "Achill Gilgenast \u003cachill@achill.org\u003e",
+          "Maintainer": "Achill Gilgenast <achill@achill.org>",
           "DependsOn": [
             "libcurl@8.17.0-r1",
             "musl@1.2.5-r23",
@@ -908,7 +620,7 @@
           "ID": "fontconfig@2.17.1-r0",
           "Name": "fontconfig",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=aarch64&distro=3.23.4",
             "UID": "e004ffd6116799e1"
           },
           "Version": "2.17.1-r0",
@@ -918,7 +630,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r30",
             "freetype@2.14.1-r0",
@@ -1018,7 +730,7 @@
           "ID": "freetype@2.14.1-r0",
           "Name": "freetype",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/freetype@2.14.1-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/freetype@2.14.1-r0?arch=aarch64&distro=3.23.4",
             "UID": "9d9f877c20176756"
           },
           "Version": "2.14.1-r0",
@@ -1029,7 +741,7 @@
             "FTL",
             "GPL-2.0-or-later"
           ],
-          "Maintainer": "Carlo Landmeter \u003cclandmeter@alpinelinux.org\u003e",
+          "Maintainer": "Carlo Landmeter <clandmeter@alpinelinux.org>",
           "DependsOn": [
             "brotli-libs@1.2.0-r0",
             "libbz2@1.0.8-r6",
@@ -1052,7 +764,7 @@
           "ID": "geoip@1.6.12-r6",
           "Name": "geoip",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/geoip@1.6.12-r6?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/geoip@1.6.12-r6?arch=aarch64&distro=3.23.4",
             "UID": "f897641a5a529c93"
           },
           "Version": "1.6.12-r6",
@@ -1062,7 +774,7 @@
           "Licenses": [
             "LGPL-2.1-or-later"
           ],
-          "Maintainer": "Leonardo Arena \u003crnalrd@alpinelinux.org\u003e",
+          "Maintainer": "Leonardo Arena <rnalrd@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1083,7 +795,7 @@
           "ID": "gettext-envsubst@0.24.1-r1",
           "Name": "gettext-envsubst",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/gettext-envsubst@0.24.1-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/gettext-envsubst@0.24.1-r1?arch=aarch64&distro=3.23.4",
             "UID": "6a9be30e16483b4f"
           },
           "Version": "0.24.1-r1",
@@ -1095,7 +807,7 @@
             "LGPL-2.1-or-later",
             "MIT"
           ],
-          "Maintainer": "Carlo Landmeter \u003cclandmeter@alpinelinux.org\u003e",
+          "Maintainer": "Carlo Landmeter <clandmeter@alpinelinux.org>",
           "DependsOn": [
             "libintl@0.24.1-r1",
             "musl@1.2.5-r23"
@@ -1114,7 +826,7 @@
           "ID": "libapk@3.0.6-r0",
           "Name": "libapk",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libapk@3.0.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libapk@3.0.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "144a86955acced36"
           },
           "Version": "3.0.6-r0",
@@ -1124,7 +836,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libcrypto3@3.5.6-r0",
             "libssl3@3.5.6-r0",
@@ -1145,7 +857,7 @@
           "ID": "libavif@1.3.0-r0",
           "Name": "libavif",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libavif@1.3.0-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libavif@1.3.0-r0?arch=aarch64&distro=3.23.4",
             "UID": "1310074de50ac65b"
           },
           "Version": "1.3.0-r0",
@@ -1155,7 +867,7 @@
           "Licenses": [
             "BSD-2-Clause"
           ],
-          "Maintainer": "Bart Ribbers \u003cbribbers@disroot.org\u003e",
+          "Maintainer": "Bart Ribbers <bribbers@disroot.org>",
           "DependsOn": [
             "aom-libs@3.13.1-r1",
             "libdav1d@1.5.2-r0",
@@ -1177,7 +889,7 @@
           "ID": "libbsd@0.12.2-r0",
           "Name": "libbsd",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libbsd@0.12.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libbsd@0.12.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "6d238ceaad755b48"
           },
           "Version": "0.12.2-r0",
@@ -1187,7 +899,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libmd@1.1.0-r0",
             "musl@1.2.5-r23"
@@ -1207,7 +919,7 @@
           "ID": "libbz2@1.0.8-r6",
           "Name": "libbz2",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=aarch64&distro=3.23.4",
             "UID": "8054884a96f48884"
           },
           "Version": "1.0.8-r6",
@@ -1217,7 +929,7 @@
           "Licenses": [
             "bzip-2-1.0.6"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1236,7 +948,7 @@
           "ID": "libcrypto3@3.5.6-r0",
           "Name": "libcrypto3",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "f8a73d72270e6aa0"
           },
           "Version": "3.5.6-r0",
@@ -1246,7 +958,7 @@
           "Licenses": [
             "Apache-2.0"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1273,7 +985,7 @@
           "ID": "libcurl@8.17.0-r1",
           "Name": "libcurl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "Version": "8.17.0-r1",
@@ -1283,7 +995,7 @@
           "Licenses": [
             "curl"
           ],
-          "Maintainer": "Achill Gilgenast \u003cachill@achill.org\u003e",
+          "Maintainer": "Achill Gilgenast <achill@achill.org>",
           "DependsOn": [
             "brotli-libs@1.2.0-r0",
             "c-ares@1.34.6-r0",
@@ -1313,7 +1025,7 @@
           "ID": "libdav1d@1.5.2-r0",
           "Name": "libdav1d",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "43a2d27284c82863"
           },
           "Version": "1.5.2-r0",
@@ -1323,7 +1035,7 @@
           "Licenses": [
             "BSD-2-Clause"
           ],
-          "Maintainer": "Bart Ribbers \u003cbribbers@disroot.org\u003e",
+          "Maintainer": "Bart Ribbers <bribbers@disroot.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1342,7 +1054,7 @@
           "ID": "libedit@20251016.3.1-r0",
           "Name": "libedit",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=aarch64&distro=3.23.4",
             "UID": "74bc562c778abb9"
           },
           "Version": "20251016.3.1-r0",
@@ -1352,7 +1064,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Celeste \u003ccielesti@protonmail.com\u003e",
+          "Maintainer": "Celeste <cielesti@protonmail.com>",
           "DependsOn": [
             "libncursesw@6.5_p20251123-r0",
             "musl@1.2.5-r23"
@@ -1372,7 +1084,7 @@
           "ID": "libexpat@2.7.5-r0",
           "Name": "libexpat",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "Version": "2.7.5-r0",
@@ -1382,7 +1094,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Carlo Landmeter \u003cclandmeter@alpinelinux.org\u003e",
+          "Maintainer": "Carlo Landmeter <clandmeter@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1401,7 +1113,7 @@
           "ID": "libgcc@15.2.0-r2",
           "Name": "libgcc",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=aarch64&distro=3.23.4",
             "UID": "deafbaaeb682670"
           },
           "Version": "15.2.0-r2",
@@ -1412,7 +1124,7 @@
             "GPL-2.0-or-later",
             "LGPL-2.1-or-later"
           ],
-          "Maintainer": "Ariadne Conill \u003cariadne@dereferenced.org\u003e",
+          "Maintainer": "Ariadne Conill <ariadne@dereferenced.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1430,7 +1142,7 @@
           "ID": "libgd@2.3.3-r10",
           "Name": "libgd",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libgd@2.3.3-r10?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libgd@2.3.3-r10?arch=aarch64&distro=3.23.4",
             "UID": "9e4d5dc139951fce"
           },
           "Version": "2.3.3-r10",
@@ -1440,7 +1152,7 @@
           "Licenses": [
             "GD"
           ],
-          "Maintainer": "Carlo Landmeter \u003cclandmeter@alpinelinux.org\u003e",
+          "Maintainer": "Carlo Landmeter <clandmeter@alpinelinux.org>",
           "DependsOn": [
             "fontconfig@2.17.1-r0",
             "freetype@2.14.1-r0",
@@ -1468,7 +1180,7 @@
           "ID": "libice@1.1.2-r0",
           "Name": "libice",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libice@1.1.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libice@1.1.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "9a392e49e637bc50"
           },
           "Version": "1.1.2-r0",
@@ -1478,7 +1190,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1497,7 +1209,7 @@
           "ID": "libidn2@2.3.8-r0",
           "Name": "libidn2",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=aarch64&distro=3.23.4",
             "UID": "900030e9bdd7a8e5"
           },
           "Version": "2.3.8-r0",
@@ -1508,7 +1220,7 @@
             "GPL-2.0-or-later",
             "LGPL-3.0-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libunistring@1.4.1-r0",
             "musl@1.2.5-r23"
@@ -1528,7 +1240,7 @@
           "ID": "libintl@0.24.1-r1",
           "Name": "libintl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libintl@0.24.1-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libintl@0.24.1-r1?arch=aarch64&distro=3.23.4",
             "UID": "aca01df728e28953"
           },
           "Version": "0.24.1-r1",
@@ -1538,7 +1250,7 @@
           "Licenses": [
             "LGPL-2.1-or-later"
           ],
-          "Maintainer": "Carlo Landmeter \u003cclandmeter@alpinelinux.org\u003e",
+          "Maintainer": "Carlo Landmeter <clandmeter@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1557,7 +1269,7 @@
           "ID": "libjpeg-turbo@3.1.2-r0",
           "Name": "libjpeg-turbo",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "6bc780aeefeb5b47"
           },
           "Version": "3.1.2-r0",
@@ -1569,7 +1281,7 @@
             "IJG",
             "Zlib"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1588,7 +1300,7 @@
           "ID": "libmd@1.1.0-r0",
           "Name": "libmd",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libmd@1.1.0-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libmd@1.1.0-r0?arch=aarch64&distro=3.23.4",
             "UID": "f57340a518a78564"
           },
           "Version": "1.1.0-r0",
@@ -1603,7 +1315,7 @@
             "Public",
             "Domain"
           ],
-          "Maintainer": "omni \u003comni+alpine@hack.org\u003e",
+          "Maintainer": "omni <omni+alpine@hack.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1622,7 +1334,7 @@
           "ID": "libncursesw@6.5_p20251123-r0",
           "Name": "libncursesw",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=aarch64&distro=3.23.4",
             "UID": "77218be8a8fe127a"
           },
           "Version": "6.5_p20251123-r0",
@@ -1632,7 +1344,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23",
             "ncurses-terminfo-base@6.5_p20251123-r0"
@@ -1652,7 +1364,7 @@
           "ID": "libpng@1.6.57-r0",
           "Name": "libpng",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libpng@1.6.57-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libpng@1.6.57-r0?arch=aarch64&distro=3.23.4",
             "UID": "b30e535df028b0cd"
           },
           "Version": "1.6.57-r0",
@@ -1662,7 +1374,7 @@
           "Licenses": [
             "Libpng"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23",
             "zlib@1.3.2-r0"
@@ -1682,7 +1394,7 @@
           "ID": "libpsl@0.21.5-r3",
           "Name": "libpsl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libpsl@0.21.5-r3?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libpsl@0.21.5-r3?arch=aarch64&distro=3.23.4",
             "UID": "86a001677e5f1390"
           },
           "Version": "0.21.5-r3",
@@ -1692,7 +1404,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libidn2@2.3.8-r0",
             "libunistring@1.4.1-r0",
@@ -1713,7 +1425,7 @@
           "ID": "libsharpyuv@1.6.0-r0",
           "Name": "libsharpyuv",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=aarch64&distro=3.23.4",
             "UID": "dbe334ef4feeddae"
           },
           "Version": "1.6.0-r0",
@@ -1723,7 +1435,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1742,7 +1454,7 @@
           "ID": "libsm@1.2.6-r0",
           "Name": "libsm",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libsm@1.2.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libsm@1.2.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "ca5881cc19bb73f2"
           },
           "Version": "1.2.6-r0",
@@ -1752,7 +1464,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libice@1.1.2-r0",
             "libuuid@2.41.4-r0",
@@ -1773,7 +1485,7 @@
           "ID": "libssl3@3.5.6-r0",
           "Name": "libssl3",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "ef7e769ee3a86bc3"
           },
           "Version": "3.5.6-r0",
@@ -1783,7 +1495,7 @@
           "Licenses": [
             "Apache-2.0"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libcrypto3@3.5.6-r0",
             "musl@1.2.5-r23"
@@ -1802,7 +1514,7 @@
           "ID": "libstdc++@15.2.0-r2",
           "Name": "libstdc++",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=aarch64&distro=3.23.4",
             "UID": "406e86112ac753a"
           },
           "Version": "15.2.0-r2",
@@ -1813,7 +1525,7 @@
             "GPL-2.0-or-later",
             "LGPL-2.1-or-later"
           ],
-          "Maintainer": "Ariadne Conill \u003cariadne@dereferenced.org\u003e",
+          "Maintainer": "Ariadne Conill <ariadne@dereferenced.org>",
           "DependsOn": [
             "libgcc@15.2.0-r2",
             "musl@1.2.5-r23"
@@ -1833,7 +1545,7 @@
           "ID": "libunistring@1.4.1-r0",
           "Name": "libunistring",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=aarch64&distro=3.23.4",
             "UID": "7a0c4b1a1969ff65"
           },
           "Version": "1.4.1-r0",
@@ -1844,7 +1556,7 @@
             "GPL-2.0-or-later",
             "LGPL-3.0-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1863,7 +1575,7 @@
           "ID": "libuuid@2.41.4-r0",
           "Name": "libuuid",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64&distro=3.23.4",
             "UID": "693d859c527546b9"
           },
           "Version": "2.41.4-r0",
@@ -1873,7 +1585,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -1892,7 +1604,7 @@
           "ID": "libwebp@1.6.0-r0",
           "Name": "libwebp",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libwebp@1.6.0-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libwebp@1.6.0-r0?arch=aarch64&distro=3.23.4",
             "UID": "4031bec0781a8cd6"
           },
           "Version": "1.6.0-r0",
@@ -1902,7 +1614,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libsharpyuv@1.6.0-r0",
             "musl@1.2.5-r23"
@@ -1922,7 +1634,7 @@
           "ID": "libx11@1.8.12-r1",
           "Name": "libx11",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libx11@1.8.12-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libx11@1.8.12-r1?arch=aarch64&distro=3.23.4",
             "UID": "5842c14ababa3f2c"
           },
           "Version": "1.8.12-r1",
@@ -1932,7 +1644,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libxcb@1.17.0-r1",
             "musl@1.2.5-r23"
@@ -2145,7 +1857,7 @@
           "ID": "libxau@1.0.12-r0",
           "Name": "libxau",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libxau@1.0.12-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxau@1.0.12-r0?arch=aarch64&distro=3.23.4",
             "UID": "409cc196f5c581c1"
           },
           "Version": "1.0.12-r0",
@@ -2155,7 +1867,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -2174,7 +1886,7 @@
           "ID": "libxcb@1.17.0-r1",
           "Name": "libxcb",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libxcb@1.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxcb@1.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "42f0602262edb419"
           },
           "Version": "1.17.0-r1",
@@ -2184,7 +1896,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libxau@1.0.12-r0",
             "libxdmcp@1.1.5-r1",
@@ -2253,7 +1965,7 @@
           "ID": "libxdmcp@1.1.5-r1",
           "Name": "libxdmcp",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=aarch64&distro=3.23.4",
             "UID": "8e676cc4d52042ef"
           },
           "Version": "1.1.5-r1",
@@ -2263,7 +1975,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libbsd@0.12.2-r0",
             "musl@1.2.5-r23"
@@ -2283,7 +1995,7 @@
           "ID": "libxext@1.3.6-r2",
           "Name": "libxext",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libxext@1.3.6-r2?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxext@1.3.6-r2?arch=aarch64&distro=3.23.4",
             "UID": "67d74bab87ce3eb8"
           },
           "Version": "1.3.6-r2",
@@ -2293,7 +2005,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libx11@1.8.12-r1",
             "musl@1.2.5-r23"
@@ -2313,7 +2025,7 @@
           "ID": "libxml2@2.13.9-r0",
           "Name": "libxml2",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "Version": "2.13.9-r0",
@@ -2323,7 +2035,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Carlo Landmeter \u003cclandmeter@alpinelinux.org\u003e",
+          "Maintainer": "Carlo Landmeter <clandmeter@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23",
             "xz-libs@5.8.2-r0",
@@ -2344,7 +2056,7 @@
           "ID": "libxpm@3.5.17-r0",
           "Name": "libxpm",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libxpm@3.5.17-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxpm@3.5.17-r0?arch=aarch64&distro=3.23.4",
             "UID": "95fcd397e2f09c25"
           },
           "Version": "3.5.17-r0",
@@ -2354,7 +2066,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libx11@1.8.12-r1",
             "libxext@1.3.6-r2",
@@ -2378,7 +2090,7 @@
           "ID": "libxslt@1.1.43-r3",
           "Name": "libxslt",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=aarch64&distro=3.23.4",
             "UID": "a2b7c43773bec6a5"
           },
           "Version": "1.1.43-r3",
@@ -2388,7 +2100,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libxml2@2.13.9-r0",
             "musl@1.2.5-r23"
@@ -2411,7 +2123,7 @@
           "ID": "libxt@1.3.1-r0",
           "Name": "libxt",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libxt@1.3.1-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxt@1.3.1-r0?arch=aarch64&distro=3.23.4",
             "UID": "453d75fd52b237e2"
           },
           "Version": "1.3.1-r0",
@@ -2421,7 +2133,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libice@1.1.2-r0",
             "libsm@1.2.6-r0",
@@ -2443,7 +2155,7 @@
           "ID": "libyuv@0.0.1887.20251502-r1",
           "Name": "libyuv",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=aarch64&distro=3.23.4",
             "UID": "bf1301edb4925662"
           },
           "Version": "0.0.1887.20251502-r1",
@@ -2453,7 +2165,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Andy Postnikov \u003capostnikov@gmail.com\u003e",
+          "Maintainer": "Andy Postnikov <apostnikov@gmail.com>",
           "DependsOn": [
             "libgcc@15.2.0-r2",
             "libjpeg-turbo@3.1.2-r0",
@@ -2475,7 +2187,7 @@
           "ID": "musl@1.2.5-r23",
           "Name": "musl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/musl@1.2.5-r23?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/musl@1.2.5-r23?arch=aarch64&distro=3.23.4",
             "UID": "d7383c5607b1fa6"
           },
           "Version": "1.2.5-r23",
@@ -2485,7 +2197,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:d17f077ada118cc762df373ff803592abf2dfa3ddafaa7381e364dd27a88fca7",
             "DiffID": "sha256:a8d26d037006414043b277ecb95287692d0960219289d9e27b0bcea0ce233b02"
@@ -2501,7 +2213,7 @@
           "ID": "musl-utils@1.2.5-r23",
           "Name": "musl-utils",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=aarch64&distro=3.23.4",
             "UID": "34eeae7dbbc4aa66"
           },
           "Version": "1.2.5-r23",
@@ -2513,7 +2225,7 @@
             "BSD-2-Clause",
             "GPL-2.0-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23",
             "scanelf@1.3.8-r2"
@@ -2536,7 +2248,7 @@
           "ID": "ncurses-terminfo-base@6.5_p20251123-r0",
           "Name": "ncurses-terminfo-base",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=aarch64&distro=3.23.4",
             "UID": "962b598026d4cc5d"
           },
           "Version": "6.5_p20251123-r0",
@@ -2546,7 +2258,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:662c8d6f66200adef0cf551c6decc52e200f0a30d11eb042708157398efaeb48",
             "DiffID": "sha256:0d0ac2b1a7779aca4f67fee492b376599d7b435ef5cb322da9c7e3329a197255"
@@ -2601,7 +2313,7 @@
           "ID": "nghttp2-libs@1.68.0-r0",
           "Name": "nghttp2-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nghttp2-libs@1.68.0-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nghttp2-libs@1.68.0-r0?arch=aarch64&distro=3.23.4",
             "UID": "44e3bdfdc5c16edf"
           },
           "Version": "1.68.0-r0",
@@ -2611,7 +2323,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Francesco Colista \u003cfcolista@alpinelinux.org\u003e",
+          "Maintainer": "Francesco Colista <fcolista@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -2630,7 +2342,7 @@
           "ID": "nghttp3@1.13.1-r0",
           "Name": "nghttp3",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=aarch64&distro=3.23.4",
             "UID": "272e7feac1097e50"
           },
           "Version": "1.13.1-r0",
@@ -2640,7 +2352,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Jakub Jirutka \u003cjakub@jirutka.cz\u003e",
+          "Maintainer": "Jakub Jirutka <jakub@jirutka.cz>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -2659,7 +2371,7 @@
           "ID": "nginx@1.29.8-r1",
           "Name": "nginx",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx@1.29.8-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nginx@1.29.8-r1?arch=aarch64&distro=3.23.4",
             "UID": "ca8a1b3546a9fcde"
           },
           "Version": "1.29.8-r1",
@@ -2671,7 +2383,7 @@
             "BSD-3-Clause",
             "license"
           ],
-          "Maintainer": "NGINX Packaging \u003cnginx-packaging@f5.com\u003e",
+          "Maintainer": "NGINX Packaging <nginx-packaging@f5.com>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r30",
             "libcrypto3@3.5.6-r0",
@@ -2710,7 +2422,7 @@
           "ID": "nginx-module-acme@1.29.8.0.3.1-r1",
           "Name": "nginx-module-acme",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-acme@1.29.8.0.3.1-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nginx-module-acme@1.29.8.0.3.1-r1?arch=aarch64&distro=3.23.4",
             "UID": "ec2d1b62f2092c31"
           },
           "Version": "1.29.8.0.3.1-r1",
@@ -2722,7 +2434,7 @@
             "BSD-3-Clause",
             "license"
           ],
-          "Maintainer": "NGINX Packaging \u003cnginx-packaging@f5.com\u003e",
+          "Maintainer": "NGINX Packaging <nginx-packaging@f5.com>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r30",
             "libgcc@15.2.0-r2",
@@ -2745,7 +2457,7 @@
           "ID": "nginx-module-geoip@1.29.8-r1",
           "Name": "nginx-module-geoip",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-geoip@1.29.8-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nginx-module-geoip@1.29.8-r1?arch=aarch64&distro=3.23.4",
             "UID": "6876550841f8ea3d"
           },
           "Version": "1.29.8-r1",
@@ -2757,7 +2469,7 @@
             "BSD-3-Clause",
             "license"
           ],
-          "Maintainer": "NGINX Packaging \u003cnginx-packaging@f5.com\u003e",
+          "Maintainer": "NGINX Packaging <nginx-packaging@f5.com>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r30",
             "geoip@1.6.12-r6",
@@ -2782,7 +2494,7 @@
           "ID": "nginx-module-image-filter@1.29.8-r1",
           "Name": "nginx-module-image-filter",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-image-filter@1.29.8-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nginx-module-image-filter@1.29.8-r1?arch=aarch64&distro=3.23.4",
             "UID": "32bc52c958bb1bb6"
           },
           "Version": "1.29.8-r1",
@@ -2794,7 +2506,7 @@
             "BSD-3-Clause",
             "license"
           ],
-          "Maintainer": "NGINX Packaging \u003cnginx-packaging@f5.com\u003e",
+          "Maintainer": "NGINX Packaging <nginx-packaging@f5.com>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r30",
             "libgd@2.3.3-r10",
@@ -2817,7 +2529,7 @@
           "ID": "nginx-module-njs@1.29.8.0.9.6-r1",
           "Name": "nginx-module-njs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-njs@1.29.8.0.9.6-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nginx-module-njs@1.29.8.0.9.6-r1?arch=aarch64&distro=3.23.4",
             "UID": "53af8f34ae21098b"
           },
           "Version": "1.29.8.0.9.6-r1",
@@ -2829,7 +2541,7 @@
             "BSD-3-Clause",
             "license"
           ],
-          "Maintainer": "NGINX Packaging \u003cnginx-packaging@f5.com\u003e",
+          "Maintainer": "NGINX Packaging <nginx-packaging@f5.com>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r30",
             "libcrypto3@3.5.6-r0",
@@ -2860,7 +2572,7 @@
           "ID": "nginx-module-xslt@1.29.8-r1",
           "Name": "nginx-module-xslt",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-xslt@1.29.8-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nginx-module-xslt@1.29.8-r1?arch=aarch64&distro=3.23.4",
             "UID": "60980e3bc46193c0"
           },
           "Version": "1.29.8-r1",
@@ -2872,7 +2584,7 @@
             "BSD-3-Clause",
             "license"
           ],
-          "Maintainer": "NGINX Packaging \u003cnginx-packaging@f5.com\u003e",
+          "Maintainer": "NGINX Packaging <nginx-packaging@f5.com>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r30",
             "libxml2@2.13.9-r0",
@@ -2896,7 +2608,7 @@
           "ID": "pcre2@10.47-r0",
           "Name": "pcre2",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64&distro=3.23.4",
             "UID": "c0988007c8e3c5af"
           },
           "Version": "10.47-r0",
@@ -2906,7 +2618,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Jakub Jirutka \u003cjakub@jirutka.cz\u003e",
+          "Maintainer": "Jakub Jirutka <jakub@jirutka.cz>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -2927,7 +2639,7 @@
           "ID": "scanelf@1.3.8-r2",
           "Name": "scanelf",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=aarch64&distro=3.23.4",
             "UID": "f65c3c14237bbd53"
           },
           "Version": "1.3.8-r2",
@@ -2937,7 +2649,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -2955,7 +2667,7 @@
           "ID": "ssl_client@1.37.0-r30",
           "Name": "ssl_client",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "98e975edab80905d"
           },
           "Version": "1.37.0-r30",
@@ -2965,7 +2677,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "Maintainer": "Sören Tempel <soeren+alpine@soeren-tempel.net>",
           "DependsOn": [
             "libcrypto3@3.5.6-r0",
             "libssl3@3.5.6-r0",
@@ -2985,7 +2697,7 @@
           "ID": "tiff@4.7.1-r0",
           "Name": "tiff",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/tiff@4.7.1-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/tiff@4.7.1-r0?arch=aarch64&distro=3.23.4",
             "UID": "e276111783955dd0"
           },
           "Version": "4.7.1-r0",
@@ -2995,7 +2707,7 @@
           "Licenses": [
             "libtiff"
           ],
-          "Maintainer": "Michael Mason \u003cms13sp@gmail.com\u003e",
+          "Maintainer": "Michael Mason <ms13sp@gmail.com>",
           "DependsOn": [
             "libjpeg-turbo@3.1.2-r0",
             "libwebp@1.6.0-r0",
@@ -3018,7 +2730,7 @@
           "ID": "tzdata@2026a-r0",
           "Name": "tzdata",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/tzdata@2026a-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/tzdata@2026a-r0?arch=aarch64&distro=3.23.4",
             "UID": "e970b5a1b0a97e10"
           },
           "Version": "2026a-r0",
@@ -3028,7 +2740,7 @@
           "Licenses": [
             "Public-Domain"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:910c2a6cad6dc66c2058f7ef9d3dbb2dfded05a92d6ba4d7ebfc39fc3f74a1e3",
             "DiffID": "sha256:257e65be0ed4bf3534235b52fda54bd942788b6baf7d5666061a2f361b062c4a"
@@ -3645,7 +3357,7 @@
           "ID": "xz-libs@5.8.2-r0",
           "Name": "xz-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/xz-libs@5.8.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/xz-libs@5.8.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "6f6329cf491e5183"
           },
           "Version": "5.8.2-r0",
@@ -3658,7 +3370,7 @@
             "Public-Domain",
             "LGPL-2.1-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -3677,7 +3389,7 @@
           "ID": "zlib@1.3.2-r0",
           "Name": "zlib",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/zlib@1.3.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/zlib@1.3.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "c19b6dd4ecb7589e"
           },
           "Version": "1.3.2-r0",
@@ -3687,7 +3399,7 @@
           "Licenses": [
             "Zlib"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -3706,7 +3418,7 @@
           "ID": "zstd-libs@1.5.7-r2",
           "Name": "zstd-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=aarch64&distro=3.23.4",
             "UID": "240873299fc2eb73"
           },
           "Version": "1.5.7-r2",
@@ -3717,7 +3429,7 @@
             "BSD-3-Clause",
             "GPL-2.0-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r23"
           ],
@@ -3739,7 +3451,7 @@
           "PkgID": "brotli-libs@1.2.0-r0",
           "PkgName": "brotli-libs",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=aarch64&distro=3.23.4",
             "UID": "59c7c65b8d2f1117"
           },
           "InstalledVersion": "1.2.0-r0",
@@ -3893,7 +3605,7 @@
           "PkgID": "busybox@1.37.0-r30",
           "PkgName": "busybox",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/busybox@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "961acdffc157ee00"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -3940,7 +3652,7 @@
           "PkgID": "busybox@1.37.0-r30",
           "PkgName": "busybox",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/busybox@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "961acdffc157ee00"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -3989,7 +3701,7 @@
           "PkgID": "busybox@1.37.0-r30",
           "PkgName": "busybox",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/busybox@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "961acdffc157ee00"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -4040,7 +3752,7 @@
           "PkgID": "busybox-binsh@1.37.0-r30",
           "PkgName": "busybox-binsh",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "cc5cd489c4f06e08"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -4087,7 +3799,7 @@
           "PkgID": "busybox-binsh@1.37.0-r30",
           "PkgName": "busybox-binsh",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "cc5cd489c4f06e08"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -4136,7 +3848,7 @@
           "PkgID": "busybox-binsh@1.37.0-r30",
           "PkgName": "busybox-binsh",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "cc5cd489c4f06e08"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -4187,7 +3899,7 @@
           "PkgID": "c-ares@1.34.6-r0",
           "PkgName": "c-ares",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "f48008473b5e1f9c"
           },
           "InstalledVersion": "1.34.6-r0",
@@ -4256,7 +3968,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4314,7 +4026,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4373,7 +4085,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4506,7 +4218,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4573,7 +4285,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4640,7 +4352,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4722,7 +4434,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4797,7 +4509,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4856,7 +4568,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -4932,7 +4644,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -5005,7 +4717,7 @@
           "PkgID": "curl@8.17.0-r1",
           "PkgName": "curl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/curl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "2da262af5bbf814"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -5085,7 +4797,7 @@
           "PkgID": "libcrypto3@3.5.6-r0",
           "PkgName": "libcrypto3",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "f8a73d72270e6aa0"
           },
           "InstalledVersion": "3.5.6-r0",
@@ -5193,7 +4905,7 @@
           "PkgID": "libcrypto3@3.5.6-r0",
           "PkgName": "libcrypto3",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "f8a73d72270e6aa0"
           },
           "InstalledVersion": "3.5.6-r0",
@@ -5300,7 +5012,7 @@
           "PkgID": "libcrypto3@3.5.6-r0",
           "PkgName": "libcrypto3",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "f8a73d72270e6aa0"
           },
           "InstalledVersion": "3.5.6-r0",
@@ -5397,7 +5109,7 @@
           "PkgID": "libcrypto3@3.5.6-r0",
           "PkgName": "libcrypto3",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "f8a73d72270e6aa0"
           },
           "InstalledVersion": "3.5.6-r0",
@@ -5525,7 +5237,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -5583,7 +5295,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -5642,7 +5354,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -5775,7 +5487,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -5842,7 +5554,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -5909,7 +5621,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -5991,7 +5703,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -6066,7 +5778,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -6125,7 +5837,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -6201,7 +5913,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -6274,7 +5986,7 @@
           "PkgID": "libcurl@8.17.0-r1",
           "PkgName": "libcurl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=aarch64&distro=3.23.4",
             "UID": "adb15baf025346a2"
           },
           "InstalledVersion": "8.17.0-r1",
@@ -6354,7 +6066,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -6450,7 +6162,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -6561,7 +6273,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -6680,7 +6392,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -6798,7 +6510,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -6944,7 +6656,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -6962,7 +6674,7 @@
           },
           "Fingerprint": "sha256:ffc60fd0827bd89e83a6e6e6a4e10b6d79df321de1813e7aca5e25eb9d3d198d",
           "Title": "expat: Expat: Denial of Service via quadratic complexity in attribute processing",
-          "Description": "Expat through 2.8.3 contains a denial of service vulnerability caused by quadratic algorithmic complexity in the storeAtts() function in xmlparse.c, where processing N specified attributes with non-normalized values triggers an O(N^2) linear scan of elementType-\u003edefaultAtts to determine CDATA status. A remote unauthenticated attacker can supply a single well-formed XML document of a few megabytes to an application parsing untrusted XML to cause excessive CPU consumption, resulting in denial of service without requiring authentication, external entity resolution, or non-default parser options.",
+          "Description": "Expat through 2.8.3 contains a denial of service vulnerability caused by quadratic algorithmic complexity in the storeAtts() function in xmlparse.c, where processing N specified attributes with non-normalized values triggers an O(N^2) linear scan of elementType->defaultAtts to determine CDATA status. A remote unauthenticated attacker can supply a single well-formed XML document of a few megabytes to an application parsing untrusted XML to cause excessive CPU consumption, resulting in denial of service without requiring authentication, external entity resolution, or non-default parser options.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-407"
@@ -7025,7 +6737,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -7089,7 +6801,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -7149,7 +6861,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -7213,7 +6925,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -7231,7 +6943,7 @@
           },
           "Fingerprint": "sha256:bb261756956c74b19af61853a86d23f276258c78eeede24e9b34621d7df777ac",
           "Title": "expat: expat: Information disclosure via heap buffer over-read in XML_ParseBuffer",
-          "Description": "libexpat before commit 13c5f63 contains a heap buffer over-read vulnerability in xmlparse.c. XML_ParseBuffer advances the parse buffer end with parser-\u003em_bufferEnd += len using a caller-supplied length that is not validated against the allocated buffer size, so repeated XML_ParseBuffer calls move m_bufferEnd past the end of the heap allocation and subsequent parsing reads out of bounds. Reaching this path requires a parse buffer to already be present; otherwise XML_ParseBuffer returns XML_ERROR_NO_BUFFER. A buffer is present after a prior call to XML_GetBuffer, either directly (the common case) or indirectly through a prior XML_Parse call that allocates the buffer internally. The over-read discloses adjacent heap memory to the calling application, recovering heap pointers, libc function pointers, and code pointers sufficient to defeat ASLR and build further exploitation primitives.",
+          "Description": "libexpat before commit 13c5f63 contains a heap buffer over-read vulnerability in xmlparse.c. XML_ParseBuffer advances the parse buffer end with parser->m_bufferEnd += len using a caller-supplied length that is not validated against the allocated buffer size, so repeated XML_ParseBuffer calls move m_bufferEnd past the end of the heap allocation and subsequent parsing reads out of bounds. Reaching this path requires a parse buffer to already be present; otherwise XML_ParseBuffer returns XML_ERROR_NO_BUFFER. A buffer is present after a prior call to XML_GetBuffer, either directly (the common case) or indirectly through a prior XML_Parse call that allocates the buffer internally. The over-read discloses adjacent heap memory to the calling application, recovering heap pointers, libc function pointers, and code pointers sufficient to defeat ASLR and build further exploitation primitives.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-125"
@@ -7287,7 +6999,7 @@
           "PkgID": "libexpat@2.7.5-r0",
           "PkgName": "libexpat",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=aarch64&distro=3.23.4",
             "UID": "5d505840d84f5283"
           },
           "InstalledVersion": "2.7.5-r0",
@@ -7365,7 +7077,7 @@
           "PkgID": "libssl3@3.5.6-r0",
           "PkgName": "libssl3",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "ef7e769ee3a86bc3"
           },
           "InstalledVersion": "3.5.6-r0",
@@ -7473,7 +7185,7 @@
           "PkgID": "libssl3@3.5.6-r0",
           "PkgName": "libssl3",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "ef7e769ee3a86bc3"
           },
           "InstalledVersion": "3.5.6-r0",
@@ -7580,7 +7292,7 @@
           "PkgID": "libssl3@3.5.6-r0",
           "PkgName": "libssl3",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "ef7e769ee3a86bc3"
           },
           "InstalledVersion": "3.5.6-r0",
@@ -7677,7 +7389,7 @@
           "PkgID": "libssl3@3.5.6-r0",
           "PkgName": "libssl3",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=aarch64&distro=3.23.4",
             "UID": "ef7e769ee3a86bc3"
           },
           "InstalledVersion": "3.5.6-r0",
@@ -7805,7 +7517,7 @@
           "PkgID": "libuuid@2.41.4-r0",
           "PkgName": "libuuid",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64&distro=3.23.4",
             "UID": "693d859c527546b9"
           },
           "InstalledVersion": "2.41.4-r0",
@@ -7896,7 +7608,7 @@
           "PkgID": "libuuid@2.41.4-r0",
           "PkgName": "libuuid",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64&distro=3.23.4",
             "UID": "693d859c527546b9"
           },
           "InstalledVersion": "2.41.4-r0",
@@ -7975,7 +7687,7 @@
           "PkgID": "libuuid@2.41.4-r0",
           "PkgName": "libuuid",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64&distro=3.23.4",
             "UID": "693d859c527546b9"
           },
           "InstalledVersion": "2.41.4-r0",
@@ -8068,7 +7780,7 @@
           "PkgID": "libuuid@2.41.4-r0",
           "PkgName": "libuuid",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64&distro=3.23.4",
             "UID": "693d859c527546b9"
           },
           "InstalledVersion": "2.41.4-r0",
@@ -8165,7 +7877,7 @@
           "PkgID": "libuuid@2.41.4-r0",
           "PkgName": "libuuid",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64&distro=3.23.4",
             "UID": "693d859c527546b9"
           },
           "InstalledVersion": "2.41.4-r0",
@@ -8259,7 +7971,7 @@
           "PkgID": "libuuid@2.41.4-r0",
           "PkgName": "libuuid",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=aarch64&distro=3.23.4",
             "UID": "693d859c527546b9"
           },
           "InstalledVersion": "2.41.4-r0",
@@ -8351,7 +8063,7 @@
           "PkgID": "libxml2@2.13.9-r0",
           "PkgName": "libxml2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "InstalledVersion": "2.13.9-r0",
@@ -8439,7 +8151,7 @@
           "PkgID": "libxml2@2.13.9-r0",
           "PkgName": "libxml2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "InstalledVersion": "2.13.9-r0",
@@ -8502,7 +8214,7 @@
           "PkgID": "libxml2@2.13.9-r0",
           "PkgName": "libxml2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "InstalledVersion": "2.13.9-r0",
@@ -8599,7 +8311,7 @@
           "PkgID": "libxml2@2.13.9-r0",
           "PkgName": "libxml2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "InstalledVersion": "2.13.9-r0",
@@ -8661,7 +8373,7 @@
           "PkgID": "libxml2@2.13.9-r0",
           "PkgName": "libxml2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "InstalledVersion": "2.13.9-r0",
@@ -8758,7 +8470,7 @@
           "PkgID": "libxml2@2.13.9-r0",
           "PkgName": "libxml2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "InstalledVersion": "2.13.9-r0",
@@ -8856,7 +8568,7 @@
           "PkgID": "libxml2@2.13.9-r0",
           "PkgName": "libxml2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "InstalledVersion": "2.13.9-r0",
@@ -8954,7 +8666,7 @@
           "PkgID": "libxml2@2.13.9-r0",
           "PkgName": "libxml2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=aarch64&distro=3.23.4",
             "UID": "3d534a13ac06438c"
           },
           "InstalledVersion": "2.13.9-r0",
@@ -9051,7 +8763,7 @@
           "PkgID": "libxslt@1.1.43-r3",
           "PkgName": "libxslt",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=aarch64&distro=3.23.4",
             "UID": "a2b7c43773bec6a5"
           },
           "InstalledVersion": "1.1.43-r3",
@@ -9100,7 +8812,7 @@
           "PkgID": "libxslt@1.1.43-r3",
           "PkgName": "libxslt",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=aarch64&distro=3.23.4",
             "UID": "a2b7c43773bec6a5"
           },
           "InstalledVersion": "1.1.43-r3",
@@ -9147,7 +8859,7 @@
           "PkgID": "libxslt@1.1.43-r3",
           "PkgName": "libxslt",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=aarch64&distro=3.23.4",
             "UID": "a2b7c43773bec6a5"
           },
           "InstalledVersion": "1.1.43-r3",
@@ -9194,7 +8906,7 @@
           "PkgID": "musl@1.2.5-r23",
           "PkgName": "musl",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/musl@1.2.5-r23?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/musl@1.2.5-r23?arch=aarch64&distro=3.23.4",
             "UID": "d7383c5607b1fa6"
           },
           "InstalledVersion": "1.2.5-r23",
@@ -9244,7 +8956,7 @@
           "PkgID": "musl-utils@1.2.5-r23",
           "PkgName": "musl-utils",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=aarch64&distro=3.23.4",
             "UID": "34eeae7dbbc4aa66"
           },
           "InstalledVersion": "1.2.5-r23",
@@ -9294,7 +9006,7 @@
           "PkgID": "nghttp2-libs@1.68.0-r0",
           "PkgName": "nghttp2-libs",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/nghttp2-libs@1.68.0-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/nghttp2-libs@1.68.0-r0?arch=aarch64&distro=3.23.4",
             "UID": "44e3bdfdc5c16edf"
           },
           "InstalledVersion": "1.68.0-r0",
@@ -9419,7 +9131,7 @@
           "PkgID": "pcre2@10.47-r0",
           "PkgName": "pcre2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64&distro=3.23.4",
             "UID": "c0988007c8e3c5af"
           },
           "InstalledVersion": "10.47-r0",
@@ -9506,7 +9218,7 @@
           "PkgID": "pcre2@10.47-r0",
           "PkgName": "pcre2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64&distro=3.23.4",
             "UID": "c0988007c8e3c5af"
           },
           "InstalledVersion": "10.47-r0",
@@ -9598,7 +9310,7 @@
           "PkgID": "pcre2@10.47-r0",
           "PkgName": "pcre2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64&distro=3.23.4",
             "UID": "c0988007c8e3c5af"
           },
           "InstalledVersion": "10.47-r0",
@@ -9692,7 +9404,7 @@
           "PkgID": "pcre2@10.47-r0",
           "PkgName": "pcre2",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/pcre2@10.47-r0?arch=aarch64&distro=3.23.4",
             "UID": "c0988007c8e3c5af"
           },
           "InstalledVersion": "10.47-r0",
@@ -9786,7 +9498,7 @@
           "PkgID": "ssl_client@1.37.0-r30",
           "PkgName": "ssl_client",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "98e975edab80905d"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -9833,7 +9545,7 @@
           "PkgID": "ssl_client@1.37.0-r30",
           "PkgName": "ssl_client",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "98e975edab80905d"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -9882,7 +9594,7 @@
           "PkgID": "ssl_client@1.37.0-r30",
           "PkgName": "ssl_client",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=aarch64&distro=3.23.4",
             "UID": "98e975edab80905d"
           },
           "InstalledVersion": "1.37.0-r30",
@@ -9933,7 +9645,7 @@
           "PkgID": "tiff@4.7.1-r0",
           "PkgName": "tiff",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/tiff@4.7.1-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/tiff@4.7.1-r0?arch=aarch64&distro=3.23.4",
             "UID": "e276111783955dd0"
           },
           "InstalledVersion": "4.7.1-r0",
@@ -10029,7 +9741,7 @@
           "PkgID": "zlib@1.3.2-r0",
           "PkgName": "zlib",
           "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/zlib@1.3.2-r0?arch=aarch64\u0026distro=3.23.4",
+            "PURL": "pkg:apk/alpine/zlib@1.3.2-r0?arch=aarch64&distro=3.23.4",
             "UID": "c19b6dd4ecb7589e"
           },
           "InstalledVersion": "1.3.2-r0",

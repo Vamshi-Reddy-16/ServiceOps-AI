@@ -8,309 +8,6 @@
   "ArtifactID": "sha256:6d725fb3d17a511a1ee80ffeb1b4c532e182f8c330ded37838db8eac2b606192",
   "ArtifactName": "/work/serviceops-release-backend.tar",
   "ArtifactType": "container_image",
-  "Metadata": {
-    "Size": 273494016,
-    "OS": {
-      "Family": "alpine",
-      "Name": "3.22.4"
-    },
-    "ImageID": "sha256:4353cfa12fd606b1fd276c9abcf2f4fccae8aa7269b640a133cc55abb930d157",
-    "DiffIDs": [
-      "sha256:eeaa73608b53c6a3dab2c5a85c971d005a4bddb14082a9b5c1d363c4847972ee",
-      "sha256:66a4342098f38b06247a5399d7c1d89663eed5b0c02d45f092eb1bc774da89fa",
-      "sha256:54c8a89e33d8689128be83ded5130c41df0574252eb18ea298498820183de82b",
-      "sha256:5d5ad7a98e3f9e96436ebcd66d64abfc8d0478779d8ed829b3dcebec8df3b6b0",
-      "sha256:21c56e549e879fff31b9da54d7d030991b2027156144b180bf100eea0839d36e",
-      "sha256:a498a3b8914047ddc0ffe50ea8ed9e3977c69e835875a7c7aecb464382cb4518",
-      "sha256:dde0395e596218b7a372c98fe71a424bb34c2c7796093712f8ce2ca52cc5a361",
-      "sha256:a4e2e4b818493d447ac88b02f3c48cd386d7e6f791c1e8beb69557d24b71521e",
-      "sha256:c5638199e08c68ebfc6c797a32d146b886f4bbf267c565e6564fa1ac9ffada21",
-      "sha256:5ddbbf86042b197c47746450667c7e0a82052a590b326ba92e22067f43c8f88a",
-      "sha256:6fc3f19b325b00f12e32a688daa1d53f1fd25d532a84ce08226a60fe2a42a3e8",
-      "sha256:71dc7339fcd3d2d838af5e2c7ba504ca42687db85f8cb5962a5e407a5b7c5061",
-      "sha256:a84988e94edb78b956f673544a1ecaa7191c38db36e24e609578158eb0573a5f",
-      "sha256:d645e91209e7f45a7240bdad4b780b0ab7693a9dad4e9aadc6721f4a2836de95"
-    ],
-    "RepoTags": [
-      "serviceops-ai-backend:release-check"
-    ],
-    "Reference": "serviceops-ai-backend:release-check",
-    "ImageConfig": {
-      "architecture": "arm64",
-      "created": "2026-12-30T12:08:45.78735197Z",
-      "history": [
-        {
-          "created": "2026-04-16T23:53:00.623643762Z",
-          "created_by": "ADD alpine-minirootfs-3.22.4-aarch64.tar.gz / # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-16T23:53:00.623643762Z",
-          "created_by": "CMD [\"/bin/sh\"]",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-17T00:33:56.785900751Z",
-          "created_by": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-17T00:33:56.785900751Z",
-          "created_by": "ENV LANG=C.UTF-8",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-17T00:33:56.785900751Z",
-          "created_by": "RUN /bin/sh -c set -eux; \tapk add --no-cache \t\tca-certificates \t\ttzdata \t; # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-17T00:33:56.785900751Z",
-          "created_by": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-17T00:33:56.785900751Z",
-          "created_by": "ENV PYTHON_VERSION=3.12.13",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-17T00:33:56.785900751Z",
-          "created_by": "ENV PYTHON_SHA256=c08bc65a81971c1dd5783182826503369466c7e67374d1646519adf05207b684",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-04-17T00:39:55.923092677Z",
-          "created_by": "RUN /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .build-deps \t\tbluez-dev \t\tbzip2-dev \t\tdpkg-dev dpkg \t\tfindutils \t\tgcc \t\tgdbm-dev \t\tgnupg \t\tlibc-dev \t\tlibffi-dev \t\tlibnsl-dev \t\tlibtirpc-dev \t\tlinux-headers \t\tmake \t\tncurses-dev \t\topenssl-dev \t\tpax-utils \t\treadline-dev \t\tsqlite-dev \t\ttar \t\ttcl-dev \t\ttk \t\ttk-dev \t\tutil-linux-dev \t\txz \t\txz-dev \t\tzlib-dev \t; \t\twget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\"; \techo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -; \twget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\"; \tGNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\"; \tgpg --batch --verify python.tar.xz.asc python.tar.xz; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" python.tar.xz.asc; \tmkdir -p /usr/src/python; \ttar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \trm python.tar.xz; \t\tcd /usr/src/python; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t./configure \t\t--build=\"$gnuArch\" \t\t--enable-loadable-sqlite-extensions \t\t--enable-option-checking=fatal \t\t--enable-shared \t\t$(test \"${gnuArch%%-*}\" != 'riscv64' \u0026\u0026 echo '--with-lto') \t\t--with-ensurepip \t; \tnproc=\"$(nproc)\"; \tEXTRA_CFLAGS=\"-DTHREAD_STACK_SIZE=0x100000\"; \tLDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\"; \tarch=\"$(apk --print-arch)\"; \tcase \"$arch\" in \t\tx86_64|aarch64) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\"; \t\t\t;; \t\tx86) \t\t\t;; \t\t*) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\"; \t\t\t;; \tesac; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-}\" \t; \trm python; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\" \t\tpython \t; \tmake install; \t\tcd /; \trm -rf /usr/src/python; \t\tfind /usr/local -depth \t\t\\( \t\t\t\\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\) \t\t\t-o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\) \t\t\\) -exec rm -rf '{}' + \t; \t\tfind /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec scanelf --needed --nobanner --format '%n#p' '{}' ';' \t\t| tr ',' '\\n' \t\t| sort -u \t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t\t| xargs -rt apk add --no-network --virtual .python-rundeps \t; \tapk del --no-network .build-deps; \t\texport PYTHONDONTWRITEBYTECODE=1; \tpython3 --version; \tpip3 --version # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-17T00:39:56.009571333Z",
-          "created_by": "RUN /bin/sh -c set -eux; \tfor src in idle3 pip3 pydoc3 python3 python3-config; do \t\tdst=\"$(echo \"$src\" | tr -d 3)\"; \t\t[ -s \"/usr/local/bin/$src\" ]; \t\t[ ! -e \"/usr/local/bin/$dst\" ]; \t\tln -svT \"$src\" \"/usr/local/bin/$dst\"; \tdone # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-04-17T00:39:56.009571333Z",
-          "created_by": "CMD [\"python3\"]",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-12-30T12:04:15.033409095Z",
-          "created_by": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app/backend",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-12-30T12:04:15.033409095Z",
-          "created_by": "RUN /bin/sh -c addgroup --system serviceops \u0026\u0026 adduser --system --ingroup serviceops serviceops # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:04:15.042118387Z",
-          "created_by": "WORKDIR /app",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:06:20.491014958Z",
-          "created_by": "RUN /bin/sh -c apk upgrade --no-cache # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:08:12.023316635Z",
-          "created_by": "COPY requirements.runtime.lock /tmp/requirements.runtime.lock # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:08:41.626701302Z",
-          "created_by": "RUN /bin/sh -c pip install --no-cache-dir -r /tmp/requirements.runtime.lock # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:08:41.66617701Z",
-          "created_by": "COPY pyproject.toml README.md ./ # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:08:41.676891052Z",
-          "created_by": "COPY alembic.ini ./ # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:08:41.697212677Z",
-          "created_by": "COPY backend ./backend # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:08:41.722866468Z",
-          "created_by": "COPY docs ./docs # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:08:45.78735197Z",
-          "created_by": "RUN /bin/sh -c pip install --no-cache-dir --no-deps -e . # buildkit",
-          "comment": "buildkit.dockerfile.v0"
-        },
-        {
-          "created": "2026-12-30T12:08:45.78735197Z",
-          "created_by": "USER serviceops",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-12-30T12:08:45.78735197Z",
-          "created_by": "EXPOSE 8000/tcp",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-12-30T12:08:45.78735197Z",
-          "created_by": "HEALTHCHECK {Test:[CMD-SHELL python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)\"] Interval:10s Timeout:5s StartPeriod:0s StartInterval:0s Retries:6}",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        },
-        {
-          "created": "2026-12-30T12:08:45.78735197Z",
-          "created_by": "CMD [\"uvicorn\" \"serviceops_api.main:app\" \"--host\" \"0.0.0.0\" \"--port\" \"8000\"]",
-          "comment": "buildkit.dockerfile.v0",
-          "empty_layer": true
-        }
-      ],
-      "os": "linux",
-      "rootfs": {
-        "type": "layers",
-        "diff_ids": [
-          "sha256:eeaa73608b53c6a3dab2c5a85c971d005a4bddb14082a9b5c1d363c4847972ee",
-          "sha256:66a4342098f38b06247a5399d7c1d89663eed5b0c02d45f092eb1bc774da89fa",
-          "sha256:54c8a89e33d8689128be83ded5130c41df0574252eb18ea298498820183de82b",
-          "sha256:5d5ad7a98e3f9e96436ebcd66d64abfc8d0478779d8ed829b3dcebec8df3b6b0",
-          "sha256:21c56e549e879fff31b9da54d7d030991b2027156144b180bf100eea0839d36e",
-          "sha256:a498a3b8914047ddc0ffe50ea8ed9e3977c69e835875a7c7aecb464382cb4518",
-          "sha256:dde0395e596218b7a372c98fe71a424bb34c2c7796093712f8ce2ca52cc5a361",
-          "sha256:a4e2e4b818493d447ac88b02f3c48cd386d7e6f791c1e8beb69557d24b71521e",
-          "sha256:c5638199e08c68ebfc6c797a32d146b886f4bbf267c565e6564fa1ac9ffada21",
-          "sha256:5ddbbf86042b197c47746450667c7e0a82052a590b326ba92e22067f43c8f88a",
-          "sha256:6fc3f19b325b00f12e32a688daa1d53f1fd25d532a84ce08226a60fe2a42a3e8",
-          "sha256:71dc7339fcd3d2d838af5e2c7ba504ca42687db85f8cb5962a5e407a5b7c5061",
-          "sha256:a84988e94edb78b956f673544a1ecaa7191c38db36e24e609578158eb0573a5f",
-          "sha256:d645e91209e7f45a7240bdad4b780b0ab7693a9dad4e9aadc6721f4a2836de95"
-        ]
-      },
-      "config": {
-        "Cmd": [
-          "uvicorn",
-          "serviceops_api.main:app",
-          "--host",
-          "0.0.0.0",
-          "--port",
-          "8000"
-        ],
-        "Healthcheck": {
-          "Test": [
-            "CMD-SHELL",
-            "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)\""
-          ],
-          "Interval": 10000000000,
-          "Timeout": 5000000000,
-          "Retries": 6
-        },
-        "Env": [
-          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-          "LANG=C.UTF-8",
-          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
-          "PYTHON_VERSION=3.12.13",
-          "PYTHON_SHA256=c08bc65a81971c1dd5783182826503369466c7e67374d1646519adf05207b684",
-          "PYTHONDONTWRITEBYTECODE=1",
-          "PYTHONUNBUFFERED=1",
-          "PYTHONPATH=/app/backend"
-        ],
-        "User": "serviceops",
-        "WorkingDir": "/app",
-        "ExposedPorts": {
-          "8000/tcp": {}
-        },
-        "ArgsEscaped": true
-      }
-    },
-    "Layers": [
-      {
-        "Size": 8860672,
-        "Digest": "sha256:58e777220c395c319866c5d73ea32a5ea574bbd12f4eb289b392f584d0cd953e",
-        "DiffID": "sha256:eeaa73608b53c6a3dab2c5a85c971d005a4bddb14082a9b5c1d363c4847972ee"
-      },
-      {
-        "Size": 1778176,
-        "Digest": "sha256:92d496f48b8602241810856a558b0b0d3617e305bb875eea16d1fc15ed99629a",
-        "DiffID": "sha256:66a4342098f38b06247a5399d7c1d89663eed5b0c02d45f092eb1bc774da89fa"
-      },
-      {
-        "Size": 44653568,
-        "Digest": "sha256:81c700670c2e0da49faca3e805c1744c45dd01579430cee2278827f990411e13",
-        "DiffID": "sha256:54c8a89e33d8689128be83ded5130c41df0574252eb18ea298498820183de82b"
-      },
-      {
-        "Size": 5120,
-        "Digest": "sha256:cffcdd8888f15d1c877200bc7210cbe3f534118c63d9ccd8696c9df87600d994",
-        "DiffID": "sha256:5d5ad7a98e3f9e96436ebcd66d64abfc8d0478779d8ed829b3dcebec8df3b6b0"
-      },
-      {
-        "Size": 10752,
-        "Digest": "sha256:05cc47b3236a3e85aa8ecdbe6fe28f20be311ac5f86a10675d1336aa23a3a422",
-        "DiffID": "sha256:21c56e549e879fff31b9da54d7d030991b2027156144b180bf100eea0839d36e"
-      },
-      {
-        "Size": 1536,
-        "Digest": "sha256:3a95939ad8d90064b2e9f365bfd60189fa5266e87eefc1a85603f5725d2b7a6f",
-        "DiffID": "sha256:a498a3b8914047ddc0ffe50ea8ed9e3977c69e835875a7c7aecb464382cb4518"
-      },
-      {
-        "Size": 11793920,
-        "Digest": "sha256:a2e5da8e707f033a11c5d5ab8b2a8c7f08d6852a3e5f80611a480a21b35b44f4",
-        "DiffID": "sha256:dde0395e596218b7a372c98fe71a424bb34c2c7796093712f8ce2ca52cc5a361"
-      },
-      {
-        "Size": 7680,
-        "Digest": "sha256:c1e56c500b27ce741f808407b1affd212aaa7b3fc203dac3bfc43537f5729b2a",
-        "DiffID": "sha256:a4e2e4b818493d447ac88b02f3c48cd386d7e6f791c1e8beb69557d24b71521e"
-      },
-      {
-        "Size": 191969280,
-        "Digest": "sha256:c5f364873c25e089d644e755e47c4174ca06a31ac898d9596acbe5f9584c5234",
-        "DiffID": "sha256:c5638199e08c68ebfc6c797a32d146b886f4bbf267c565e6564fa1ac9ffada21"
-      },
-      {
-        "Size": 16384,
-        "Digest": "sha256:f70a932388fc71ac8684200ddc8403261246f1a93eb67b0388df0ae5997803a1",
-        "DiffID": "sha256:5ddbbf86042b197c47746450667c7e0a82052a590b326ba92e22067f43c8f88a"
-      },
-      {
-        "Size": 3072,
-        "Digest": "sha256:e0063a75257ec27c01feeaa40d0bdf718b12326d0608ff2bac6e826d807daa6b",
-        "DiffID": "sha256:6fc3f19b325b00f12e32a688daa1d53f1fd25d532a84ce08226a60fe2a42a3e8"
-      },
-      {
-        "Size": 1138176,
-        "Digest": "sha256:12469dc2eeb99e53b1a22c500f3b829aff38f83108ce4f667e85fe15c55cb7df",
-        "DiffID": "sha256:71dc7339fcd3d2d838af5e2c7ba504ca42687db85f8cb5962a5e407a5b7c5061"
-      },
-      {
-        "Size": 13223936,
-        "Digest": "sha256:3eb94e92365fa5762360290745316fa22e558598eb0477ae95ddf1eb14ba2b0c",
-        "DiffID": "sha256:a84988e94edb78b956f673544a1ecaa7191c38db36e24e609578158eb0573a5f"
-      },
-      {
-        "Size": 31744,
-        "Digest": "sha256:7cab4d3c212c1dad9bc79a42203ae63270927b2fee6c92e11ebbac34cd9085ef",
-        "DiffID": "sha256:d645e91209e7f45a7240bdad4b780b0ab7693a9dad4e9aadc6721f4a2836de95"
-      }
-    ]
-  },
   "Results": [
     {
       "Target": "/work/serviceops-release-backend.tar (alpine 3.22.4)",
@@ -321,7 +18,7 @@
           "ID": ".python-rundeps@20260417.003954",
           "Name": ".python-rundeps",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/.python-rundeps@20260417.003954?arch=noarch\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/.python-rundeps@20260417.003954?arch=noarch&distro=3.22.4",
             "UID": "6471945e35491a26"
           },
           "Version": "20260417.003954",
@@ -354,7 +51,7 @@
           "ID": "alpine-baselayout@3.7.0-r0",
           "Name": "alpine-baselayout",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/alpine-baselayout@3.7.0-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/alpine-baselayout@3.7.0-r0?arch=aarch64&distro=3.22.4",
             "UID": "539b57b3c9131caf"
           },
           "Version": "3.7.0-r0",
@@ -364,7 +61,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "alpine-baselayout-data@3.7.0-r0",
             "busybox-binsh@1.37.0-r24"
@@ -395,7 +92,7 @@
           "ID": "alpine-baselayout-data@3.7.0-r0",
           "Name": "alpine-baselayout-data",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/alpine-baselayout-data@3.7.0-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/alpine-baselayout-data@3.7.0-r0?arch=aarch64&distro=3.22.4",
             "UID": "a7e57b099b2d1fa5"
           },
           "Version": "3.7.0-r0",
@@ -405,7 +102,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:58e777220c395c319866c5d73ea32a5ea574bbd12f4eb289b392f584d0cd953e",
             "DiffID": "sha256:eeaa73608b53c6a3dab2c5a85c971d005a4bddb14082a9b5c1d363c4847972ee"
@@ -434,7 +131,7 @@
           "ID": "alpine-keys@2.5-r0",
           "Name": "alpine-keys",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/alpine-keys@2.5-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/alpine-keys@2.5-r0?arch=aarch64&distro=3.22.4",
             "UID": "f5fb4a123ae1c2f2"
           },
           "Version": "2.5-r0",
@@ -444,7 +141,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:58e777220c395c319866c5d73ea32a5ea574bbd12f4eb289b392f584d0cd953e",
             "DiffID": "sha256:eeaa73608b53c6a3dab2c5a85c971d005a4bddb14082a9b5c1d363c4847972ee"
@@ -501,7 +198,7 @@
           "ID": "alpine-release@3.22.8-r0",
           "Name": "alpine-release",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/alpine-release@3.22.8-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/alpine-release@3.22.8-r0?arch=aarch64&distro=3.22.4",
             "UID": "7ab887a31dc9c119"
           },
           "Version": "3.22.8-r0",
@@ -511,7 +208,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "alpine-keys@2.5-r0"
           ],
@@ -533,7 +230,7 @@
           "ID": "apk-tools@2.14.15-r0",
           "Name": "apk-tools",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/apk-tools@2.14.15-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/apk-tools@2.14.15-r0?arch=aarch64&distro=3.22.4",
             "UID": "65ad3cc1ac567896"
           },
           "Version": "2.14.15-r0",
@@ -543,7 +240,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "ca-certificates-bundle@20261020-r0",
             "libapk2@2.14.15-r0",
@@ -565,7 +262,7 @@
           "ID": "busybox@1.37.0-r24",
           "Name": "busybox",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/busybox@1.37.0-r24?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r24?arch=aarch64&distro=3.22.4",
             "UID": "35dc1bf8b98cd569"
           },
           "Version": "1.37.0-r24",
@@ -575,7 +272,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "Maintainer": "Sören Tempel <soeren+alpine@soeren-tempel.net>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -599,7 +296,7 @@
           "ID": "busybox-binsh@1.37.0-r24",
           "Name": "busybox-binsh",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r24?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r24?arch=aarch64&distro=3.22.4",
             "UID": "bb71cbd829abc743"
           },
           "Version": "1.37.0-r24",
@@ -609,7 +306,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "Maintainer": "Sören Tempel <soeren+alpine@soeren-tempel.net>",
           "DependsOn": [
             "busybox@1.37.0-r24"
           ],
@@ -627,7 +324,7 @@
           "ID": "ca-certificates@20261020-r0",
           "Name": "ca-certificates",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=aarch64&distro=3.22.4",
             "UID": "72afec461eb52866"
           },
           "Version": "20261020-r0",
@@ -638,7 +335,7 @@
             "MPL-2.0",
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "busybox-binsh@1.37.0-r24",
             "libcrypto3@3.5.10-r0",
@@ -780,7 +477,7 @@
           "ID": "ca-certificates-bundle@20261020-r0",
           "Name": "ca-certificates-bundle",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ca-certificates-bundle@20261020-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/ca-certificates-bundle@20261020-r0?arch=aarch64&distro=3.22.4",
             "UID": "faaecc1036341a0a"
           },
           "Version": "20261020-r0",
@@ -791,7 +488,7 @@
             "MPL-2.0",
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:a2e5da8e707f033a11c5d5ab8b2a8c7f08d6852a3e5f80611a480a21b35b44f4",
             "DiffID": "sha256:dde0395e596218b7a372c98fe71a424bb34c2c7796093712f8ce2ca52cc5a361"
@@ -809,7 +506,7 @@
           "ID": "gdbm@1.24-r0",
           "Name": "gdbm",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/gdbm@1.24-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/gdbm@1.24-r0?arch=aarch64&distro=3.22.4",
             "UID": "df6437efa2ca08bb"
           },
           "Version": "1.24-r0",
@@ -819,7 +516,7 @@
           "Licenses": [
             "GPL-3.0-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -840,7 +537,7 @@
           "ID": "keyutils-libs@1.6.3-r4",
           "Name": "keyutils-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/keyutils-libs@1.6.3-r4?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/keyutils-libs@1.6.3-r4?arch=aarch64&distro=3.22.4",
             "UID": "cc35b567208eb1b9"
           },
           "Version": "1.6.3-r4",
@@ -851,7 +548,7 @@
             "GPL-2.0-or-later",
             "LGPL-2.0-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -870,7 +567,7 @@
           "ID": "krb5-conf@1.0-r2",
           "Name": "krb5-conf",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/krb5-conf@1.0-r2?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/krb5-conf@1.0-r2?arch=aarch64&distro=3.22.4",
             "UID": "f4eb685bbf90b29b"
           },
           "Version": "1.0-r2",
@@ -880,7 +577,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:81c700670c2e0da49faca3e805c1744c45dd01579430cee2278827f990411e13",
             "DiffID": "sha256:54c8a89e33d8689128be83ded5130c41df0574252eb18ea298498820183de82b"
@@ -895,7 +592,7 @@
           "ID": "krb5-libs@1.21.3-r0",
           "Name": "krb5-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/krb5-libs@1.21.3-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/krb5-libs@1.21.3-r0?arch=aarch64&distro=3.22.4",
             "UID": "ab9e3e42d85e95cd"
           },
           "Version": "1.21.3-r0",
@@ -905,7 +602,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "keyutils-libs@1.6.3-r4",
             "krb5-conf@1.0-r2",
@@ -951,7 +648,7 @@
           "ID": "libapk2@2.14.15-r0",
           "Name": "libapk2",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libapk2@2.14.15-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libapk2@2.14.15-r0?arch=aarch64&distro=3.22.4",
             "UID": "beed987c94be3c78"
           },
           "Version": "2.14.15-r0",
@@ -961,7 +658,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "ca-certificates-bundle@20261020-r0",
             "libcrypto3@3.5.10-r0",
@@ -983,7 +680,7 @@
           "ID": "libbz2@1.0.8-r6",
           "Name": "libbz2",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=aarch64&distro=3.22.4",
             "UID": "295a77d752566d77"
           },
           "Version": "1.0.8-r6",
@@ -993,7 +690,7 @@
           "Licenses": [
             "bzip-2-1.0.6"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1012,7 +709,7 @@
           "ID": "libcom_err@1.47.2-r2",
           "Name": "libcom_err",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libcom_err@1.47.2-r2?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libcom_err@1.47.2-r2?arch=aarch64&distro=3.22.4",
             "UID": "226308c3e2a1ffc4"
           },
           "Version": "1.47.2-r2",
@@ -1025,7 +722,7 @@
             "BSD-3-Clause",
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1044,7 +741,7 @@
           "ID": "libcrypto3@3.5.10-r0",
           "Name": "libcrypto3",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=aarch64&distro=3.22.4",
             "UID": "e8bc69e259399620"
           },
           "Version": "3.5.10-r0",
@@ -1054,7 +751,7 @@
           "Licenses": [
             "Apache-2.0"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1081,7 +778,7 @@
           "ID": "libffi@3.8.3-r0",
           "Name": "libffi",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libffi@3.8.3-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libffi@3.8.3-r0?arch=aarch64&distro=3.22.4",
             "UID": "4584cdfd01fa0a8a"
           },
           "Version": "3.8.3-r0",
@@ -1091,7 +788,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1110,7 +807,7 @@
           "ID": "libintl@0.24.1-r0",
           "Name": "libintl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libintl@0.24.1-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libintl@0.24.1-r0?arch=aarch64&distro=3.22.4",
             "UID": "3377b1bbc31b23ab"
           },
           "Version": "0.24.1-r0",
@@ -1120,7 +817,7 @@
           "Licenses": [
             "LGPL-2.1-or-later"
           ],
-          "Maintainer": "Carlo Landmeter \u003cclandmeter@alpinelinux.org\u003e",
+          "Maintainer": "Carlo Landmeter <clandmeter@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1139,7 +836,7 @@
           "ID": "libncursesw@6.5_p20250503-r0",
           "Name": "libncursesw",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libncursesw@6.5_p20250503-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libncursesw@6.5_p20250503-r0?arch=aarch64&distro=3.22.4",
             "UID": "f16e7c67eafb056"
           },
           "Version": "6.5_p20250503-r0",
@@ -1149,7 +846,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14",
             "ncurses-terminfo-base@6.5_p20250503-r0"
@@ -1169,7 +866,7 @@
           "ID": "libnsl@2.0.1-r1",
           "Name": "libnsl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libnsl@2.0.1-r1?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libnsl@2.0.1-r1?arch=aarch64&distro=3.22.4",
             "UID": "256de8f3e38dc4b4"
           },
           "Version": "2.0.1-r1",
@@ -1179,7 +876,7 @@
           "Licenses": [
             "LGPL-2.0-or-later"
           ],
-          "Maintainer": "Celeste \u003ccielesti@protonmail.com\u003e",
+          "Maintainer": "Celeste <cielesti@protonmail.com>",
           "DependsOn": [
             "libintl@0.24.1-r0",
             "libtirpc@1.3.5-r0",
@@ -1200,7 +897,7 @@
           "ID": "libpanelw@6.5_p20250503-r0",
           "Name": "libpanelw",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libpanelw@6.5_p20250503-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libpanelw@6.5_p20250503-r0?arch=aarch64&distro=3.22.4",
             "UID": "8060f50089a64920"
           },
           "Version": "6.5_p20250503-r0",
@@ -1210,7 +907,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libncursesw@6.5_p20250503-r0",
             "musl@1.2.5-r14",
@@ -1231,7 +928,7 @@
           "ID": "libssl3@3.5.10-r0",
           "Name": "libssl3",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=aarch64&distro=3.22.4",
             "UID": "431a0cfa9850019f"
           },
           "Version": "3.5.10-r0",
@@ -1241,7 +938,7 @@
           "Licenses": [
             "Apache-2.0"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "libcrypto3@3.5.10-r0",
             "musl@1.2.5-r14"
@@ -1260,7 +957,7 @@
           "ID": "libtirpc@1.3.5-r0",
           "Name": "libtirpc",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libtirpc@1.3.5-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libtirpc@1.3.5-r0?arch=aarch64&distro=3.22.4",
             "UID": "9208bc1aea1f0638"
           },
           "Version": "1.3.5-r0",
@@ -1270,7 +967,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "krb5-libs@1.21.3-r0",
             "libtirpc-conf@1.3.5-r0",
@@ -1291,7 +988,7 @@
           "ID": "libtirpc-conf@1.3.5-r0",
           "Name": "libtirpc-conf",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libtirpc-conf@1.3.5-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libtirpc-conf@1.3.5-r0?arch=aarch64&distro=3.22.4",
             "UID": "2109d481e0a27330"
           },
           "Version": "1.3.5-r0",
@@ -1301,7 +998,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:81c700670c2e0da49faca3e805c1744c45dd01579430cee2278827f990411e13",
             "DiffID": "sha256:54c8a89e33d8689128be83ded5130c41df0574252eb18ea298498820183de82b"
@@ -1317,7 +1014,7 @@
           "ID": "libuuid@2.41.6-r1",
           "Name": "libuuid",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libuuid@2.41.6-r1?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libuuid@2.41.6-r1?arch=aarch64&distro=3.22.4",
             "UID": "ea3930fbf7492b87"
           },
           "Version": "2.41.6-r1",
@@ -1327,7 +1024,7 @@
           "Licenses": [
             "BSD-3-Clause"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1346,7 +1043,7 @@
           "ID": "libverto@0.3.2-r2",
           "Name": "libverto",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libverto@0.3.2-r2?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/libverto@0.3.2-r2?arch=aarch64&distro=3.22.4",
             "UID": "9d1c9464e6a649d3"
           },
           "Version": "0.3.2-r2",
@@ -1356,7 +1053,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Francesco Colista \u003cfcolista@alpinelinux.org\u003e",
+          "Maintainer": "Francesco Colista <fcolista@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1375,7 +1072,7 @@
           "ID": "musl@1.2.5-r14",
           "Name": "musl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/musl@1.2.5-r14?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/musl@1.2.5-r14?arch=aarch64&distro=3.22.4",
             "UID": "2c0bda9efae752ef"
           },
           "Version": "1.2.5-r14",
@@ -1385,7 +1082,7 @@
           "Licenses": [
             "MIT"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:a2e5da8e707f033a11c5d5ab8b2a8c7f08d6852a3e5f80611a480a21b35b44f4",
             "DiffID": "sha256:dde0395e596218b7a372c98fe71a424bb34c2c7796093712f8ce2ca52cc5a361"
@@ -1401,7 +1098,7 @@
           "ID": "musl-utils@1.2.5-r14",
           "Name": "musl-utils",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/musl-utils@1.2.5-r14?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/musl-utils@1.2.5-r14?arch=aarch64&distro=3.22.4",
             "UID": "469924c919eaed85"
           },
           "Version": "1.2.5-r14",
@@ -1413,7 +1110,7 @@
             "BSD-2-Clause",
             "GPL-2.0-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14",
             "scanelf@1.3.8-r1"
@@ -1436,7 +1133,7 @@
           "ID": "ncurses-terminfo-base@6.5_p20250503-r0",
           "Name": "ncurses-terminfo-base",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20250503-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20250503-r0?arch=aarch64&distro=3.22.4",
             "UID": "daf5c0bf1babbf28"
           },
           "Version": "6.5_p20250503-r0",
@@ -1446,7 +1143,7 @@
           "Licenses": [
             "X-11"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:81c700670c2e0da49faca3e805c1744c45dd01579430cee2278827f990411e13",
             "DiffID": "sha256:54c8a89e33d8689128be83ded5130c41df0574252eb18ea298498820183de82b"
@@ -1501,7 +1198,7 @@
           "ID": "readline@8.2.13-r1",
           "Name": "readline",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/readline@8.2.13-r1?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/readline@8.2.13-r1?arch=aarch64&distro=3.22.4",
             "UID": "58090ba2683ba0e"
           },
           "Version": "8.2.13-r1",
@@ -1511,7 +1208,7 @@
           "Licenses": [
             "GPL-3.0-or-later"
           ],
-          "Maintainer": "Celeste \u003ccielesti@protonmail.com\u003e",
+          "Maintainer": "Celeste <cielesti@protonmail.com>",
           "DependsOn": [
             "libncursesw@6.5_p20250503-r0",
             "musl@1.2.5-r14"
@@ -1532,7 +1229,7 @@
           "ID": "scanelf@1.3.8-r1",
           "Name": "scanelf",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/scanelf@1.3.8-r1?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/scanelf@1.3.8-r1?arch=aarch64&distro=3.22.4",
             "UID": "6c9ad7dfad28add9"
           },
           "Version": "1.3.8-r1",
@@ -1542,7 +1239,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1560,7 +1257,7 @@
           "ID": "sqlite-libs@3.49.2-r2",
           "Name": "sqlite-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/sqlite-libs@3.49.2-r2?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/sqlite-libs@3.49.2-r2?arch=aarch64&distro=3.22.4",
             "UID": "721c56f41e40df5"
           },
           "Version": "3.49.2-r2",
@@ -1570,7 +1267,7 @@
           "Licenses": [
             "blessing"
           ],
-          "Maintainer": "Celeste \u003ccielesti@protonmail.com\u003e",
+          "Maintainer": "Celeste <cielesti@protonmail.com>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -1589,7 +1286,7 @@
           "ID": "ssl_client@1.37.0-r24",
           "Name": "ssl_client",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r24?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r24?arch=aarch64&distro=3.22.4",
             "UID": "aa32e3005fc25926"
           },
           "Version": "1.37.0-r24",
@@ -1599,7 +1296,7 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
-          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "Maintainer": "Sören Tempel <soeren+alpine@soeren-tempel.net>",
           "DependsOn": [
             "libcrypto3@3.5.10-r0",
             "libssl3@3.5.10-r0",
@@ -1619,7 +1316,7 @@
           "ID": "tzdata@2026f-r0",
           "Name": "tzdata",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/tzdata@2026f-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/tzdata@2026f-r0?arch=aarch64&distro=3.22.4",
             "UID": "8ae23ca283a3f42a"
           },
           "Version": "2026f-r0",
@@ -1629,7 +1326,7 @@
           "Licenses": [
             "Public-Domain"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "Layer": {
             "Digest": "sha256:a2e5da8e707f033a11c5d5ab8b2a8c7f08d6852a3e5f80611a480a21b35b44f4",
             "DiffID": "sha256:dde0395e596218b7a372c98fe71a424bb34c2c7796093712f8ce2ca52cc5a361"
@@ -2246,7 +1943,7 @@
           "ID": "xz-libs@5.8.5-r0",
           "Name": "xz-libs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/xz-libs@5.8.5-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/xz-libs@5.8.5-r0?arch=aarch64&distro=3.22.4",
             "UID": "285515bec8fa8923"
           },
           "Version": "5.8.5-r0",
@@ -2259,7 +1956,7 @@
             "Public-Domain",
             "LGPL-2.1-or-later"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
@@ -2278,7 +1975,7 @@
           "ID": "zlib@1.4-r0",
           "Name": "zlib",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/zlib@1.4-r0?arch=aarch64\u0026distro=3.22.4",
+            "PURL": "pkg:apk/alpine/zlib@1.4-r0?arch=aarch64&distro=3.22.4",
             "UID": "a0528f445d749093"
           },
           "Version": "1.4-r0",
@@ -2288,7 +1985,7 @@
           "Licenses": [
             "Zlib"
           ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
           "DependsOn": [
             "musl@1.2.5-r14"
           ],
