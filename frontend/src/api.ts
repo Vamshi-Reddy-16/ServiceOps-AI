@@ -19,6 +19,8 @@ export type AuditEvent = { id: string; actor_user_id: string | null; action: str
 export type UserSession = { id: string; created_at: string; last_seen_at: string; expires_at: string; revoked_at: string | null; current: boolean }
 export type DecisionLog = { run_id: string; customer_id: string; visit_id: string; decision: string; reason: string; created_at: string }
 export type Escalation = { run_id: string; customer_id: string; visit_id: string; reason: string; status: string; created_at: string }
+export type VoiceCapabilities = { stt_mode: string; whisper_available: boolean; configured_model: string; supported_languages: string[]; tts: string; raw_audio_retained_by_default: boolean; max_audio_bytes: number; max_duration_seconds: number }
+export type TranscriptionResult = { transcript: string; language: string; mode: string; model: string; latency_ms: number; warning?: string }
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -44,6 +46,14 @@ export const api = {
   knowledgeDocuments: () => request<KnowledgeDocument[]>('/knowledge/documents'),
   knowledgeSearch: (query: string, k = 5) => request<RetrievalResponse>('/knowledge/search', { method: 'POST', body: JSON.stringify({ query, k }) }),
   knowledgeBenchmark: () => request<BenchmarkReport>('/knowledge/benchmark'),
+  voiceCapabilities: () => request<VoiceCapabilities>('/voice/capabilities'),
+  transcribe: async (file: File, language: string, fallbackText: string) => {
+    const form = new FormData(); form.append('audio', file); form.append('language', language); if (fallbackText) form.append('fallback_text', fallbackText)
+    const response = await fetch(`${API_BASE}/voice/transcribe`, { method: 'POST', credentials: 'include', body: form })
+    if (!response.ok) { const body = await response.json().catch(() => null) as { detail?: string } | null; throw new Error(body?.detail ?? `Request failed (${response.status})`) }
+    return response.json() as Promise<TranscriptionResult>
+  },
+  voiceTurn: (runId: string, text: string, language: string) => request<WorkflowState>('/voice/turn', { method: 'POST', body: JSON.stringify({ run_id: runId, text, language }) }),
   uploadKnowledgeDocument: async (file: File) => {
     const form = new FormData(); form.append('file', file)
     const response = await fetch(`${API_BASE}/knowledge/documents`, { method: 'POST', credentials: 'include', body: form, headers: { 'X-CSRF-Token': document.cookie.split('; ').find((item) => item.startsWith('serviceops_csrf='))?.split('=')[1] ?? '' } })

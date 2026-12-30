@@ -137,6 +137,12 @@ HF_HUB_DISABLE_XET=1 python scripts/evaluate_retrieval_7c.py
 See [docs/retrieval-7c-evaluation.md](docs/retrieval-7c-evaluation.md) and
 [docs/evidence/retrieval-benchmark-7c.json](docs/evidence/retrieval-benchmark-7c.json).
 
+Milestone 8 voice setup and limitations are documented in
+[docs/voice-intelligence.md](docs/voice-intelligence.md). The default is an
+explicit deterministic text fallback. Set `VOICE_STT_MODE=local_whisper` only
+after installing the optional `voice` extra and verifying local model weights;
+the API returns an error rather than claiming inference when unavailable.
+
 PostgreSQL is used for customers, technicians, canonical time slots, visits, call-response history and final allocations because these records require foreign keys, constraints and transactions. MongoDB is used for transcripts, extracted details, decision logs and human escalation records because these documents are append-oriented, schema-versioned conversation artifacts. PostgreSQL remains the authoritative scheduling source.
 
 ## Verification and limitations
@@ -151,6 +157,12 @@ make frontend-build
 ```
 
 Milestone 5 tests use the actual Compose PostgreSQL and MongoDB services for workflow integration; they are not mock-only database tests. Seeded rows and scripted interactions are synthetic fixtures, not genuine AI execution. The dashboard reports each run's deterministic or Gemini mode and never invents metrics. Mongo write failures raise explicit errors; an outbox/retry worker is deferred. Local Chromium screenshots and E2E results are recorded in [docs/submission-readiness.md](docs/submission-readiness.md).
+
+Milestone 8 voice setup and limitations are documented in
+[docs/voice-intelligence.md](docs/voice-intelligence.md). Run the bounded local
+model smoke with `PYTHONPATH=backend python scripts/evaluate_voice_local.py`;
+its artifact records actual model execution without fabricating WER/CER for
+silent audio.
 
 Run all eight assignment fixtures against a date-scoped dataset:
 

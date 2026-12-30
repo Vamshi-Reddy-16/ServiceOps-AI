@@ -41,6 +41,9 @@ data = []
 retrieval = [
   "sentence-transformers>=3.3,<6.0",
 ]
+voice = [
+  "faster-whisper>=1.1,<2.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["backend"]

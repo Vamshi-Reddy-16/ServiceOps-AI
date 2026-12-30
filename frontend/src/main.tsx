@@ -1,7 +1,7 @@
-import { StrictMode, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { StrictMode, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
-import { api, formatDate, formatTime, type AuthUser, type BenchmarkReport, type CallResponse, type Customer, type DecisionLog, type Escalation, type KnowledgeDocument, type RetrievalResponse, type ScheduleAllocation, type Slot, type Technician, type UserSession, type Visit, type WaitingListEntry, type WorkflowState } from './api'
+import { api, formatDate, formatTime, type AuthUser, type BenchmarkReport, type CallResponse, type Customer, type DecisionLog, type Escalation, type KnowledgeDocument, type RetrievalResponse, type ScheduleAllocation, type Slot, type Technician, type UserSession, type Visit, type WaitingListEntry, type WorkflowState, type VoiceCapabilities, type TranscriptionResult } from './api'
 
 function tomorrowServiceDate() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
@@ -67,10 +67,42 @@ function App() {
       <section className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(380px,.85fr)]"><div className="space-y-5"><Panel title="Technician schedule" eyebrow="LIVE ALLOCATION BOARD" action={<span className="text-xs text-slate-500">{date && formatDate(date)}</span>}><ScheduleBoard technicians={technicians} slots={slots} schedule={schedule} visits={visitsById} customers={customersById} /></Panel><Panel title="Customer visits" eyebrow="POSTGRESQL / AUTHORITATIVE" action={<span className="text-xs text-slate-500">{visits.length} records</span>}><VisitTable visits={visits} customers={customersById} selected={selectedId} onSelect={setSelectedId} /></Panel></div><ConversationPanel selectedVisit={selectedVisit} customer={selectedVisit ? customersById.get(selectedVisit.customer_id) : undefined} workflow={workflow} responses={responses} busy={busy} onStart={start} onSend={send} /></section>
       <section className="mt-5 grid gap-5 lg:grid-cols-3"><Panel title="Waiting list" eyebrow="PROMOTION QUEUE"><WaitingList rows={waiting} customers={customersById} /></Panel><Panel title="Decision activity" eyebrow="MONGODB / AGENT LOGS"><DecisionActivity rows={decisions} visits={visitsById} /></Panel><Panel title="Human escalations" eyebrow="MANUAL REVIEW"><EscalationList rows={escalations} visits={visitsById} /></Panel></section>
       <section className="mt-5 grid gap-5 lg:grid-cols-2"><Panel title="Conversation evidence" eyebrow={workflow ? `RUN ${workflow.run_id}` : 'SELECT A RUN'}><EvidencePanel workflow={workflow} /></Panel><Panel title="Full-day simulation" eyebrow="SYNTHETIC FIXTURES" action={<button className="button-primary" disabled={busy === 'full-day'} onClick={runFullDay}>{busy === 'full-day' ? 'Running…' : 'Run full day'}</button>}><FullDayResults results={fullDay} /></Panel></section></>}
+    <VoiceStudio workflow={workflow} onSend={send} />
     <KnowledgePanel user={user} />
     {user && <SecurityPanel user={user} onLogout={logout} />}
     <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-500 sm:flex-row"><span>ServiceOps-AI · Milestone 6 secure operations dashboard</span><span>Data shown is synthetic fixture data. AI mode is reported by each run.</span></footer>
   </div></main>
+}
+
+function VoiceStudio({ workflow, onSend }: { workflow: WorkflowState | null; onSend: (value: string) => void }) {
+  const [capabilities, setCapabilities] = useState<VoiceCapabilities | null>(null)
+  const [language, setLanguage] = useState('auto')
+  const [recording, setRecording] = useState(false)
+  const [fallback, setFallback] = useState('')
+  const [transcript, setTranscript] = useState<TranscriptionResult | null>(null)
+  const [error, setError] = useState('')
+  const recorder = useRef<MediaRecorder | null>(null)
+  const chunks = useRef<Blob[]>([])
+  useEffect(() => { api.voiceCapabilities().then(setCapabilities).catch(() => setCapabilities(null)) }, [])
+  const startRecording = async () => {
+    setError('')
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      const mediaRecorder = new MediaRecorder(stream)
+      chunks.current = []
+      mediaRecorder.ondataavailable = (event) => { if (event.data.size) chunks.current.push(event.data) }
+      mediaRecorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop())
+        const blob = new Blob(chunks.current, { type: mediaRecorder.mimeType || 'audio/webm' })
+        const file = new File([blob], 'voice-turn.webm', { type: blob.type })
+        try { const result = await api.transcribe(file, language, fallback); setTranscript(result); if (result.transcript) onSend(result.transcript) } catch (cause) { setError(cause instanceof Error ? cause.message : 'Transcription failed.') }
+      }
+      recorder.current = mediaRecorder; mediaRecorder.start(); setRecording(true)
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Microphone permission was not granted.') }
+  }
+  const stopRecording = () => { recorder.current?.stop(); recorder.current = null; setRecording(false) }
+  const uploadAudio = async (file: File) => { setError(''); try { setTranscript(await api.transcribe(file, language, '')) } catch (cause) { setError(cause instanceof Error ? cause.message : 'Transcription failed.') } }
+  return <section className="mt-5 panel"><div className="panel-heading"><div><p className="eyebrow">VOICE OPERATIONS STUDIO / NO PHONE CALLS</p><h2 className="mt-1 text-lg font-semibold">Real-time multilingual voice intelligence</h2></div><span className={`mode-pill ${capabilities?.whisper_available ? 'live-mode' : ''}`}>{capabilities?.whisper_available ? 'Local Whisper available' : 'Deterministic fallback'}</span></div><div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)]"><div><div className="flex flex-wrap items-center gap-3"><label className="section-label">Language <select aria-label="Voice language" className="text-input ml-2" value={language} onChange={(event) => setLanguage(event.target.value)}><option value="auto">Auto-detect</option><option value="en">English</option><option value="hi">Hindi</option><option value="hinglish">Hinglish</option><option value="te">Telugu</option></select></label><button className={recording ? 'button-secondary' : 'button-primary'} onClick={recording ? stopRecording : startRecording}>{recording ? 'Stop recording' : 'Start microphone'}</button><label className="button-secondary cursor-pointer">Upload audio<input className="hidden" type="file" accept="audio/*" aria-label="Voice audio file" onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadAudio(file) }} /></label><span className={`recording-indicator ${recording ? 'recording' : ''}`}>{recording ? '● Recording' : 'Microphone idle'}</span></div><div className="voice-waveform" aria-label="Audio waveform">{Array.from({ length: 24 }, (_, index) => <span key={index} style={{ height: `${12 + ((index * 17) % 34)}px` }} />)}</div><div className="mt-4 flex gap-2"><input className="text-input flex-1" aria-label="Deterministic voice text fallback" placeholder="Type a voice-test utterance when Whisper is unavailable…" value={fallback} onChange={(event) => setFallback(event.target.value)} /><button className="button-secondary" disabled={!fallback.trim() || !workflow} onClick={() => { onSend(fallback.trim()); setTranscript({ transcript: fallback.trim(), language, mode: 'deterministic_text_fallback', model: 'none', latency_ms: 0, warning: 'Typed text fallback; no audio inference.' }); setFallback('') }}>Send fallback</button></div>{error && <p className="mt-3 text-sm text-rose-300">{error}</p>}{transcript && <div className="mt-4 source-card"><p className="section-label">Latest transcript</p><p className="text-sm text-slate-200">{transcript.transcript || 'No speech recognized.'}</p><p className="mt-2 text-xs text-slate-500">{transcript.mode} · {transcript.language} · {transcript.latency_ms} ms{transcript.warning ? ` · ${transcript.warning}` : ''}</p></div>}</div><div className="space-y-3"><p className="section-label">Session state</p><p className="text-sm text-slate-300">{workflow ? `Connected to run ${workflow.run_id}` : 'Start a text interaction before sending voice turns.'}</p><p className="text-xs text-slate-500">Browser microphone consent is required. Raw audio is not retained by the backend by default. Scheduling still requires the existing explicit workflow confirmation.</p><p className="text-xs text-slate-500">STT model: {capabilities?.configured_model ?? 'unavailable'} · TTS: {capabilities?.tts ?? 'browser adapter'}</p></div></div></section>
 }
 
 function KnowledgePanel({ user }: { user: AuthUser | null }) {

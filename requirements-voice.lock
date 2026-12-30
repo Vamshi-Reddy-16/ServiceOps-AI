@@ -1,0 +1,8 @@
+# Generated from the verified serviceops-ai Python 3.12 environment on 2026-12-30.
+# This optional lock is for the local Whisper adapter only; the application
+# remains deterministic unless VOICE_STT_MODE=local_whisper is selected.
+faster-whisper==1.2.1
+ctranslate2==4.9.5
+av==19.1.0
+onnxruntime==1.32.0
+flatbuffers==26.12.11

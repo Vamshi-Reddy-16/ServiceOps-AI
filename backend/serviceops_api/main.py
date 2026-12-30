@@ -15,6 +15,7 @@ from serviceops_api.api import router
 from serviceops_api.auth_api import router as auth_router
 from serviceops_api.config import settings
 from serviceops_api.retrieval_api import router as retrieval_router
+from serviceops_api.voice_api import router as voice_router
 
 
 class HealthResponse(BaseModel):
@@ -112,6 +113,7 @@ app.add_middleware(SecurityMiddleware)
 app.include_router(router)
 app.include_router(auth_router)
 app.include_router(retrieval_router)
+app.include_router(voice_router)
 
 
 @app.get("/api/v1/health", response_model=HealthResponse, tags=["system"])

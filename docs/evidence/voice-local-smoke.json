@@ -1,0 +1,41 @@
+{
+  "evaluation": "local-whisper-silence-smoke",
+  "hardware": "Darwin-arm64",
+  "audio_corpus": "synthetic silent WAV; no speech accuracy claim",
+  "wer": null,
+  "cer": null,
+  "intent_accuracy": null,
+  "limitations": [
+    "No licensed/original speech corpus was available in the repository.",
+    "WER/CER and code-switching quality require reference transcripts and are not measured by this smoke test."
+  ],
+  "results": [
+    {
+      "language": "en",
+      "mode": "local_whisper",
+      "model": "tiny",
+      "detected_language": "en",
+      "transcript": "",
+      "latency_ms": 1188.08,
+      "wall_clock_ms": 1191.34
+    },
+    {
+      "language": "hi",
+      "mode": "local_whisper",
+      "model": "tiny",
+      "detected_language": "hi",
+      "transcript": "",
+      "latency_ms": 5469.65,
+      "wall_clock_ms": 5472.84
+    },
+    {
+      "language": "te",
+      "mode": "local_whisper",
+      "model": "tiny",
+      "detected_language": "te",
+      "transcript": "",
+      "latency_ms": 5622.77,
+      "wall_clock_ms": 5626.29
+    }
+  ]
+}

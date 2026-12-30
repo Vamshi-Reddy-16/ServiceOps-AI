@@ -124,3 +124,12 @@
 - [x] Updated dashboard and evidence artifacts with the real 7C report and explicit synthetic-label limitations.
 - [ ] Held-out false acceptance remains non-zero for some methods because unsupported semantic families are deliberately unseen during calibration; an independently reviewed dataset is still required for stronger rejection claims.
 
+## Milestone 8 — real-time multilingual voice intelligence
+
+- [x] Added microphone consent, recording indicators, language selection, bounded audio validation and responsive Voice Operations Studio UI.
+- [x] Added explicit local Whisper adapter with model/latency metadata and deterministic text fallback that is never presented as speech inference.
+- [x] Added browser TTS adapter contract, authenticated bounded WebSocket text gateway, cancellation handling and correlated workflow persistence.
+- [x] Routed voice transcripts through the existing LangGraph interaction path without bypassing scheduling confirmation or database constraints.
+- [x] Added voice API validation tests and documentation for privacy, supported languages and operating modes.
+- [ ] Genuine Whisper model inference, VAD, streaming binary audio and Gemini Live API verification remain pending until the optional speech package/model weights and authorized provider availability are confirmed in this environment.
+
