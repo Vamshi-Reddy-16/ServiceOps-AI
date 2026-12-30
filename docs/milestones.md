@@ -94,3 +94,13 @@
 - [x] Added Dependabot configuration and security threat-model documentation.
 - [x] Re-ran bounded live Gemini English/Hindi/Hinglish extraction, grounded RAG and controlled provider failure after upgrades.
 
+## Milestone 7 — advanced multilingual RAG and retrieval evaluation
+
+- [x] Added authorized PDF/TXT/Markdown/CSV/JSON ingestion with SHA-256 deduplication, document versions, stable chunks and indexing status.
+- [x] Added PostgreSQL-persisted deterministic embeddings, BM25, semantic scoring, reciprocal-rank fusion and optional CrossEncoder reranking.
+- [x] Integrated hybrid evidence into the LangGraph RAG node with configured-threshold abstention and human escalation.
+- [x] Added role-enforced knowledge APIs and dashboard upload, search, source-score and benchmark views.
+- [x] Generated and validated exactly 200 versioned synthetic multilingual evaluation records with dev/held-out test splits.
+- [x] Measured BM25, dense hashed offline proxy and hybrid RRF metrics in `docs/evidence/retrieval-benchmark.json`.
+- [ ] A manually reviewed, real-world multilingual relevance set and downloaded sentence-transformer benchmark remain follow-up work; the checked-in benchmark explicitly uses synthetic fixtures and an offline deterministic proxy.
+

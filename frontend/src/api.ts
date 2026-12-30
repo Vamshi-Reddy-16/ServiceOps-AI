@@ -10,6 +10,10 @@ export type WorkflowState = {
   current_node: string; customer_message: string; action?: string | null; decision?: string | null; decision_reason?: string | null; human_escalation_status: string
   conversation_transcript: Array<{ speaker: string; text: string; language?: string }>; extracted_details: Record<string, unknown>; validation_issues: string[]; requested_time_slot?: string | null; urgency?: string | null; do_not_call: boolean; customer_questions: string[]; retrieved_sources: Array<Record<string, unknown>>; rag_answer?: string | null; model_execution: Record<string, unknown>; awaiting_customer: boolean; terminal: boolean; alternatives: string[]; execution_history: Array<Record<string, unknown>>; persistence_outcomes: Array<Record<string, unknown>>
 }
+export type KnowledgeDocument = { id: string; filename: string; media_type: string; sha256: string; version: number; index_status: string; source: string; metadata: Record<string, unknown>; created_at: string }
+export type RetrievalHit = { chunk_id: string; document_id: string; text: string; source_id: string; lexical_score: number; semantic_score: number; rrf_score: number; rank: number; metadata: Record<string, unknown> }
+export type RetrievalResponse = { query: string; model: string; latency_ms: number; abstained: boolean; evidence_threshold: number; hits: RetrievalHit[] }
+export type BenchmarkReport = { dataset: { records: number; sha256: string; splits: Record<string, number> }; configuration: Record<string, unknown>; methods: Record<string, Record<string, unknown>>; limitations: string[] }
 export type AuthUser = { id: string; email: string; full_name: string; role: string; is_active: boolean }
 export type AuditEvent = { id: string; actor_user_id: string | null; action: string; resource_type: string; resource_id: string | null; request_id: string | null; created_at: string }
 export type UserSession = { id: string; created_at: string; last_seen_at: string; expires_at: string; revoked_at: string | null; current: boolean }
@@ -37,6 +41,15 @@ export const api = {
   startInteraction: (payload: { customer_id: string; visit_id: string; service_date: string; preferred_language: string }) => request<WorkflowState>('/interactions', { method: 'POST', body: JSON.stringify(payload) }),
   submitResponse: (runId: string, response: string | null) => request<WorkflowState>(`/interactions/${runId}/responses`, { method: 'POST', body: JSON.stringify({ response }) }),
   fullDay: (date: string) => request<WorkflowState[]>(`/simulations/full-day?service_date=${date}`, { method: 'POST' }),
+  knowledgeDocuments: () => request<KnowledgeDocument[]>('/knowledge/documents'),
+  knowledgeSearch: (query: string, k = 5) => request<RetrievalResponse>('/knowledge/search', { method: 'POST', body: JSON.stringify({ query, k }) }),
+  knowledgeBenchmark: () => request<BenchmarkReport>('/knowledge/benchmark'),
+  uploadKnowledgeDocument: async (file: File) => {
+    const form = new FormData(); form.append('file', file)
+    const response = await fetch(`${API_BASE}/knowledge/documents`, { method: 'POST', credentials: 'include', body: form, headers: { 'X-CSRF-Token': document.cookie.split('; ').find((item) => item.startsWith('serviceops_csrf='))?.split('=')[1] ?? '' } })
+    if (!response.ok) { const body = await response.json().catch(() => null) as { detail?: string } | null; throw new Error(body?.detail ?? `Request failed (${response.status})`) }
+    return response.json() as Promise<KnowledgeDocument>
+  },
 }
 export function formatTime(value: string) { return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(value)) }
 export function formatDate(value: string) { return new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${value}T00:00:00`)) }

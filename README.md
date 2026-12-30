@@ -2,7 +2,7 @@
 
 AI-powered appliance repair appointment confirmation and technician scheduling system for the Shramii AI/ML internship assignment.
 
-## Milestone 6 status
+## Milestone 7 status
 
 The repository is a modular monolith with:
 
@@ -103,6 +103,24 @@ Python 3.12 audit verification, Bandit, pip-audit, npm audit, gitleaks and SBOM
 checks in GitHub Actions. See [docs/dependencies.md](docs/dependencies.md) and
 [docs/security.md](docs/security.md) for the advisory inventory, threat model
 and explicit remaining limits.
+
+Milestone 7 adds an additive knowledge-ingestion and retrieval subsystem. The
+dashboard's Knowledge intelligence panel calls `/api/v1/knowledge/documents`,
+`/api/v1/knowledge/search` and `/api/v1/knowledge/benchmark`. PDF, TXT,
+Markdown, CSV and JSON uploads are SHA-256 deduplicated, versioned, chunked and
+stored in PostgreSQL. The default retrieval path is deterministic BM25 plus
+hashed-vector RRF so offline tests remain reproducible. Optional
+`RETRIEVAL_MODE=sentence_transformer` uses the openly available multilingual
+`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` model; optional
+cross-encoder reranking is disabled by default. The benchmark is a synthetic
+domain fixture, not a claim about production customer performance.
+
+Generate the exact 200-record evaluation fixture and report with:
+
+```bash
+PYTHONPATH=backend python scripts/generate_retrieval_dataset.py
+PYTHONPATH=backend python scripts/evaluate_retrieval.py
+```
 
 PostgreSQL is used for customers, technicians, canonical time slots, visits, call-response history and final allocations because these records require foreign keys, constraints and transactions. MongoDB is used for transcripts, extracted details, decision logs and human escalation records because these documents are append-oriented, schema-versioned conversation artifacts. PostgreSQL remains the authoritative scheduling source.
 

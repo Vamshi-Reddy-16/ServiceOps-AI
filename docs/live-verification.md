@@ -30,3 +30,15 @@ A separate controlled call using the intentionally invalid model name
 handled as `ModelProviderError`. No credentials or customer PII were printed.
 The genuine LangSmith trace links above remain the hosted evidence; local
 execution history is not represented as a hosted trace.
+
+## Milestone 7 bounded rerun
+
+On 2026-12-30, the configured local credentials were used for four bounded
+synthetic calls after the retrieval implementation was added: English, Hindi
+and mixed-language structured extraction plus one grounded inspection-charge
+answer. All four calls succeeded with `gemini-3.5-flash-lite`; observed
+latencies were 11281 ms, 949 ms, 1277 ms and 8942 ms respectively. The answer
+included the synthetic INR 249 qualification and diagnosis/parts limitation.
+No credential, prompt, or customer PII was printed. The existing hosted
+success and controlled-failure LangSmith links above remain the authoritative
+trace evidence; this local rerun is not relabelled as a new hosted trace.
