@@ -94,7 +94,7 @@ jobs:
           docker build --file infra/backend.Dockerfile --tag serviceops-ai-backend:ci .
           docker build --file infra/frontend.Dockerfile --tag serviceops-ai-frontend:ci .
       - name: Container vulnerability scan
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: serviceops-ai-backend:ci
           format: table
