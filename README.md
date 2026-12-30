@@ -164,6 +164,12 @@ model smoke with `PYTHONPATH=backend python scripts/evaluate_voice_local.py`;
 its artifact records actual model execution without fabricating WER/CER for
 silent audio.
 
+Milestone 8B uses the CC-BY-4.0 FLEURS validation split for bounded human-speech
+evaluation. Run `PYTHONPATH=backend python scripts/benchmark_voice_fleurs.py`
+after caching the three validation parquet files under the ignored
+`data/voice_cache/fleurs/` directory. The benchmark keeps FLEURS results
+separate from synthetic or appliance-domain claims.
+
 Run all eight assignment fixtures against a date-scoped dataset:
 
 ```bash

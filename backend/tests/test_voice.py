@@ -4,7 +4,12 @@ import wave
 from fastapi.testclient import TestClient
 
 from serviceops_api.main import app
-from serviceops_api.voice import transcribe_audio, validate_audio
+from serviceops_api.voice import (
+    audio_activity,
+    synthesize_local_audio,
+    transcribe_audio,
+    validate_audio,
+)
 
 client = TestClient(app)
 
@@ -25,7 +30,7 @@ def test_voice_capabilities_are_explicit_about_model_availability() -> None:
     payload = response.json()
     assert payload["supported_languages"] == ["en", "hi", "hinglish", "te"]
     assert payload["raw_audio_retained_by_default"] is False
-    assert payload["tts"] == "browser_speech_synthesis"
+    assert "speech_synthesis" in payload["tts"]
 
 
 def test_deterministic_text_fallback_is_not_presented_as_audio_inference() -> None:
@@ -51,4 +56,17 @@ def test_transcribe_endpoint_rejects_unsupported_audio_type() -> None:
 def test_tts_endpoint_returns_browser_adapter_contract() -> None:
     response = client.post("/api/v1/voice/tts", data={"text": "Hello", "language": "en"})
     assert response.status_code == 200
-    assert response.json()["mode"] == "browser_speech_synthesis"
+    assert response.json()["mode"] in {"local_macos_say", "browser_speech_synthesis"}
+
+
+def test_local_vad_marks_silence_as_no_speech() -> None:
+    activity = audio_activity(_wav_bytes(), media_type="audio/wav")
+    assert activity["speech_present"] is False
+    assert activity["rms"] == 0.0
+
+
+def test_local_tts_generates_audio_when_macos_voice_engine_is_available() -> None:
+    audio = synthesize_local_audio("Appointment confirmed", language="en")
+    if audio is not None:
+        assert audio[0].startswith(b"FORM")
+        assert audio[1] == "audio/aiff"

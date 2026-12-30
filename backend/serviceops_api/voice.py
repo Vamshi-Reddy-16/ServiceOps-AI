@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import io
+import platform
+import subprocess
+import tempfile
 import time
 from dataclasses import dataclass
+from functools import lru_cache
 
 from serviceops_api.config import settings
 
@@ -21,6 +25,13 @@ class TranscriptionResult:
     model: str
     latency_ms: float
     warning: str | None = None
+
+
+@lru_cache(maxsize=3)
+def _whisper_model(model_name: str):
+    from faster_whisper import WhisperModel
+
+    return WhisperModel(model_name, device="auto", compute_type="int8")
 
 
 def _wav_duration_seconds(content: bytes) -> float | None:
@@ -44,18 +55,21 @@ def _decode_audio(content: bytes) -> object:
     if content.startswith(b"RIFF"):
         import wave
 
-        with wave.open(io.BytesIO(content), "rb") as handle:
-            rate = handle.getframerate()
-            channels = handle.getnchannels()
-            samples = np.frombuffer(handle.readframes(handle.getnframes()), dtype=np.int16)
-        samples = samples.reshape(-1, channels).mean(axis=1) if channels > 1 else samples
-        values = samples.astype(np.float32) / 32768.0
-        if rate != 16_000 and len(values):
-            target = max(1, round(len(values) * 16_000 / rate))
-            values = np.interp(
-                np.linspace(0, len(values) - 1, target), np.arange(len(values)), values
-            ).astype(np.float32)
-        return values
+        try:
+            with wave.open(io.BytesIO(content), "rb") as handle:
+                rate = handle.getframerate()
+                channels = handle.getnchannels()
+                samples = np.frombuffer(handle.readframes(handle.getnframes()), dtype=np.int16)
+            samples = samples.reshape(-1, channels).mean(axis=1) if channels > 1 else samples
+            values = samples.astype(np.float32) / 32768.0
+            if rate != 16_000 and len(values):
+                target = max(1, round(len(values) * 16_000 / rate))
+                values = np.interp(
+                    np.linspace(0, len(values) - 1, target), np.arange(len(values)), values
+                ).astype(np.float32)
+            return values
+        except wave.Error:
+            pass
     import av
 
     container = av.open(io.BytesIO(content), mode="r")
@@ -80,23 +94,34 @@ def validate_audio(*, content: bytes, media_type: str | None) -> float | None:
     return duration
 
 
+def audio_activity(content: bytes, *, media_type: str | None = None) -> dict[str, float | bool]:
+    """Small local energy VAD used only for turn boundaries, not speech recognition."""
+    validate_audio(content=content, media_type=media_type)
+    import numpy as np
+
+    samples = _decode_audio(content)
+    rms = float(np.sqrt(np.mean(np.square(samples)))) if len(samples) else 0.0
+    return {"rms": round(rms, 6), "speech_present": rms >= settings.voice_vad_rms_threshold}
+
+
 def transcribe_audio(
     content: bytes,
     *,
     media_type: str | None = None,
     language: str = "auto",
     fallback_text: str | None = None,
+    model_name: str | None = None,
 ) -> TranscriptionResult:
     started = time.perf_counter()
     validate_audio(content=content, media_type=media_type)
-    if settings.voice_stt_mode == "local_whisper":
+    if settings.voice_stt_mode == "local_whisper" or model_name:
         try:
-            from faster_whisper import WhisperModel
+            effective_model = model_name or settings.voice_whisper_model
+            model = _whisper_model(effective_model)
         except ImportError as exc:
             raise RuntimeError(
                 "VOICE_STT_MODE=local_whisper requires the optional faster-whisper package"
             ) from exc
-        model = WhisperModel(settings.voice_whisper_model, device="auto", compute_type="int8")
         segments, info = model.transcribe(
             _decode_audio(content), language=None if language == "auto" else language
         )
@@ -106,7 +131,7 @@ def transcribe_audio(
             transcript=transcript,
             language=detected,
             mode="local_whisper",
-            model=settings.voice_whisper_model,
+            model=effective_model,
             latency_ms=round((time.perf_counter() - started) * 1000, 2),
         )
     if not fallback_text or not fallback_text.strip():
@@ -128,11 +153,43 @@ def transcribe_audio(
     )
 
 
+def _say_voice(language: str) -> str:
+    return {"en": "Aman", "hi": "Lekha", "hinglish": "Aman", "te": "Geeta"}.get(language, "Aman")
+
+
+def synthesize_local_audio(text: str, *, language: str = "en") -> tuple[bytes, str] | None:
+    """Generate an ephemeral local AIFF with macOS say; return None off macOS."""
+    if platform.system() != "Darwin":
+        return None
+    with tempfile.NamedTemporaryFile(suffix=".aiff", delete=False) as handle:
+        path = handle.name
+    try:
+        subprocess.run(
+            ["say", "-v", _say_voice(language), "-o", path, text],
+            check=True,
+            capture_output=True,
+            timeout=30,
+        )
+        with open(path, "rb") as handle:
+            return handle.read(), "audio/aiff"
+    except (OSError, subprocess.SubprocessError):
+        return None
+    finally:
+        try:
+            import os
+
+            os.unlink(path)
+        except OSError:
+            pass
+
+
 def text_to_speech_adapter(text: str, *, language: str = "en") -> dict[str, str]:
-    """Return a browser-TTS contract; server audio is not fabricated or retained."""
+    """Return a local server-TTS contract with browser fallback metadata."""
+    local = synthesize_local_audio(text, language=language)
     return {
-        "mode": "browser_speech_synthesis",
+        "mode": "local_macos_say" if local else "browser_speech_synthesis",
         "language": language,
         "text": text,
-        "status": "client_adapter",
+        "status": "audio_generated" if local else "client_adapter",
+        "fallback": "browser_speech_synthesis",
     }

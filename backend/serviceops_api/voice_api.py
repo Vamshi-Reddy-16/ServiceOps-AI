@@ -1,20 +1,29 @@
 from __future__ import annotations
 
 import json
+import platform
 import time
 from datetime import UTC, datetime
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from starlette.responses import Response
 
 from serviceops_api.config import settings
 from serviceops_api.db.models import UserSession
 from serviceops_api.db.mongo import get_workflow_state, save_workflow_state
 from serviceops_api.db.session import SessionLocal
 from serviceops_api.security import digest
-from serviceops_api.voice import VoiceInputError, text_to_speech_adapter, transcribe_audio
+from serviceops_api.voice import (
+    VoiceInputError,
+    audio_activity,
+    synthesize_local_audio,
+    text_to_speech_adapter,
+    transcribe_audio,
+)
 from serviceops_api.workflow.simulation import append_response
 
 router = APIRouter(prefix="/api/v1/voice", tags=["voice"])
@@ -40,11 +49,25 @@ def capabilities() -> dict[str, object]:
         "whisper_available": whisper_available,
         "configured_model": settings.voice_whisper_model,
         "supported_languages": ["en", "hi", "hinglish", "te"],
-        "tts": "browser_speech_synthesis",
+        "tts": "local_macos_say+browser_speech_synthesis"
+        if platform.system() == "Darwin"
+        else "browser_speech_synthesis",
         "raw_audio_retained_by_default": False,
         "max_audio_bytes": settings.voice_max_audio_bytes,
         "max_duration_seconds": settings.voice_max_duration_seconds,
+        "binary_websocket": True,
+        "vad": "local_rms",
+        "sequence_deduplication": True,
+        "session_max_seconds": settings.voice_session_max_seconds,
     }
+
+
+@router.get("/benchmark")
+def benchmark() -> dict[str, object]:
+    path = Path("docs/evidence/voice-benchmark-8b.json")
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Voice benchmark has not been generated")
+    return json.loads(path.read_text())
 
 
 @router.post("/transcribe")
@@ -73,6 +96,17 @@ async def transcribe(
 @router.post("/tts")
 def tts(text: str = Form(..., min_length=1, max_length=4000), language: str = Form("en")):
     return text_to_speech_adapter(text, language=language)
+
+
+@router.post("/tts/audio")
+def tts_audio(text: str = Form(..., min_length=1, max_length=4000), language: str = Form("en")):
+    audio = synthesize_local_audio(text, language=language)
+    if audio is None:
+        raise HTTPException(status_code=503, detail="Local server-side TTS is unavailable")
+    content, media_type = audio
+    return Response(
+        content=content, media_type=media_type, headers={"X-Audio-Retention": "not-retained"}
+    )
 
 
 @router.post("/turn")
@@ -113,6 +147,9 @@ async def voice_socket(websocket: WebSocket, run_id: str) -> None:
     await websocket.accept()
     connected_at = time.monotonic()
     session_id = f"voice-{uuid4().hex}"
+    pending_sequence: int | None = None
+    pending_language = "auto"
+    audio_buffer = bytearray()
     try:
         await websocket.send_json(
             {"type": "ready", "session_id": session_id, "mode": "text_fallback", "run_id": run_id}
@@ -122,11 +159,20 @@ async def voice_socket(websocket: WebSocket, run_id: str) -> None:
             if message.get("type") == "websocket.disconnect":
                 break
             if message.get("bytes") is not None:
+                if pending_sequence is None:
+                    await websocket.send_json({"type": "error", "code": "sequence_header_required"})
+                    continue
+                audio_buffer.extend(message["bytes"])
+                if len(audio_buffer) > settings.voice_stream_buffer_bytes:
+                    audio_buffer.clear()
+                    pending_sequence = None
+                    await websocket.send_json({"type": "error", "code": "audio_backpressure"})
+                    continue
                 await websocket.send_json(
                     {
-                        "type": "error",
-                        "code": "audio_stream_requires_local_adapter",
-                        "message": "Binary audio streaming is unavailable in this deterministic session.",
+                        "type": "audio_buffered",
+                        "sequence": pending_sequence,
+                        "bytes": len(audio_buffer),
                     }
                 )
                 continue
@@ -135,6 +181,77 @@ async def voice_socket(websocket: WebSocket, run_id: str) -> None:
                 continue
             try:
                 payload = json.loads(raw)
+                if payload.get("type") == "audio_chunk":
+                    sequence = int(payload.get("sequence", -1))
+                    seen = state.setdefault("voice_sequences", [])
+                    if sequence in seen or sequence == pending_sequence:
+                        await websocket.send_json({"type": "duplicate", "sequence": sequence})
+                    else:
+                        pending_sequence = sequence
+                        pending_language = str(payload.get("language", "auto"))
+                        await websocket.send_json({"type": "audio_ready", "sequence": sequence})
+                    continue
+                if payload.get("type") == "audio_commit":
+                    sequence = int(payload.get("sequence", -1))
+                    if pending_sequence != sequence:
+                        await websocket.send_json({"type": "error", "code": "sequence_mismatch"})
+                        continue
+                    if not audio_buffer:
+                        await websocket.send_json({"type": "error", "code": "empty_audio"})
+                        pending_sequence = None
+                        continue
+                    activity = audio_activity(bytes(audio_buffer))
+                    if not activity["speech_present"]:
+                        state["voice_sequences"] = [*state.get("voice_sequences", []), sequence][
+                            -100:
+                        ]
+                        save_workflow_state(state)
+                        await websocket.send_json(
+                            {"type": "vad_end", "sequence": sequence, "activity": activity}
+                        )
+                    elif settings.voice_stt_mode != "local_whisper":
+                        await websocket.send_json(
+                            {
+                                "type": "error",
+                                "code": "local_whisper_disabled",
+                                "message": "Set VOICE_STT_MODE=local_whisper for binary transcription.",
+                            }
+                        )
+                    else:
+                        result = transcribe_audio(bytes(audio_buffer), language=pending_language)
+                        transcript = result.transcript
+                        state["voice_sequences"] = [*state.get("voice_sequences", []), sequence][
+                            -100:
+                        ]
+                        if transcript:
+                            state = append_response(state, transcript)
+                        state.setdefault("execution_history", []).append(
+                            {
+                                "node": "voice_gateway",
+                                "outcome": "binary_audio_transcribed",
+                                "metadata": {
+                                    "sequence": sequence,
+                                    "latency_ms": result.latency_ms,
+                                    "language": result.language,
+                                },
+                            }
+                        )
+                        save_workflow_state(state)
+                        await websocket.send_json(
+                            {
+                                "type": "transcript",
+                                "sequence": sequence,
+                                "transcript": transcript,
+                                "latency_ms": result.latency_ms,
+                                "state": state,
+                            }
+                        )
+                    audio_buffer.clear()
+                    pending_sequence = None
+                    continue
+                if payload.get("type") == "interrupt":
+                    await websocket.send_json({"type": "interrupted", "run_id": run_id})
+                    continue
                 if payload.get("type") == "cancel":
                     await websocket.send_json({"type": "cancelled", "run_id": run_id})
                     break

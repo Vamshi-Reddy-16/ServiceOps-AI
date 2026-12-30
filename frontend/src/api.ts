@@ -21,6 +21,7 @@ export type DecisionLog = { run_id: string; customer_id: string; visit_id: strin
 export type Escalation = { run_id: string; customer_id: string; visit_id: string; reason: string; status: string; created_at: string }
 export type VoiceCapabilities = { stt_mode: string; whisper_available: boolean; configured_model: string; supported_languages: string[]; tts: string; raw_audio_retained_by_default: boolean; max_audio_bytes: number; max_duration_seconds: number }
 export type TranscriptionResult = { transcript: string; language: string; mode: string; model: string; latency_ms: number; warning?: string }
+export type VoiceBenchmark = { results: Record<string, { mean_wer: number; mean_cer: number; mean_latency_ms: number; real_time_factor: number }>; dataset: { name: string; samples_per_language: number; license: string } }
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -47,6 +48,7 @@ export const api = {
   knowledgeSearch: (query: string, k = 5) => request<RetrievalResponse>('/knowledge/search', { method: 'POST', body: JSON.stringify({ query, k }) }),
   knowledgeBenchmark: () => request<BenchmarkReport>('/knowledge/benchmark'),
   voiceCapabilities: () => request<VoiceCapabilities>('/voice/capabilities'),
+  voiceBenchmark: () => request<VoiceBenchmark>('/voice/benchmark'),
   transcribe: async (file: File, language: string, fallbackText: string) => {
     const form = new FormData(); form.append('audio', file); form.append('language', language); if (fallbackText) form.append('fallback_text', fallbackText)
     const response = await fetch(`${API_BASE}/voice/transcribe`, { method: 'POST', credentials: 'include', body: form })
@@ -54,6 +56,12 @@ export const api = {
     return response.json() as Promise<TranscriptionResult>
   },
   voiceTurn: (runId: string, text: string, language: string) => request<WorkflowState>('/voice/turn', { method: 'POST', body: JSON.stringify({ run_id: runId, text, language }) }),
+  ttsAudio: async (text: string, language: string) => {
+    const form = new FormData(); form.append('text', text); form.append('language', language)
+    const response = await fetch(`${API_BASE}/voice/tts/audio`, { method: 'POST', credentials: 'include', body: form })
+    if (!response.ok) throw new Error('Local TTS unavailable; use browser speech synthesis.')
+    return response.blob()
+  },
   uploadKnowledgeDocument: async (file: File) => {
     const form = new FormData(); form.append('file', file)
     const response = await fetch(`${API_BASE}/knowledge/documents`, { method: 'POST', credentials: 'include', body: form, headers: { 'X-CSRF-Token': document.cookie.split('; ').find((item) => item.startsWith('serviceops_csrf='))?.split('=')[1] ?? '' } })

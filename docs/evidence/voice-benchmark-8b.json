@@ -1,0 +1,1923 @@
+{
+  "dataset": {
+    "name": "google/fleurs",
+    "license": "CC-BY-4.0",
+    "source": "https://huggingface.co/datasets/google/fleurs",
+    "split": "validation",
+    "samples_per_language": 20,
+    "languages": [
+      "en",
+      "hi",
+      "te"
+    ],
+    "provenance": {
+      "en_us": {
+        "path": "data/voice_cache/fleurs/en_us-validation.parquet",
+        "sha256": "7c3eeb11a9597bd52cdc1b0d637e85389fe094cfd8763913e7bf4fdf7a853959"
+      },
+      "hi_in": {
+        "path": "data/voice_cache/fleurs/hi_in-validation.parquet",
+        "sha256": "2c6286b884069103be9a8051b12dd9dfbfe1c0c3d4834ad7ecaab1a7689518c5"
+      },
+      "te_in": {
+        "path": "data/voice_cache/fleurs/te_in-validation.parquet",
+        "sha256": "8b60e97e369c4d905dc945801c896f1ce2a325f717326ec37bec335e4c44b637"
+      }
+    }
+  },
+  "hardware": "Darwin-arm64",
+  "runtime": {
+    "python": "3.12.16"
+  },
+  "results": {
+    "tiny": {
+      "model": "tiny",
+      "samples": 60,
+      "mean_wer": 0.8523056625745974,
+      "mean_cer": 0.7583625326238431,
+      "mean_latency_ms": 1928.4381666666666,
+      "real_time_factor": 0.09823360200361882,
+      "language_metrics": {
+        "en": {
+          "samples": 20,
+          "mean_wer": 0.12072713019694443,
+          "mean_cer": 0.04782159223601176
+        },
+        "hi": {
+          "samples": 20,
+          "mean_wer": 1.0298510466988726,
+          "mean_cer": 1.0778830872578022
+        },
+        "te": {
+          "samples": 20,
+          "mean_wer": 1.4063388108279749,
+          "mean_cer": 1.1493829183777153
+        }
+      },
+      "elapsed_seconds": 115.76,
+      "sample_rows": [
+        {
+          "id": "fleurs-en_us-1548",
+          "language": "en",
+          "wer": 0.06666666666666667,
+          "cer": 0.015625,
+          "latency_ms": 766.92,
+          "real_time_factor": 0.058624903850288325,
+          "reference": "when you call someone who is thousands of miles away you are using a satellite",
+          "hypothesis": "When you call someone who is thousands of miles away, you're using a satellite."
+        },
+        {
+          "id": "fleurs-en_us-1620",
+          "language": "en",
+          "wer": 0.24242424242424243,
+          "cer": 0.04225352112676056,
+          "latency_ms": 387.71,
+          "real_time_factor": 0.011834204838331213,
+          "reference": "now widely available throughout the archipelago javanese cuisine features an array of simply seasoned dishes the predominant flavorings the javanese favor being peanuts chillies sugar especially javanese coconut sugar and various aromatic spices",
+          "hypothesis": "Now, widely available throughout the archipelago, Japanese cuisine, features in a ray of simply seasoned dishes. The predominant flavorings, the Japanese favorite being peanuts, chilies, sugar, especially Japanese coconut sugar, and various aromatic spices."
+        },
+        {
+          "id": "fleurs-en_us-1510",
+          "language": "en",
+          "wer": 0.09523809523809523,
+          "cer": 0.0,
+          "latency_ms": 228.03,
+          "real_time_factor": 0.01439418627129945,
+          "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+          "hypothesis": "The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts."
+        },
+        {
+          "id": "fleurs-en_us-1578",
+          "language": "en",
+          "wer": 0.9,
+          "cer": 0.4444444444444444,
+          "latency_ms": 191.59,
+          "real_time_factor": 0.02313382487227283,
+          "reference": "then lakkha singh took the lead in singing the bhajans",
+          "hypothesis": "Then lock a sink to the lid and sink in the mushrooms."
+        },
+        {
+          "id": "fleurs-en_us-1652",
+          "language": "en",
+          "wer": 0.125,
+          "cer": 0.045454545454545456,
+          "latency_ms": 179.97,
+          "real_time_factor": 0.01828626586820263,
+          "reference": "the major religion in moldova is orthodox christian",
+          "hypothesis": "The major religion in Wildova is Orthodox Christian."
+        },
+        {
+          "id": "fleurs-en_us-1531",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 205.39,
+          "real_time_factor": 0.023124784496407685,
+          "reference": "the east african islands are in the indian ocean off the eastern coast of africa",
+          "hypothesis": "The East African Islands are in the Indian Ocean off the eastern coast of Africa."
+        },
+        {
+          "id": "fleurs-en_us-1528",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 186.24,
+          "real_time_factor": 0.01361223156654135,
+          "reference": "some festivals have special camping areas for families with young children",
+          "hypothesis": "Some festivals have special camping areas for families with young children."
+        },
+        {
+          "id": "fleurs-en_us-1595",
+          "language": "en",
+          "wer": 0.07142857142857142,
+          "cer": 0.041666666666666664,
+          "latency_ms": 287.86,
+          "real_time_factor": 0.014362972410803665,
+          "reference": "the tibetan buddhism is based on the teachings of buddha but were extended by the mahayana path of love and by a lot of techniques from indian yoga",
+          "hypothesis": "The Tibetan bud Buddhism is based on the teachings of Buddha, but were extended by the Mayana, path of love, and by a lot of techniques from Indian yoga."
+        },
+        {
+          "id": "fleurs-en_us-1559",
+          "language": "en",
+          "wer": 0.25,
+          "cer": 0.0898876404494382,
+          "latency_ms": 223.57,
+          "real_time_factor": 0.011992932554170898,
+          "reference": "pronunciation is relatively easy in italian since most words are pronounced exactly how they are written",
+          "hypothesis": "So now Seation is relatively easy in Italian since most wars are pronounced exactly how they are written."
+        },
+        {
+          "id": "fleurs-en_us-1633",
+          "language": "en",
+          "wer": 0.05263157894736842,
+          "cer": 0.02830188679245283,
+          "latency_ms": 243.48,
+          "real_time_factor": 0.01284054464730099,
+          "reference": "in this dynamic transport shuttle everyone is somehow connected with and supporting a transport system based on private cars",
+          "hypothesis": "In this dynamic transport shuttle, everyone is show connected with and supporting a transport system based on private cars."
+        },
+        {
+          "id": "fleurs-en_us-1560",
+          "language": "en",
+          "wer": 0.058823529411764705,
+          "cer": 0.014285714285714285,
+          "latency_ms": 221.87,
+          "real_time_factor": 0.015153178610913096,
+          "reference": "as soon as you get out of the current swimming back is no more difficult than normally",
+          "hypothesis": "As soon as you get out of the current, swimming back is a no more difficult than normally."
+        },
+        {
+          "id": "fleurs-en_us-1536",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 291.34,
+          "real_time_factor": 0.017849733294019888,
+          "reference": "local authorities are warning residents in the vicinity of the plant to stay indoors turn off air-conditioners and not to drink tap water",
+          "hypothesis": "Local authorities are warning residents in the vicinity of the plant to stay indoors, turn off air conditioners and not to drink tap water."
+        },
+        {
+          "id": "fleurs-en_us-1619",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 240.05,
+          "real_time_factor": 0.016950513926095267,
+          "reference": "however most signs are indicated only in catalan because it is established by law as the first official language",
+          "hypothesis": "However, most signs are indicated only in Catalan because it is established by law as the first official language."
+        },
+        {
+          "id": "fleurs-en_us-1598",
+          "language": "en",
+          "wer": 0.058823529411764705,
+          "cer": 0.02666666666666667,
+          "latency_ms": 221.22,
+          "real_time_factor": 0.01466799829264553,
+          "reference": "although three people were inside the house when the car impacted it none of them were hurt",
+          "hypothesis": "Although free people were inside the house when the car impacted it, none of them were hurt."
+        },
+        {
+          "id": "fleurs-en_us-1549",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 233.58,
+          "real_time_factor": 0.011608298208722499,
+          "reference": "these theories suggest that people have certain needs and/or desires which have been internalized as they mature to adulthood",
+          "hypothesis": "These theories suggest that people have certain needs and or desires which have been internalized as they mature to adulthood."
+        },
+        {
+          "id": "fleurs-en_us-1583",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 310.64,
+          "real_time_factor": 0.008854730638560935,
+          "reference": "she came to this conclusion due to the multitude of positive comments and encouragement sent to her by both female and male individuals urging that contraception medication be considered a medical necessity",
+          "hypothesis": "She came to this conclusion due to the multitude of positive comments and encouragement sent to her by both female and male individuals urging that contraception medication be considered a medical necessity."
+        },
+        {
+          "id": "fleurs-en_us-1605",
+          "language": "en",
+          "wer": 0.11538461538461539,
+          "cer": 0.0859375,
+          "latency_ms": 284.67,
+          "real_time_factor": 0.01131357289940858,
+          "reference": "due to the long distance from the continent mammals were unable to make the journey making the giant tortoise the primary grazing animal in the galapagos",
+          "hypothesis": "Due to the long distance from the continent, animals were unable to make the journey making the giant tortoise the primary grazing animal in the gobble else."
+        },
+        {
+          "id": "fleurs-en_us-1593",
+          "language": "en",
+          "wer": 0.058823529411764705,
+          "cer": 0.022988505747126436,
+          "latency_ms": 231.24,
+          "real_time_factor": 0.013568979238563974,
+          "reference": "eventually wooden wheels were replaced by iron wheels in 1767 the first full-iron rails were introduced",
+          "hypothesis": "Eventually, wooden wheels were replaced by iron wheels and 1767, the first full iron rails were introduced."
+        },
+        {
+          "id": "fleurs-en_us-1551",
+          "language": "en",
+          "wer": 0.05263157894736842,
+          "cer": 0.0125,
+          "latency_ms": 226.06,
+          "real_time_factor": 0.014489342183800762,
+          "reference": "they are still trying to determine just how large the crash was and how the earth will be affected",
+          "hypothesis": "They are still trying to determine just how large the crash was and how the earth will be effected."
+        },
+        {
+          "id": "fleurs-en_us-1596",
+          "language": "en",
+          "wer": 0.26666666666666666,
+          "cer": 0.08641975308641975,
+          "latency_ms": 215.02,
+          "real_time_factor": 0.0158548129167838,
+          "reference": "naturalists and philosophers focused on classical texts and in particular on the bible in latin",
+          "hypothesis": "Naturalists and philosophers focused on classical text in a particular on the Bible and Latin."
+        },
+        {
+          "id": "fleurs-hi_in-1602",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.1551724137931034,
+          "latency_ms": 418.82,
+          "real_time_factor": 0.01710739349874524,
+          "reference": "मेजरकेन खाना भूमध्य सागर में समान क्षेत्रों की तरह रोटी सब्जियों और मांस विशेष रूप से सूअर का मांस पर आधारित है और जैतून के तेल का उपयोग करता है।",
+          "hypothesis": "Majer kink hana poema de sahagar mein zamansheetrum ki tarar roti subjiya and mass, bisheeshroop se sur kamas par adharyte hai. And jeetoon ki tel kao pi okar ta hai."
+        },
+        {
+          "id": "fleurs-hi_in-1601",
+          "language": "hi",
+          "wer": 1.1851851851851851,
+          "cer": 1.074766355140187,
+          "latency_ms": 3642.58,
+          "real_time_factor": 0.17749796710207735,
+          "reference": "वैज्ञानिकों का मानना है कि ओसेलोट्स गंध के द्वारा जानवरों का पीछा करते और खाते शिकार हैं यह सूँघते हुए कि वे ज़मीन पर कहाँ रहे होंगे।",
+          "hypothesis": "Gehani ko ka manna, ekki ose lords gandke dwara janmero ka piecha kar de and khade hai. And this is one of the ways that you will be able to do this."
+        },
+        {
+          "id": "fleurs-hi_in-1608",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.146341463414634,
+          "latency_ms": 482.65,
+          "real_time_factor": 0.011297507567123936,
+          "reference": "आर्मंड वर्सास ने कहा मैंने अपनी बहन और उसकी दोस्त को खो दिया और रास्ते में व्हीलचेयर में दो दिव्यांग लोग थे और लोग उनपर उछल रहे थे और उन्हें धक्का दे रहे थे",
+          "hypothesis": "Armwarsas ne kaha, me ne appnim bahan, and un ki dos ko kodya. And raste me whole jihad me, 2-3 biang luke te, and luke un par, uchal rehehehehehehehehehehehehehehehehehehehehe."
+        },
+        {
+          "id": "fleurs-hi_in-1607",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.2,
+          "latency_ms": 254.24,
+          "real_time_factor": 0.019797828382870412,
+          "reference": "कुतूहल गांव में आधे घंटे टहलना समय की हानि नहीं है",
+          "hypothesis": "Kutuhal gau me, adek antiktahal na, Samayi ki hanim nahi hai."
+        },
+        {
+          "id": "fleurs-hi_in-1514",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.1696428571428572,
+          "latency_ms": 3280.88,
+          "real_time_factor": 0.1204354519362469,
+          "reference": "जब घायलों को लड़ाई बंद होने के बाद अस्पताल ले जाया गया तो लगभग 40 अन्य बचे हुए कैदी यार्ड में रुके और अपनी कोठरियों में लौटने से इनकार कर दिया",
+          "hypothesis": "Punjab Bhai luku lalai bhand hone kebada aspata lejya gaya tala bhak chalis anne bachhe huye kadyi yardme rukhe aurakni kohtriyo me lord nesin kaank kardiya"
+        },
+        {
+          "id": "fleurs-hi_in-1591",
+          "language": "hi",
+          "wer": 1.0434782608695652,
+          "cer": 1.1160714285714286,
+          "latency_ms": 418.38,
+          "real_time_factor": 0.014710032984009016,
+          "reference": "पूर्व हाउस स्पीकर न्यूट गिंग्रिच टेक्सास के गर्वनर रिक पैरी और कांग्रेसवुमन मिशेल बैचमैन ने क्रमश चौथा पांचवां और छठा स्थान हासिल किया",
+          "hypothesis": "Poor house speaker, nude, drinkage, taxas, governor Rick Barry, or congress woman, Michel, batch man, ne kramshah, chotha, pachho, or chhatai, sthan, hashril, kia."
+        },
+        {
+          "id": "fleurs-hi_in-1609",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 366.85,
+          "real_time_factor": 0.019346779217440317,
+          "reference": "रॉबिन उथप्पा ने केवल 41 गेंदों में 11 चौकों और 2 छक्कों की मदद से 70 रन बना कर पारी का सर्वोच्च स्कोर बनाया",
+          "hypothesis": ""
+        },
+        {
+          "id": "fleurs-hi_in-1526",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 2763.11,
+          "real_time_factor": 0.09756119951715661,
+          "reference": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं तो आप ध्रुवीय रात का अनुभव करेंगे जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है",
+          "hypothesis": "If you are interested in arts or art, then you will be able to see the difference between the arts and the arts."
+        },
+        {
+          "id": "fleurs-hi_in-1551",
+          "language": "hi",
+          "wer": 1.173913043478261,
+          "cer": 1.144736842105263,
+          "latency_ms": 2177.65,
+          "real_time_factor": 0.11937684372098442,
+          "reference": "अभी भी वे यह पता लगाने की कोशिश कर रहे हैं कि क्रैश कितना बड़ा था और धरती किस तरह से प्रभावित होगी",
+          "hypothesis": "Now, baby, we have to find out that we are trying to create a crash, which was so big and we will have to try it out."
+        },
+        {
+          "id": "fleurs-hi_in-1585",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.1547619047619047,
+          "latency_ms": 371.26,
+          "real_time_factor": 0.019095956202643143,
+          "reference": "समय के साथ जैसे-जैसे नई आबादी नए माहौल में ढलती जाती है वह भी दूसरी आबादी की तरह अनदेखी करना शुरू कर देती है",
+          "hypothesis": "Sumi ke saj jese jese nahi abadi nahi mahal medalti jati hai ua bhi, dusri abadi kiterah andai ki karna shrukar de ti hai"
+        },
+        {
+          "id": "fleurs-hi_in-1559",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 2673.35,
+          "real_time_factor": 0.14464760964326415,
+          "reference": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hypothesis": "yetali bhasar no charaan karna tulunapma brupsi asana hai, ki wo ki jyata tas sabdho ko chara vesee ki yayata jyaiso ne likhha jyata hai."
+        },
+        {
+          "id": "fleurs-hi_in-1513",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0161290322580645,
+          "latency_ms": 1618.6,
+          "real_time_factor": 0.11626359714297257,
+          "reference": "अर्जेंटीना दुनिया में सबसे अच्छी पोलो टीम और खिलाड़ियों के लिए जाना जाता है",
+          "hypothesis": "Arun Jantina dunia mae subse achipoluteem and killadeem keleja najata hai."
+        },
+        {
+          "id": "fleurs-hi_in-1555",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 269.39,
+          "real_time_factor": 0.013687255683387897,
+          "reference": "चर्च के परिसर में कुछ कब्रों पर कबूतरों की संगमरमर से बनाई गई दिलचस्प मूर्तियां हैं",
+          "hypothesis": "4. Kuchu Kabrooper Kabuto Ruki Sangamarmar Sebanai Kadeel Chaspamur Tiyahi"
+        },
+        {
+          "id": "fleurs-hi_in-1568",
+          "language": "hi",
+          "wer": 1.1944444444444444,
+          "cer": 1.051948051948052,
+          "latency_ms": 3080.17,
+          "real_time_factor": 0.09871766263578438,
+          "reference": "वैसे तो इसका व्यापक रूप से इस्तेमाल किया जाता है खास कर गैर-रोमनी लोगों में लेकिन नकारात्मक स्टीरियोटाइप और रोमनी लोगों की ग़लत धारणाओं की वजह से जिप्सी शब्द को अक्सर आपत्तिजनक माना जाता है",
+          "hypothesis": "Vesi tu is ka vyaan pak root sest mal ka jata hai khas kar ger romani lovo me but negaratmak street you type or romani lovo ki gala tad dhar nao ki va jese jipsi Shakt ko akser apatti jannak mana jata hai"
+        },
+        {
+          "id": "fleurs-hi_in-1647",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.086021505376344,
+          "latency_ms": 1732.63,
+          "real_time_factor": 0.08492529769107525,
+          "reference": "दिखाए गए दृष्टिकोण हर कहीं उपलब्ध ज़्यादा विस्तृत जानकारी की तुलना में अक्सर सतही सामान्य और अति-साधारण होते हैं",
+          "hypothesis": "Decayi Gayi Drishti Kornharkahi Uplab Dziada Vistri Tejangari ki Durnami Aksar Satahi Samanya and Aati Sadharan hotel."
+        },
+        {
+          "id": "fleurs-hi_in-1570",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 3521.36,
+          "real_time_factor": 0.23103289060930254,
+          "reference": "इसके राज्यों के बीच कर कानूनों और शुल्कों को ओवरराइड करने का भी कोई अधिकार नहीं था",
+          "hypothesis": "Desk雅opeskar kann noor ursolkumpo overriting K chapter momkurya."
+        },
+        {
+          "id": "fleurs-hi_in-1519",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0610687022900764,
+          "latency_ms": 452.94,
+          "real_time_factor": 0.016849310291112255,
+          "reference": "कई मामलों में विदेश में किसी एक साल के गैप वाले कोर्स में दाखिला लेने से असल में आपको अपने देश में उच्च शिक्षा वाले किसी कोर्स में दाखिला लेने की संभावना बढ़ जाती है",
+          "hypothesis": "Kai Mamlu me videsh me kisi 1 year al se gap vali kurs me dakilalini se asalme abku apne videsh me u cheshikshya vali kisi kurs me dakilalini kisi sambhav nam bharjati hai"
+        },
+        {
+          "id": "fleurs-hi_in-1510",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.1102941176470589,
+          "latency_ms": 3980.93,
+          "real_time_factor": 0.1572134696124142,
+          "reference": "साथ ही संयुक्त राष्ट्र संघ वैश्विक तापवृद्धि ग्लोबल वार्मिंग से प्रभावित देशों को इसके प्रभावों से निपटने में सहायता करने के लिए एक निधि को एकत्र करने की आशा करता है।",
+          "hypothesis": "7. Sankh Turaashr Singh, Vaishiv, Tapree Dheet, Gulobal Varming, Sai Pramha Vidya Shanko, اسkaya par Bhavam Sai, Nirmat Nekhe Sahaita Kranneke liye, 1. Niddhi ko 1. Kranneke asha krataha hai."
+        },
+        {
+          "id": "fleurs-hi_in-1540",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0707070707070707,
+          "latency_ms": 348.88,
+          "real_time_factor": 0.02018769732630764,
+          "reference": "सैद्धांतिक रूप से तिब्बती बौद्ध धर्म बहुत सरल है इसमें कुंडलिनी योग ध्यान और सभी को प्रेम से गले लगाने वाला मार्ग शामिल है",
+          "hypothesis": "Se adhante group se tappati bada darmbao saral hai isme Kundalini Yog, Dehan and sabi ko Premsi galle lagani vala marga samil hai."
+        },
+        {
+          "id": "fleurs-hi_in-1526",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 5106.94,
+          "real_time_factor": 0.26106681065468756,
+          "reference": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं तो आप ध्रुवीय रात का अनुभव करेंगे जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है",
+          "hypothesis": "If you all trust we will take off Sultan positive circuits for yourardonio and the ones who care for"
+        },
+        {
+          "id": "fleurs-te_in-1519",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 3627.65,
+          "real_time_factor": 0.16517990033837143,
+          "reference": "చాలా సందర్భాల్లో విదేశాల్లో ఒక గ్యాప్ ఇయర్ కోర్సులో చేరడం వల్ల మీ స్వంత దేశంలో తిరిగి ఉన్నత విద్యకు వెళ్లే మీ అవకాశాలను మెరుగుపరుచుకోవచ్చు",
+          "hypothesis": "Buamu"
+        },
+        {
+          "id": "fleurs-te_in-1577",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 3902.52,
+          "real_time_factor": 0.5080207307845641,
+          "reference": "అది నాకు అర్థం కాలేదు ఖచ్చితంగా న్యాయం కాదు",
+          "hypothesis": "азина akartam galadu kaç tanga nyayem kaadu"
+        },
+        {
+          "id": "fleurs-te_in-1538",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.8827586206896552,
+          "latency_ms": 5056.79,
+          "real_time_factor": 0.18644734749936054,
+          "reference": "point marion మరియు fairmont మధ్య సాగిన buffalo-pittsburgh రహదారిలో చాలా సవాలుగా ఉండే డ్రైవింగ్ పరిస్థితులు ఉంటాయి ఇది నిర్మాణుష్యమైన backwoods భూభాగం గుండా వెళుతుంది",
+          "hypothesis": "0.5mm mario 4mm magya sagna 1.5mm pits per grahadaril 4.5mm ryeving persythil 1.5mm bakputs boobar"
+        },
+        {
+          "id": "fleurs-te_in-1652",
+          "language": "te",
+          "wer": 1.3333333333333333,
+          "cer": 1.0,
+          "latency_ms": 2958.11,
+          "real_time_factor": 0.3520799827418191,
+          "reference": "ఆర్థోడాక్స్ క్రిస్టియన్ మోల్డోవాలో ప్రధాన మతంగా ఉంది",
+          "hypothesis": "Ato dox christian mildo alo pradana matanga ondi"
+        },
+        {
+          "id": "fleurs-te_in-1608",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 2573.74,
+          "real_time_factor": 0.10068691333996758,
+          "reference": "నేను నా సోదరిని ఇంకా ఆమె స్నేహితుడిని కోల్పోయాను నా మార్గంలో వీల్చైర్లలో ఇద్దరు వికలాంగులు ఉన్నారు అందరు వ్యక్తులు దూకుతూ వారిని నెడుతున్నారు అని armand versace చెప్పారు",
+          "hypothesis": ""
+        },
+        {
+          "id": "fleurs-te_in-1548",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 2.883116883116883,
+          "latency_ms": 5766.69,
+          "real_time_factor": 0.43681047583428406,
+          "reference": "వేల మైళ్ల దూరంలో ఉన్న ఎవరినైనా మీరు కాల్ చేసినప్పుడు మీరు ఒక శాటిలైట్ ని ఉపయోగిస్తున్నారు",
+          "hypothesis": "õõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõ"
+        },
+        {
+          "id": "fleurs-te_in-1516",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 2505.75,
+          "real_time_factor": 0.1257792181308804,
+          "reference": "దయచేసి ఈ ప్రదేశాన్ని తగిన విధంగా గౌరవించి పవిత్రంగా భావించండి holocaust లేదా nazis గురించి వేళాకోళం చేయకండి",
+          "hypothesis": ""
+        },
+        {
+          "id": "fleurs-te_in-1544",
+          "language": "te",
+          "wer": 1.4736842105263157,
+          "cer": 1.1456953642384107,
+          "latency_ms": 5429.12,
+          "real_time_factor": 0.2185476603206791,
+          "reference": "కీటకాలు గాలిలోకి తీసుకువెళ్ళే మొదటి జంతువులు వాటి ఎగిరే సామర్థ్యం శత్రువులను మరింత సులభంగా తప్పించుకోవడానికి ఆహారం మరియు సహచరులను మరింత సమర్థవంతంగా కనుగొనడంలో సహాయపడింది",
+          "hypothesis": "Cätta Kalu garilok tis kovele meudatigent huwut e grade samadhym shithuru le numarente sulabangha tabinch kova daanikhi Ahara mario sahacharu la numarente samadhyvantha ga Kalu ga numlo sahayaparinddi"
+        },
+        {
+          "id": "fleurs-te_in-1562",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 205.18,
+          "real_time_factor": 0.012854429908884094,
+          "reference": "ఇది సాధారణ ఆచారంగా మారింది కానీ ఇనుము బండ్ల యొక్క చెక్క చక్రాలపై మరింత అరుగుదల కలిగించింది",
+          "hypothesis": "õ õ õ õ õ õ õ"
+        },
+        {
+          "id": "fleurs-te_in-1539",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 5157.85,
+          "real_time_factor": 0.1634205893593722,
+          "reference": "ఉపసంస్కృతి యొక్క సభ్యులు తమ సభ్యత్వాన్ని ఒక విభిన్న మరియు ఆధునికత పద్దతులు మరియు యాస భాషలో ఉండే సంకేత రూప శైలితో తెలియపరుస్తారు",
+          "hypothesis": ""
+        },
+        {
+          "id": "fleurs-te_in-1527",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.9948979591836735,
+          "latency_ms": 654.47,
+          "real_time_factor": 0.01975948629019019,
+          "reference": "పోలాండ్ పురుషుల దృష్టి లోపం ఉన్న స్కీయర్ మాకీజ్ క్రెజెల్ మరియు గైడ్ అన్నా ఒగార్జిన్స్‌కా సూపర్-gలో పదమూడవ స్థానంలో నిలిచారు. పురుషుల సిట్టింగ్ సూపర్-gలో దక్షిణ కొరియాకు చెందిన జోంగ్ సియోర్క్ పార్క్ ఇరవై నాలుగో స్థానంలో నిలిచింది",
+          "hypothesis": "Pollan – Purshila – Durshila – Pomunna – Skihr – Makihr – Krasal – Mario – Gaid – Anna – Ogazinska – Superjillo – Padma – Lostana – Nilceiro – Purshila – Sittings – Superjillo – Dakshiro – Koriya – Kocennena – John Sir – Part – Erawina – Lostana – Nilceindi –"
+        },
+        {
+          "id": "fleurs-te_in-1526",
+          "language": "te",
+          "wer": 1.2941176470588236,
+          "cer": 1.0241935483870968,
+          "latency_ms": 415.59,
+          "real_time_factor": 0.021917208600179965,
+          "reference": "మీరు చలికాలంలో ఆర్కిటిక్ లేదా అంటార్క్టిక్ ప్రదేశాలని సందర్శిస్తే మీరు పోలార్ రాత్రిని అనుభూతి చెందుతారు అంటే సూర్యుడు హారీజన్ పైకి ఉదయించడు",
+          "hypothesis": "Mi Ruchari Kalamlo arkitiklai the Antarctic Pradesh along sander 6the Mi Rupola Rathrinanubu thichendu taro Antesuryu do Harajan Pai ki Udayin Chadu"
+        },
+        {
+          "id": "fleurs-te_in-1597",
+          "language": "te",
+          "wer": 3.6923076923076925,
+          "cer": 1.0,
+          "latency_ms": 4004.53,
+          "real_time_factor": 0.2606808278645505,
+          "reference": "ఎఫ్ఐసి వెస్ట్ స్టోర్ నుండి స్టాన్లీ ద్వీపాలలో ఉన్న ఏకైక బ్యాంకు వద్ద డబ్బు ఎక్స్చేంజ్ చేసుకోవచ్చు",
+          "hypothesis": "اَفَيَسِِ يَشْسْ تَورُنْ دِيْسْ تَعَلِيِدْ وِبَلْونَيَ Еَكَيْكَ اُمْبَانكُ وَضَّى وَقْدَبِكْشِنِجِسْكَ وَطْشُمْ"
+        },
+        {
+          "id": "fleurs-te_in-1573",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 6551.93,
+          "real_time_factor": 0.2729764679229954,
+          "reference": "ఒక శాటిలైట్ ఫోన్ సాధారణంగా మొబైల్ ఫోన్ కు రీప్లేస్ మెంట్ కాదు ఎందుకంటే మీరు ఫోన్ కాల్ చేయడానికి శాటిలైట్ కు స్పష్టమైన లైన్ ఆఫ్ సైట్ తో అవుట్ డోర్ గా ఉండాలి",
+          "hypothesis": "мobile phone replacement 4 mö니다 ږ ږ な々 ږ"
+        },
+        {
+          "id": "fleurs-te_in-1513",
+          "language": "te",
+          "wer": 4.111111111111111,
+          "cer": 1.8101265822784811,
+          "latency_ms": 5455.38,
+          "real_time_factor": 0.4288209718544429,
+          "reference": "ప్రపంచంలోఅత్యుత్తమ పోలో జట్లలో మరియు క్రీడాకారులలో ఒకరిగా అర్జెంటీనా ప్రసిద్ధి చెందింది",
+          "hypothesis": "tunes tun a panesam s stories TEKNAST Art ↗ isations varvur ратum trans system VI !'L餓涌&ge'! conducted by Dad and Nisa 《 Раз 內側应 手运款rate' 勇攻... 手运款〈- 엽 Nie Yin Ka finished a boy pişرف air... G Его...."
+        },
+        {
+          "id": "fleurs-te_in-1581",
+          "language": "te",
+          "wer": 1.5555555555555556,
+          "cer": 1.1538461538461537,
+          "latency_ms": 335.73,
+          "real_time_factor": 0.02797327486994152,
+          "reference": "6 మైళ్ళ వెడల్పుతో ప్రవహించే అమెజాన్ భూమిపై ఉన్న విశాలమైన నది",
+          "hypothesis": "ARU MAI LA VEDAL PUTO PRAVA HINCHE AMAZON BUMI PAYU NABI VISHALA MAI NABI"
+        },
+        {
+          "id": "fleurs-te_in-1628",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 5066.71,
+          "real_time_factor": 0.21431140273191826,
+          "reference": "హస్తకళా ఉత్పత్తులను పురాతన వస్తువులుగా నిర్వచించవచ్చు అయితే అవి ఎక్కువ సంఖ్యలో ఉత్పత్తి చేయబడిన వస్తువుల కంటే చిన్నవి",
+          "hypothesis": "аsehagare lavotth buttu llanan pr yrathana Hastu l"
+        },
+        {
+          "id": "fleurs-te_in-1578",
+          "language": "te",
+          "wer": 1.6666666666666667,
+          "cer": 1.0930232558139534,
+          "latency_ms": 4964.39,
+          "real_time_factor": 0.480961071517236,
+          "reference": "తరువాత లక్ఖా సింగ్ భజనలు పాడటానికి ముందుకొచ్చారు",
+          "hypothesis": "Taro vata lakasin bhasin alapara tani ki mondu kochi aru"
+        },
+        {
+          "id": "fleurs-te_in-1573",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 8444.82,
+          "real_time_factor": 0.2981737132819448,
+          "reference": "ఒక శాటిలైట్ ఫోన్ సాధారణంగా మొబైల్ ఫోన్ కు రీప్లేస్ మెంట్ కాదు ఎందుకంటే మీరు ఫోన్ కాల్ చేయడానికి శాటిలైట్ కు స్పష్టమైన లైన్ ఆఫ్ సైట్ తో అవుట్ డోర్ గా ఉండాలి",
+          "hypothesis": "사eland found on nangamappel clip placement seedlight …and find mark with our website ڈڈ ڈڈ ڈ ڈڈ ڈ ڈ ڈ"
+        },
+        {
+          "id": "fleurs-te_in-1607",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 291.28,
+          "real_time_factor": 0.04044537399439377,
+          "reference": "ఈ రహస్య గ్రామాన్ని చుట్టి రావడానికి ఒక అరగంట సమయం పడుతుంది",
+          "hypothesis": "替 替 替 替 替 替 替 替 替"
+        }
+      ]
+    },
+    "base": {
+      "model": "base",
+      "samples": 60,
+      "mean_wer": 0.8062770438965436,
+      "mean_cer": 0.7108108339205432,
+      "mean_latency_ms": 3563.4201666666663,
+      "real_time_factor": 0.18151870486418795,
+      "language_metrics": {
+        "en": {
+          "samples": 20,
+          "mean_wer": 0.08984493641033889,
+          "mean_cer": 0.043595639726350936
+        },
+        "hi": {
+          "samples": 20,
+          "mean_wer": 1.051183679812303,
+          "mean_cer": 1.043114549341449
+        },
+        "te": {
+          "samples": 20,
+          "mean_wer": 1.277802515466989,
+          "mean_cer": 1.0457223126938295
+        }
+      },
+      "elapsed_seconds": 213.87,
+      "sample_rows": [
+        {
+          "id": "fleurs-en_us-1548",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 70826.22,
+          "real_time_factor": 5.414098390417995,
+          "reference": "when you call someone who is thousands of miles away you are using a satellite",
+          "hypothesis": "When you call someone who is thousands of miles away, you are using a satellite."
+        },
+        {
+          "id": "fleurs-en_us-1620",
+          "language": "en",
+          "wer": 0.18181818181818182,
+          "cer": 0.03755868544600939,
+          "latency_ms": 1131.87,
+          "real_time_factor": 0.03454845485120825,
+          "reference": "now widely available throughout the archipelago javanese cuisine features an array of simply seasoned dishes the predominant flavorings the javanese favor being peanuts chillies sugar especially javanese coconut sugar and various aromatic spices",
+          "hypothesis": "Now, widely available throughout the archipelago, Japanese cuisines features an array of simply seasoned dishes, the predominant flavorings, the Japanese favor being peanut, chili, sugar, especially Japanese coconut sugar and various aromatic spices."
+        },
+        {
+          "id": "fleurs-en_us-1510",
+          "language": "en",
+          "wer": 0.09523809523809523,
+          "cer": 0.0,
+          "latency_ms": 510.68,
+          "real_time_factor": 0.03223621034524932,
+          "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+          "hypothesis": "The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts."
+        },
+        {
+          "id": "fleurs-en_us-1578",
+          "language": "en",
+          "wer": 0.8,
+          "cer": 0.4888888888888889,
+          "latency_ms": 393.8,
+          "real_time_factor": 0.04754997773736125,
+          "reference": "then lakkha singh took the lead in singing the bhajans",
+          "hypothesis": "Then lock us in to delete and syncing the passions."
+        },
+        {
+          "id": "fleurs-en_us-1652",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 494.41,
+          "real_time_factor": 0.05023566543256133,
+          "reference": "the major religion in moldova is orthodox christian",
+          "hypothesis": "The major religion in Moldova is Orthodox Christian."
+        },
+        {
+          "id": "fleurs-en_us-1531",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 446.09,
+          "real_time_factor": 0.0502251088952846,
+          "reference": "the east african islands are in the indian ocean off the eastern coast of africa",
+          "hypothesis": "The East African Islands are in the Indian Ocean off the eastern coast of Africa."
+        },
+        {
+          "id": "fleurs-en_us-1528",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 402.61,
+          "real_time_factor": 0.02942665673864483,
+          "reference": "some festivals have special camping areas for families with young children",
+          "hypothesis": "Some festivals have special camping areas for families with young children."
+        },
+        {
+          "id": "fleurs-en_us-1595",
+          "language": "en",
+          "wer": 0.03571428571428571,
+          "cer": 0.016666666666666666,
+          "latency_ms": 583.71,
+          "real_time_factor": 0.029124611359376808,
+          "reference": "the tibetan buddhism is based on the teachings of buddha but were extended by the mahayana path of love and by a lot of techniques from indian yoga",
+          "hypothesis": "The Tibetan Buddhism is based on the teachings of Buddha, but were extended by the Mayana, path of love, and by a lot of techniques from Indian yoga."
+        },
+        {
+          "id": "fleurs-en_us-1559",
+          "language": "en",
+          "wer": 0.0625,
+          "cer": 0.02247191011235955,
+          "latency_ms": 451.43,
+          "real_time_factor": 0.024215992945964885,
+          "reference": "pronunciation is relatively easy in italian since most words are pronounced exactly how they are written",
+          "hypothesis": "Pronunciation is relatively easy in Italian since most wars are pronounced exactly how they are written."
+        },
+        {
+          "id": "fleurs-en_us-1633",
+          "language": "en",
+          "wer": 0.10526315789473684,
+          "cer": 0.08490566037735849,
+          "latency_ms": 476.18,
+          "real_time_factor": 0.025112578241135965,
+          "reference": "in this dynamic transport shuttle everyone is somehow connected with and supporting a transport system based on private cars",
+          "hypothesis": "In this dynamic transport shuttle, everyone is connected with in supporting a transport system based on private cars."
+        },
+        {
+          "id": "fleurs-en_us-1560",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 453.9,
+          "real_time_factor": 0.03100026038442986,
+          "reference": "as soon as you get out of the current swimming back is no more difficult than normally",
+          "hypothesis": "As soon as you get out of the current, swimming back is no more difficult than normally."
+        },
+        {
+          "id": "fleurs-en_us-1536",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 550.64,
+          "real_time_factor": 0.033736449306717625,
+          "reference": "local authorities are warning residents in the vicinity of the plant to stay indoors turn off air-conditioners and not to drink tap water",
+          "hypothesis": "Local authorities are warning residents in the vicinity of the plant to stay indoors, turn off air conditioners and not to drink tap water."
+        },
+        {
+          "id": "fleurs-en_us-1619",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 484.3,
+          "real_time_factor": 0.034197600060020567,
+          "reference": "however most signs are indicated only in catalan because it is established by law as the first official language",
+          "hypothesis": "However, most signs are indicated only in Catalan because it is established by law as the first official language."
+        },
+        {
+          "id": "fleurs-en_us-1598",
+          "language": "en",
+          "wer": 0.058823529411764705,
+          "cer": 0.02666666666666667,
+          "latency_ms": 450.61,
+          "real_time_factor": 0.02987770866399513,
+          "reference": "although three people were inside the house when the car impacted it none of them were hurt",
+          "hypothesis": "Although free people were inside the house when the car impacted it, none of them were hurt."
+        },
+        {
+          "id": "fleurs-en_us-1549",
+          "language": "en",
+          "wer": 0.15,
+          "cer": 0.05660377358490566,
+          "latency_ms": 493.53,
+          "real_time_factor": 0.02452711454298662,
+          "reference": "these theories suggest that people have certain needs and/or desires which have been internalized as they mature to adulthood",
+          "hypothesis": "This series suggests that people have certain needs and or desires which have been internalized as they mature to adulthood."
+        },
+        {
+          "id": "fleurs-en_us-1583",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 705.82,
+          "real_time_factor": 0.020119256951162373,
+          "reference": "she came to this conclusion due to the multitude of positive comments and encouragement sent to her by both female and male individuals urging that contraception medication be considered a medical necessity",
+          "hypothesis": "She came to this conclusion due to the multitude of positive comments and encouragement sent to her by both female and male individuals urging that contraception medication be considered a medical necessity."
+        },
+        {
+          "id": "fleurs-en_us-1605",
+          "language": "en",
+          "wer": 0.11538461538461539,
+          "cer": 0.078125,
+          "latency_ms": 566.97,
+          "real_time_factor": 0.02253295544587656,
+          "reference": "due to the long distance from the continent mammals were unable to make the journey making the giant tortoise the primary grazing animal in the galapagos",
+          "hypothesis": "Due to the long distance from the continent, animals were unable to make the journey making the giant tortoises, the primary grazing animal in the Gopoulos."
+        },
+        {
+          "id": "fleurs-en_us-1593",
+          "language": "en",
+          "wer": 0.058823529411764705,
+          "cer": 0.022988505747126436,
+          "latency_ms": 542.79,
+          "real_time_factor": 0.03185048538704437,
+          "reference": "eventually wooden wheels were replaced by iron wheels in 1767 the first full-iron rails were introduced",
+          "hypothesis": "Eventually, wooden wheels were replaced by iron wheels and 1767 the first full iron rails were introduced."
+        },
+        {
+          "id": "fleurs-en_us-1551",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 518.54,
+          "real_time_factor": 0.033235882048960656,
+          "reference": "they are still trying to determine just how large the crash was and how the earth will be affected",
+          "hypothesis": "They are still trying to determine just how large the crash was and how the earth will be affected."
+        },
+        {
+          "id": "fleurs-en_us-1596",
+          "language": "en",
+          "wer": 0.13333333333333333,
+          "cer": 0.037037037037037035,
+          "latency_ms": 462.52,
+          "real_time_factor": 0.03410458594675306,
+          "reference": "naturalists and philosophers focused on classical texts and in particular on the bible in latin",
+          "hypothesis": "Naturalist and philosophers focused on classical texts and in particular on the Bible and Latin."
+        },
+        {
+          "id": "fleurs-hi_in-1602",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 1372.98,
+          "real_time_factor": 0.05608163202785742,
+          "reference": "मेजरकेन खाना भूमध्य सागर में समान क्षेत्रों की तरह रोटी सब्जियों और मांस विशेष रूप से सूअर का मांस पर आधारित है और जैतून के तेल का उपयोग करता है।",
+          "hypothesis": "میجر کنگھانا پھو مدیساگر میں سمان شیطروں کی طرح روٹی سبجیوں اور ماز بیشے شروب سے سور کاماز پر آدارت ہے اور جیتون کی ٹیل کھو پیوک کرتا ہے"
+        },
+        {
+          "id": "fleurs-hi_in-1601",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 1580.58,
+          "real_time_factor": 0.07701951277451735,
+          "reference": "वैज्ञानिकों का मानना है कि ओसेलोट्स गंध के द्वारा जानवरों का पीछा करते और खाते शिकार हैं यह सूँघते हुए कि वे ज़मीन पर कहाँ रहे होंगे।",
+          "hypothesis": "Gyanikho ka manna hai ki ose lords gandke dwara jaanwaro ka pichha karte aur khaathe hai"
+        },
+        {
+          "id": "fleurs-hi_in-1608",
+          "language": "hi",
+          "wer": 1.1176470588235294,
+          "cer": 1.0,
+          "latency_ms": 1483.59,
+          "real_time_factor": 0.03472675696987341,
+          "reference": "आर्मंड वर्सास ने कहा मैंने अपनी बहन और उसकी दोस्त को खो दिया और रास्ते में व्हीलचेयर में दो दिव्यांग लोग थे और लोग उनपर उछल रहे थे और उन्हें धक्का दे रहे थे",
+          "hypothesis": "آرمد ورسس نے کہا میں نے اپنی بہن اور ان کی دوست کو خوڑیا اور راستے میں حول جیر میں دو دبیان لوگ تھے اور لوگ اُن پر اُچال رہیتے اور اُن دکا دہ رہیتے"
+        },
+        {
+          "id": "fleurs-hi_in-1607",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.275,
+          "latency_ms": 558.97,
+          "real_time_factor": 0.043527344757603344,
+          "reference": "कुतूहल गांव में आधे घंटे टहलना समय की हानि नहीं है",
+          "hypothesis": "Kutuhalgao mein aadekantiktahal na samay ki haanin nahi hai."
+        },
+        {
+          "id": "fleurs-hi_in-1514",
+          "language": "hi",
+          "wer": 1.032258064516129,
+          "cer": 1.0,
+          "latency_ms": 1064.2,
+          "real_time_factor": 0.039064948413399435,
+          "reference": "जब घायलों को लड़ाई बंद होने के बाद अस्पताल ले जाया गया तो लगभग 40 अन्य बचे हुए कैदी यार्ड में रुके और अपनी कोठरियों में लौटने से इनकार कर दिया",
+          "hypothesis": "جب گھائلوں کو لڑائی بن دھونے کے بعد اس پتہ لی جائے گیا تو لگبک چالیس انگی بچے ہوئے کہید یاد میں رکے اور اپنی کوٹریوں میں لوٹنے سے انکان کر دیا"
+        },
+        {
+          "id": "fleurs-hi_in-1591",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0625,
+          "latency_ms": 1150.18,
+          "real_time_factor": 0.040439757487326096,
+          "reference": "पूर्व हाउस स्पीकर न्यूट गिंग्रिच टेक्सास के गर्वनर रिक पैरी और कांग्रेसवुमन मिशेल बैचमैन ने क्रमश चौथा पांचवां और छठा स्थान हासिल किया",
+          "hypothesis": "PURP House Speaker, Newt Green Kitch Taksas Governor Rick Perry & Congresswoman Michelle Baj Menne, Kramshat, Chauta, Panchwa & Chhatas Than Hasil"
+        },
+        {
+          "id": "fleurs-hi_in-1609",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0714285714285714,
+          "latency_ms": 876.24,
+          "real_time_factor": 0.04621077230881805,
+          "reference": "रॉबिन उथप्पा ने केवल 41 गेंदों में 11 चौकों और 2 छक्कों की मदद से 70 रन बना कर पारी का सर्वोच्च स्कोर बनाया",
+          "hypothesis": "Robin Uthappa نے keval اقتالیس گندو میں گیارا چاکو اور دو چھکوں کی مدد سے سترن بنا کر پاعدی کا سربو چیسکور بنایا"
+        },
+        {
+          "id": "fleurs-hi_in-1526",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 0.625,
+          "latency_ms": 11267.44,
+          "real_time_factor": 0.39783612012825803,
+          "reference": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं तो आप ध्रुवीय रात का अनुभव करेंगे जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है",
+          "hypothesis": "चत्रो पेशादियो में चरती क्या वन ता दीखे चेत्रो में जाते है तो जरो वि विरात का वपाबो अपरनगे कर हिज लिब को अरते खार ते की शूरे चितिज सरे वपर जबाने चूता है"
+        },
+        {
+          "id": "fleurs-hi_in-1551",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.118421052631579,
+          "latency_ms": 671.24,
+          "real_time_factor": 0.036796782118004995,
+          "reference": "अभी भी वे यह पता लगाने की कोशिश कर रहे हैं कि क्रैश कितना बड़ा था और धरती किस तरह से प्रभावित होगी",
+          "hypothesis": "Abhi bhi veya pata lagane ki koshis kar rahe ki krash kitna bada tha aur dhaiti kis tara se prahayit hogi."
+        },
+        {
+          "id": "fleurs-hi_in-1585",
+          "language": "hi",
+          "wer": 1.16,
+          "cer": 1.2380952380952381,
+          "latency_ms": 737.06,
+          "real_time_factor": 0.037911074391855176,
+          "reference": "समय के साथ जैसे-जैसे नई आबादी नए माहौल में ढलती जाती है वह भी दूसरी आबादी की तरह अनदेखी करना शुरू कर देती है",
+          "hypothesis": "Samae ke saad je se je se nae abadhi nae mahal ma dal ti jati hai hua bhi dhushri abadhi ki taraa andhi ki karna shuru kardhi ti hai"
+        },
+        {
+          "id": "fleurs-hi_in-1559",
+          "language": "hi",
+          "wer": 1.04,
+          "cer": 1.0,
+          "latency_ms": 878.9,
+          "real_time_factor": 0.04755485967623576,
+          "reference": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hypothesis": "ایتالی بی باستانوں چارن کرنا تلنات مگروب سے آسان ہے کیوں کہ جیادہ تشپنوں کو چارن ویسے ہی کیا جاتا ہے جیسوں نے لکھا جاتا ہے"
+        },
+        {
+          "id": "fleurs-hi_in-1513",
+          "language": "hi",
+          "wer": 1.2142857142857142,
+          "cer": 1.0806451612903225,
+          "latency_ms": 560.85,
+          "real_time_factor": 0.04028570274165092,
+          "reference": "अर्जेंटीना दुनिया में सबसे अच्छी पोलो टीम और खिलाड़ियों के लिए जाना जाता है",
+          "hypothesis": "Arun Jain Tina, dunia mei sabse atchi polu team aur ke ladiyo ke liye jhana jata hai"
+        },
+        {
+          "id": "fleurs-hi_in-1555",
+          "language": "hi",
+          "wer": 1.25,
+          "cer": 1.1323529411764706,
+          "latency_ms": 550.79,
+          "real_time_factor": 0.027984719395126846,
+          "reference": "चर्च के परिसर में कुछ कब्रों पर कबूतरों की संगमरमर से बनाई गई दिलचस्प मूर्तियां हैं",
+          "hypothesis": "Chach ke parisar mi kuch ka bro par kabut aru ki sangam harmar se banai kai dil chas pamurti hai."
+        },
+        {
+          "id": "fleurs-hi_in-1568",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0909090909090908,
+          "latency_ms": 7286.49,
+          "real_time_factor": 0.23352777983650788,
+          "reference": "वैसे तो इसका व्यापक रूप से इस्तेमाल किया जाता है खास कर गैर-रोमनी लोगों में लेकिन नकारात्मक स्टीरियोटाइप और रोमनी लोगों की ग़लत धारणाओं की वजह से जिप्सी शब्द को अक्सर आपत्तिजनक माना जाता है",
+          "hypothesis": "Vesitu, viyo pag rupse eesthmal ki aajatahe khaskar garh raomni lobo mein Lekin nagarath mag stereotype aur raomni lobo ki ghalatad darnao ki vajaya se Jipse eeshapt ko aksar aapati jhanak manaajatahe"
+        },
+        {
+          "id": "fleurs-hi_in-1647",
+          "language": "hi",
+          "wer": 1.05,
+          "cer": 1.0,
+          "latency_ms": 895.59,
+          "real_time_factor": 0.04389757037518113,
+          "reference": "दिखाए गए दृष्टिकोण हर कहीं उपलब्ध ज़्यादा विस्तृत जानकारी की तुलना में अक्सर सतही सामान्य और अति-साधारण होते हैं",
+          "hypothesis": "دکھائے گے دریشتی کون ہر کہیں اپلاب دھزیادہ ویستریت جانگاری کی طولنا میں اکسر ستحی سماننی اور آتی سادہارن ہوتے ہیں"
+        },
+        {
+          "id": "fleurs-hi_in-1570",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 580.64,
+          "real_time_factor": 0.038095206852859526,
+          "reference": "इसके राज्यों के बीच कर कानूनों और शुल्कों को ओवरराइड करने का भी कोई अधिकार नहीं था",
+          "hypothesis": "اس کے راجوں کے بیچ کر کانوں اور شرکوں کو overwrite کرنے کابی کو یادکار نہیں تھا"
+        },
+        {
+          "id": "fleurs-hi_in-1519",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.16793893129771,
+          "latency_ms": 874.93,
+          "real_time_factor": 0.0325472845255505,
+          "reference": "कई मामलों में विदेश में किसी एक साल के गैप वाले कोर्स में दाखिला लेने से असल में आपको अपने देश में उच्च शिक्षा वाले किसी कोर्स में दाखिला लेने की संभावना बढ़ जाती है",
+          "hypothesis": "Kai maamlo mein, Videsh mein kisi ek saal se gap wali kurs mein dhakilalini se asal mein aap ko apne dheesh mein uch chashiksa wali kisi kurs mein dhakilalini ke sambhav naam bhaajati hai."
+        },
+        {
+          "id": "fleurs-hi_in-1510",
+          "language": "hi",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 882.94,
+          "real_time_factor": 0.03486875199000861,
+          "reference": "साथ ही संयुक्त राष्ट्र संघ वैश्विक तापवृद्धि ग्लोबल वार्मिंग से प्रभावित देशों को इसके प्रभावों से निपटने में सहायता करने के लिए एक निधि को एकत्र करने की आशा करता है।",
+          "hypothesis": "Sati, Sainak, Drashrishan, Vashiv, Taap, Riddhi, Global Warming, Prambhavit, Deshya, Parbhav, Neematne, Sahaita, Karni, Nidhi, Akatra, Karni, Asha, Kratahai."
+        },
+        {
+          "id": "fleurs-hi_in-1540",
+          "language": "hi",
+          "wer": 1.125,
+          "cer": 1.0,
+          "latency_ms": 921.54,
+          "real_time_factor": 0.053324267926179614,
+          "reference": "सैद्धांतिक रूप से तिब्बती बौद्ध धर्म बहुत सरल है इसमें कुंडलिनी योग ध्यान और सभी को प्रेम से गले लगाने वाला मार्ग शामिल है",
+          "hypothesis": "سیدھا دھانتے گروب سے تپتی بہت درم بہت سرل ہے اس میں کندہ لینی یوگ دھان اور سبی کو پریم سے گلی لگانی والا مارگ سامل ہے"
+        },
+        {
+          "id": "fleurs-hi_in-1526",
+          "language": "hi",
+          "wer": 1.0344827586206897,
+          "cer": 1.0,
+          "latency_ms": 1088.16,
+          "real_time_factor": 0.05562674726587836,
+          "reference": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं तो आप ध्रुवीय रात का अनुभव करेंगे जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है",
+          "hypothesis": "یادی آپ صردیوں میں آرکتکیا, انٹارکٹک چھتروں میں جاتے ہیں تو آپ دروی اراد کو انبав کریں گے جس کا ارد ہے کہ صورت چھتی سے اپر نہیں اکتا ہے"
+        },
+        {
+          "id": "fleurs-te_in-1519",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 11049.1,
+          "real_time_factor": 0.503105105737516,
+          "reference": "చాలా సందర్భాల్లో విదేశాల్లో ఒక గ్యాప్ ఇయర్ కోర్సులో చేరడం వల్ల మీ స్వంత దేశంలో తిరిగి ఉన్నత విద్యకు వెళ్లే మీ అవకాశాలను మెరుగుపరుచుకోవచ్చు",
+          "hypothesis": "ژா لہuren Çoom"
+        },
+        {
+          "id": "fleurs-te_in-1577",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.027027027027027,
+          "latency_ms": 447.18,
+          "real_time_factor": 0.05821282412191133,
+          "reference": "అది నాకు అర్థం కాలేదు ఖచ్చితంగా న్యాయం కాదు",
+          "hypothesis": "Aadina Kartan galadu kaach tanga niayum qadu"
+        },
+        {
+          "id": "fleurs-te_in-1538",
+          "language": "te",
+          "wer": 0.9523809523809523,
+          "cer": 0.8,
+          "latency_ms": 952.42,
+          "real_time_factor": 0.03511638464427847,
+          "reference": "point marion మరియు fairmont మధ్య సాగిన buffalo-pittsburgh రహదారిలో చాలా సవాలుగా ఉండే డ్రైవింగ్ పరిస్థితులు ఉంటాయి ఇది నిర్మాణుష్యమైన backwoods భూభాగం గుండా వెళుతుంది",
+          "hypothesis": "Poyant Marianne, Marius Fairmont, Madhya Saagna, Baffello, Pitspur, Grahadarilu, Chala, Savaluga, Dreyving, Pricytulu, Guantai, Nirmannushyamayana, Backwoods, Booba, Guanda, Velu Thundi."
+        },
+        {
+          "id": "fleurs-te_in-1652",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 459.2,
+          "real_time_factor": 0.05465487357638605,
+          "reference": "ఆర్థోడాక్స్ క్రిస్టియన్ మోల్డోవాలో ప్రధాన మతంగా ఉంది",
+          "hypothesis": "Arthodox Christian Mildo valo Pradhanamathanga"
+        },
+        {
+          "id": "fleurs-te_in-1608",
+          "language": "te",
+          "wer": 1.5909090909090908,
+          "cer": 1.0,
+          "latency_ms": 10023.5,
+          "real_time_factor": 0.39212790564049405,
+          "reference": "నేను నా సోదరిని ఇంకా ఆమె స్నేహితుడిని కోల్పోయాను నా మార్గంలో వీల్చైర్లలో ఇద్దరు వికలాంగులు ఉన్నారు అందరు వ్యక్తులు దూకుతూ వారిని నెడుతున్నారు అని armand versace చెప్పారు",
+          "hypothesis": "Nghappon Qoodal esti Na Na Bodh ANYERS Ng hindal na sat createav Nghyagodன behavifi na ār sna hitode na curves na asimabhan na biño Ngabod dut na bew estaru nüber salana at na Lapnik Q17"
+        },
+        {
+          "id": "fleurs-te_in-1548",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 6017.04,
+          "real_time_factor": 0.4557737810622594,
+          "reference": "వేల మైళ్ల దూరంలో ఉన్న ఎవరినైనా మీరు కాల్ చేసినప్పుడు మీరు ఒక శాటిలైట్ ని ఉపయోగిస్తున్నారు",
+          "hypothesis": "veramaladuramla onna yavrana ena miru khaljase nappadu miru saatleit neobagishtan naaru"
+        },
+        {
+          "id": "fleurs-te_in-1516",
+          "language": "te",
+          "wer": 1.2857142857142858,
+          "cer": 1.1808510638297873,
+          "latency_ms": 796.08,
+          "real_time_factor": 0.039960219483041515,
+          "reference": "దయచేసి ఈ ప్రదేశాన్ని తగిన విధంగా గౌరవించి పవిత్రంగా భావించండి holocaust లేదా nazis గురించి వేళాకోళం చేయకండి",
+          "hypothesis": "Daya ceciye si ipradye saanne taginafidhanga gauru minci Pavitranga bhaavin chandi Hola kaskledha naaje sugurinci vala kolam chayakandi"
+        },
+        {
+          "id": "fleurs-te_in-1544",
+          "language": "te",
+          "wer": 1.631578947368421,
+          "cer": 1.0,
+          "latency_ms": 1280.08,
+          "real_time_factor": 0.05152925133784018,
+          "reference": "కీటకాలు గాలిలోకి తీసుకువెళ్ళే మొదటి జంతువులు వాటి ఎగిరే సామర్థ్యం శత్రువులను మరింత సులభంగా తప్పించుకోవడానికి ఆహారం మరియు సహచరులను మరింత సమర్థవంతంగా కనుగొనడంలో సహాయపడింది",
+          "hypothesis": "کیتا کالو گاللوک تیس کو வیلے مددت جنطولوات اگرے سامل دم شترو لنو مارنت سلبانگا تپنچ کو وڑانکی آہارا ماریو ساحچر لنو مارنت سامل دا وانتنگا کلگو رداملو ساحا پڑیں دی"
+        },
+        {
+          "id": "fleurs-te_in-1562",
+          "language": "te",
+          "wer": 1.5384615384615385,
+          "cer": 1.064102564102564,
+          "latency_ms": 4678.78,
+          "real_time_factor": 0.29312335300267434,
+          "reference": "ఇది సాధారణ ఆచారంగా మారింది కానీ ఇనుము బండ్ల యొక్క చెక్క చక్రాలపై మరింత అరుగుదల కలిగించింది",
+          "hypothesis": "ھا یہ ساہدارا نا آچارام کا مارندکانی ھا یہ نمو مانلے یا کچھ چکر چکرالپائی مارینتا ارگدلکہ کلی ہنشیں گی"
+        },
+        {
+          "id": "fleurs-te_in-1539",
+          "language": "te",
+          "wer": 1.8333333333333333,
+          "cer": 1.309090909090909,
+          "latency_ms": 10268.31,
+          "real_time_factor": 0.3253396806663115,
+          "reference": "ఉపసంస్కృతి యొక్క సభ్యులు తమ సభ్యత్వాన్ని ఒక విభిన్న మరియు ఆధునికత పద్దతులు మరియు యాస భాషలో ఉండే సంకేత రూప శైలితో తెలియపరుస్తారు",
+          "hypothesis": "ourselves curry yaka, subbu lho, tam sabhya tuane, yook kavibin na, mario baad hole nikata pada Milli, mario yasabhanishat lihu he, saan ke tarr ru pa rid to te akan batter upil taru."
+        },
+        {
+          "id": "fleurs-te_in-1527",
+          "language": "te",
+          "wer": 1.0625,
+          "cer": 1.0,
+          "latency_ms": 1628.97,
+          "real_time_factor": 0.0491811853593459,
+          "reference": "పోలాండ్ పురుషుల దృష్టి లోపం ఉన్న స్కీయర్ మాకీజ్ క్రెజెల్ మరియు గైడ్ అన్నా ఒగార్జిన్స్‌కా సూపర్-gలో పదమూడవ స్థానంలో నిలిచారు. పురుషుల సిట్టింగ్ సూపర్-gలో దక్షిణ కొరియాకు చెందిన జోంగ్ సియోర్క్ పార్క్ ఇరవై నాలుగో స్థానంలో నిలిచింది",
+          "hypothesis": "پولان پورشلے درستیلوں پموننا شکیر ماکیز گریزل مریو گاید انہا اوگہ زینس کا سوپر جیلوں پیدا مدوستانا منا نیلچیر پورشلے سیٹنگ سوپر جیلوں دیکشر کوریہ کچھیں گنا جون سیورک پارٹ ایروای نالکوستانا منا نیلچی"
+        },
+        {
+          "id": "fleurs-te_in-1526",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0564516129032258,
+          "latency_ms": 867.15,
+          "real_time_factor": 0.04573138775631285,
+          "reference": "మీరు చలికాలంలో ఆర్కిటిక్ లేదా అంటార్క్టిక్ ప్రదేశాలని సందర్శిస్తే మీరు పోలార్ రాత్రిని అనుభూతి చెందుతారు అంటే సూర్యుడు హారీజన్ పైకి ఉదయించడు",
+          "hypothesis": "Miiru Charikalamlou, Arquitiklaitha, Antartik Pradeshanam Sandharsisthi, Miiru Polar, Rathrinanubuti Chandutaro, Antesuri Duharijan Pai ki Udayin Chadu."
+        },
+        {
+          "id": "fleurs-te_in-1597",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 5067.98,
+          "real_time_factor": 0.32990768504693047,
+          "reference": "ఎఫ్ఐసి వెస్ట్ స్టోర్ నుండి స్టాన్లీ ద్వీపాలలో ఉన్న ఏకైక బ్యాంకు వద్ద డబ్బు ఎక్స్చేంజ్ చేసుకోవచ్చు",
+          "hypothesis": "FIC west storming in the Stanley Dweeperlow na yekai kambahankavadha WXNJS coachroom"
+        },
+        {
+          "id": "fleurs-te_in-1573",
+          "language": "te",
+          "wer": 1.4230769230769231,
+          "cer": 1.0,
+          "latency_ms": 8889.67,
+          "real_time_factor": 0.37037494564212603,
+          "reference": "ఒక శాటిలైట్ ఫోన్ సాధారణంగా మొబైల్ ఫోన్ కు రీప్లేస్ మెంట్ కాదు ఎందుకంటే మీరు ఫోన్ కాల్ చేయడానికి శాటిలైట్ కు స్పష్టమైన లైన్ ఆఫ్ సైట్ తో అవుట్ డోర్ గా ఉండాలి",
+          "hypothesis": "1 ¼ x 3 nd 3 nd 3 nd 3 nd 3 nd 2 nd 2 nd 3 nd 3 nd 4 nd 3 nd 3 nd 3 nd 3 nd 4 nd 2 looom  then again"
+        },
+        {
+          "id": "fleurs-te_in-1513",
+          "language": "te",
+          "wer": 1.3333333333333333,
+          "cer": 1.0,
+          "latency_ms": 8164.97,
+          "real_time_factor": 0.6418087045379737,
+          "reference": "ప్రపంచంలోఅత్యుత్తమ పోలో జట్లలో మరియు క్రీడాకారులలో ఒకరిగా అర్జెంటీనా ప్రసిద్ధి చెందింది",
+          "hypothesis": "solućant hrm srm srm srm srmSrm chan srm srm srm srm minsdh"
+        },
+        {
+          "id": "fleurs-te_in-1581",
+          "language": "te",
+          "wer": 1.3333333333333333,
+          "cer": 1.2307692307692308,
+          "latency_ms": 568.55,
+          "real_time_factor": 0.04737201151909347,
+          "reference": "6 మైళ్ళ వెడల్పుతో ప్రవహించే అమెజాన్ భూమిపై ఉన్న విశాలమైన నది",
+          "hypothesis": "Arumaila vedal puto pravahin ce Amazon boom ipai unnavi vishala mainan nabi."
+        },
+        {
+          "id": "fleurs-te_in-1628",
+          "language": "te",
+          "wer": 2.0714285714285716,
+          "cer": 1.0769230769230769,
+          "latency_ms": 8140.49,
+          "real_time_factor": 0.34432596908549207,
+          "reference": "హస్తకళా ఉత్పత్తులను పురాతన వస్తువులుగా నిర్వచించవచ్చు అయితే అవి ఎక్కువ సంఖ్యలో ఉత్పత్తి చేయబడిన వస్తువుల కంటే చిన్నవి",
+          "hypothesis": "hasta que la botpatula no empurrata no ostu vulgaon el vahin chao chit ai te, ai yoko san ke la botpatitiae por di no ostu la cantechen na vi"
+        },
+        {
+          "id": "fleurs-te_in-1578",
+          "language": "te",
+          "wer": 1.5,
+          "cer": 1.0,
+          "latency_ms": 614.73,
+          "real_time_factor": 0.059556400583715315,
+          "reference": "తరువాత లక్ఖా సింగ్ భజనలు పాడటానికి ముందుకొచ్చారు",
+          "hypothesis": "تارو آتا لکھا سیم بجرال پاریٹانی کی مندکوچی رو"
+        },
+        {
+          "id": "fleurs-te_in-1573",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.1692307692307693,
+          "latency_ms": 9252.65,
+          "real_time_factor": 0.3266969583955829,
+          "reference": "ఒక శాటిలైట్ ఫోన్ సాధారణంగా మొబైల్ ఫోన్ కు రీప్లేస్ మెంట్ కాదు ఎందుకంటే మీరు ఫోన్ కాల్ చేయడానికి శాటిలైట్ కు స్పష్టమైన లైన్ ఆఫ్ సైట్ తో అవుట్ డోర్ గా ఉండాలి",
+          "hypothesis": "Acca satellite phone sadadan naga mobile phone gereplacement kaadu Indi gante mero phone call chaedayakis satellite kursur spashtavata minor line of set sitelo Outdoor ga undadi"
+        },
+        {
+          "id": "fleurs-te_in-1607",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 8408.43,
+          "real_time_factor": 1.1675435871178264,
+          "reference": "ఈ రహస్య గ్రామాన్ని చుట్టి రావడానికి ఒక అరగంట సమయం పడుతుంది",
+          "hypothesis": "۔۔۔۔۔۔۔ ۔۔ ۔۔۔۔ ۔۔ ninguém ۔۔ ۔ ۔ ۔ enhancing ۔ debut ۔ gap .\""
+        }
+      ]
+    },
+    "small": {
+      "model": "small",
+      "samples": 60,
+      "mean_wer": 0.5664584339956735,
+      "mean_cer": 0.3974004751231001,
+      "mean_latency_ms": 11567.907166666668,
+      "real_time_factor": 0.5892629632970566,
+      "language_metrics": {
+        "en": {
+          "samples": 20,
+          "mean_wer": 0.061513224262837264,
+          "mean_cer": 0.026180265790990958
+        },
+        "hi": {
+          "samples": 20,
+          "mean_wer": 0.49811848798059355,
+          "mean_cer": 0.203594837094919
+        },
+        "te": {
+          "samples": 20,
+          "mean_wer": 1.1397435897435897,
+          "mean_cer": 0.9624263224833903
+        }
+      },
+      "elapsed_seconds": 694.14,
+      "sample_rows": [
+        {
+          "id": "fleurs-en_us-1548",
+          "language": "en",
+          "wer": 0.06666666666666667,
+          "cer": 0.015625,
+          "latency_ms": 47566.73,
+          "real_time_factor": 3.6360962978180584,
+          "reference": "when you call someone who is thousands of miles away you are using a satellite",
+          "hypothesis": "When you call someone who is thousands of miles away, you're using a satellite."
+        },
+        {
+          "id": "fleurs-en_us-1620",
+          "language": "en",
+          "wer": 0.15151515151515152,
+          "cer": 0.023474178403755867,
+          "latency_ms": 1841.57,
+          "real_time_factor": 0.05621087050663024,
+          "reference": "now widely available throughout the archipelago javanese cuisine features an array of simply seasoned dishes the predominant flavorings the javanese favor being peanuts chillies sugar especially javanese coconut sugar and various aromatic spices",
+          "hypothesis": "Now widely available throughout the archipelago, Japanese cuisines features an array of simply seasoned dishes, the predominant flavorings, the Japanese favor being peanuts, chilies, sugar, especially Japanese coconut sugar, and various aromatic spices."
+        },
+        {
+          "id": "fleurs-en_us-1510",
+          "language": "en",
+          "wer": 0.09523809523809523,
+          "cer": 0.0,
+          "latency_ms": 1598.0,
+          "real_time_factor": 0.10087229602042065,
+          "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+          "hypothesis": "The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts."
+        },
+        {
+          "id": "fleurs-en_us-1578",
+          "language": "en",
+          "wer": 0.5,
+          "cer": 0.24444444444444444,
+          "latency_ms": 1903.33,
+          "real_time_factor": 0.22982046502501718,
+          "reference": "then lakkha singh took the lead in singing the bhajans",
+          "hypothesis": "Then Lakas sing to the lead and singing the basjams"
+        },
+        {
+          "id": "fleurs-en_us-1652",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 1440.05,
+          "real_time_factor": 0.14631959306276157,
+          "reference": "the major religion in moldova is orthodox christian",
+          "hypothesis": "The major religion in Moldova is Orthodox Christian."
+        },
+        {
+          "id": "fleurs-en_us-1531",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 1397.41,
+          "real_time_factor": 0.1573338775165542,
+          "reference": "the east african islands are in the indian ocean off the eastern coast of africa",
+          "hypothesis": "The east African islands are in the Indian Ocean off the eastern coast of Africa."
+        },
+        {
+          "id": "fleurs-en_us-1528",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 1403.21,
+          "real_time_factor": 0.10256024192701077,
+          "reference": "some festivals have special camping areas for families with young children",
+          "hypothesis": "Some festivals have special camping areas for families with young children."
+        },
+        {
+          "id": "fleurs-en_us-1595",
+          "language": "en",
+          "wer": 0.10714285714285714,
+          "cer": 0.016666666666666666,
+          "latency_ms": 1728.46,
+          "real_time_factor": 0.08624269885770063,
+          "reference": "the tibetan buddhism is based on the teachings of buddha but were extended by the mahayana path of love and by a lot of techniques from indian yoga",
+          "hypothesis": "The Tibetan Buddhism is based on the teachings of Buddha, but we're extended by the Mayana path of love and by a lot of techniques from Indian yoga."
+        },
+        {
+          "id": "fleurs-en_us-1559",
+          "language": "en",
+          "wer": 0.0625,
+          "cer": 0.033707865168539325,
+          "latency_ms": 1401.02,
+          "real_time_factor": 0.0751547093395559,
+          "reference": "pronunciation is relatively easy in italian since most words are pronounced exactly how they are written",
+          "hypothesis": "The pronunciation is relatively easy in Italian, since most words are pronounced exactly how they are written."
+        },
+        {
+          "id": "fleurs-en_us-1633",
+          "language": "en",
+          "wer": 0.05263157894736842,
+          "cer": 0.0660377358490566,
+          "latency_ms": 1499.36,
+          "real_time_factor": 0.07907260975183673,
+          "reference": "in this dynamic transport shuttle everyone is somehow connected with and supporting a transport system based on private cars",
+          "hypothesis": "In this dynamic transport shuttle, everyone is connected with and supporting a transport system based on private cars."
+        },
+        {
+          "id": "fleurs-en_us-1560",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 1441.74,
+          "real_time_factor": 0.09846731748545476,
+          "reference": "as soon as you get out of the current swimming back is no more difficult than normally",
+          "hypothesis": "As soon as you get out of the current, swimming back is no more difficult than normally."
+        },
+        {
+          "id": "fleurs-en_us-1536",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 3396.68,
+          "real_time_factor": 0.20810678961052884,
+          "reference": "local authorities are warning residents in the vicinity of the plant to stay indoors turn off air-conditioners and not to drink tap water",
+          "hypothesis": "Local authorities are warning residents in the vicinity of the plant to stay indoors, turn off air conditioners, and not to drink tap water."
+        },
+        {
+          "id": "fleurs-en_us-1619",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 2545.33,
+          "real_time_factor": 0.17973193756095837,
+          "reference": "however most signs are indicated only in catalan because it is established by law as the first official language",
+          "hypothesis": "However, most signs are indicated only in Catalan because it is established by law as the first official language."
+        },
+        {
+          "id": "fleurs-en_us-1598",
+          "language": "en",
+          "wer": 0.058823529411764705,
+          "cer": 0.02666666666666667,
+          "latency_ms": 2052.55,
+          "real_time_factor": 0.13609438520734826,
+          "reference": "although three people were inside the house when the car impacted it none of them were hurt",
+          "hypothesis": "Although free people were inside the house when the car impacted it, none of them were hurt."
+        },
+        {
+          "id": "fleurs-en_us-1549",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 2075.87,
+          "real_time_factor": 0.10316515969920702,
+          "reference": "these theories suggest that people have certain needs and/or desires which have been internalized as they mature to adulthood",
+          "hypothesis": "These theories suggest that people have certain needs and or desires which have been internalized as they mature to adulthood."
+        },
+        {
+          "id": "fleurs-en_us-1583",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 1989.07,
+          "real_time_factor": 0.05669803976063095,
+          "reference": "she came to this conclusion due to the multitude of positive comments and encouragement sent to her by both female and male individuals urging that contraception medication be considered a medical necessity",
+          "hypothesis": "She came to this conclusion due to the multitude of positive comments and encouragement sent to her by both female and male individuals urging that contraception medication be considered a medical necessity."
+        },
+        {
+          "id": "fleurs-en_us-1605",
+          "language": "en",
+          "wer": 0.07692307692307693,
+          "cer": 0.0625,
+          "latency_ms": 1767.34,
+          "real_time_factor": 0.07023897821351303,
+          "reference": "due to the long distance from the continent mammals were unable to make the journey making the giant tortoise the primary grazing animal in the galapagos",
+          "hypothesis": "Due to the long distance from the continent, animals were unable to make the journey making the giant tortoise the primary grazing animal in the Gopelos."
+        },
+        {
+          "id": "fleurs-en_us-1593",
+          "language": "en",
+          "wer": 0.058823529411764705,
+          "cer": 0.034482758620689655,
+          "latency_ms": 1646.97,
+          "real_time_factor": 0.09664288936402746,
+          "reference": "eventually wooden wheels were replaced by iron wheels in 1767 the first full-iron rails were introduced",
+          "hypothesis": "Eventually, wooden wheels were replaced by iron wheels, and in 1767 the first full iron rails were introduced."
+        },
+        {
+          "id": "fleurs-en_us-1551",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 1544.68,
+          "real_time_factor": 0.09900644556521879,
+          "reference": "they are still trying to determine just how large the crash was and how the earth will be affected",
+          "hypothesis": "They are still trying to determine just how large the crash was and how the earth will be affected."
+        },
+        {
+          "id": "fleurs-en_us-1596",
+          "language": "en",
+          "wer": 0.0,
+          "cer": 0.0,
+          "latency_ms": 1625.0,
+          "real_time_factor": 0.11982174211595979,
+          "reference": "naturalists and philosophers focused on classical texts and in particular on the bible in latin",
+          "hypothesis": "Naturalists and philosophers focused on classical texts and in particular on the Bible in Latin."
+        },
+        {
+          "id": "fleurs-hi_in-1602",
+          "language": "hi",
+          "wer": 0.4666666666666667,
+          "cer": 0.15517241379310345,
+          "latency_ms": 4692.04,
+          "real_time_factor": 0.19165411057698442,
+          "reference": "मेजरकेन खाना भूमध्य सागर में समान क्षेत्रों की तरह रोटी सब्जियों और मांस विशेष रूप से सूअर का मांस पर आधारित है और जैतून के तेल का उपयोग करता है।",
+          "hypothesis": "मेजर किन खाना भूम दिय सागर में समान शेटरों की तरा रोटी सबजियो और मास विशेश रूप से सूर का मास पर आदारित है और जैतून के तेल का उप्योग करता है"
+        },
+        {
+          "id": "fleurs-hi_in-1601",
+          "language": "hi",
+          "wer": 0.6296296296296297,
+          "cer": 0.32710280373831774,
+          "latency_ms": 3708.63,
+          "real_time_factor": 0.18071649373075602,
+          "reference": "वैज्ञानिकों का मानना है कि ओसेलोट्स गंध के द्वारा जानवरों का पीछा करते और खाते शिकार हैं यह सूँघते हुए कि वे ज़मीन पर कहाँ रहे होंगे।",
+          "hypothesis": "यानिको का मानना है की वो से लोड़ गन्द के दवारा जान्वरो का पीचा करते और खाते है ये सुम्ते होई कि वे जमीन पर कहा रहे हूंगे"
+        },
+        {
+          "id": "fleurs-hi_in-1608",
+          "language": "hi",
+          "wer": 0.38235294117647056,
+          "cer": 0.17886178861788618,
+          "latency_ms": 4749.73,
+          "real_time_factor": 0.11117810135045182,
+          "reference": "आर्मंड वर्सास ने कहा मैंने अपनी बहन और उसकी दोस्त को खो दिया और रास्ते में व्हीलचेयर में दो दिव्यांग लोग थे और लोग उनपर उछल रहे थे और उन्हें धक्का दे रहे थे",
+          "hypothesis": "आर्म्द वर्षाश ने कहा, मेंने अपनी बहन और उनकी डोस्त को खो दिया, और रास्ते में हुल्चेर में तो दिभ्यांग लोग ते, और लोग उन्पर उचल रहे थे, और उने दख्का दे रहे थे."
+        },
+        {
+          "id": "fleurs-hi_in-1607",
+          "language": "hi",
+          "wer": 0.5454545454545454,
+          "cer": 0.275,
+          "latency_ms": 2083.25,
+          "real_time_factor": 0.16222398512671013,
+          "reference": "कुतूहल गांव में आधे घंटे टहलना समय की हानि नहीं है",
+          "hypothesis": "कुतुहल गाँ में आदे गन्तिट तहलना समय की हानी नहीं है"
+        },
+        {
+          "id": "fleurs-hi_in-1514",
+          "language": "hi",
+          "wer": 0.45161290322580644,
+          "cer": 0.22321428571428573,
+          "latency_ms": 4777.86,
+          "real_time_factor": 0.17538700848190622,
+          "reference": "जब घायलों को लड़ाई बंद होने के बाद अस्पताल ले जाया गया तो लगभग 40 अन्य बचे हुए कैदी यार्ड में रुके और अपनी कोठरियों में लौटने से इनकार कर दिया",
+          "hypothesis": "जब भायलों को ल़ाई बंद हुने के बाद अस्पताल लेज आया गया तो लबबक चालिस अन ने बच्छे हुए कैदी याड में रुके और अपनी कोट्रियो में लोटने से इंखान कर दिया."
+        },
+        {
+          "id": "fleurs-hi_in-1591",
+          "language": "hi",
+          "wer": 0.7391304347826086,
+          "cer": 0.30357142857142855,
+          "latency_ms": 4455.32,
+          "real_time_factor": 0.1566468381717937,
+          "reference": "पूर्व हाउस स्पीकर न्यूट गिंग्रिच टेक्सास के गर्वनर रिक पैरी और कांग्रेसवुमन मिशेल बैचमैन ने क्रमश चौथा पांचवां और छठा स्थान हासिल किया",
+          "hypothesis": "पूर्व हाँस श्पीकर नूट ग्रिंकिच टैक्सास के गवरनर रिक पैरी और कोंगरस वोमें मिशल बैज मैंने क्रम्शा चोथा पाच्वा और चधा इस्ठान हाँशिल किया"
+        },
+        {
+          "id": "fleurs-hi_in-1609",
+          "language": "hi",
+          "wer": 0.625,
+          "cer": 0.40476190476190477,
+          "latency_ms": 3463.02,
+          "real_time_factor": 0.1826312753593571,
+          "reference": "रॉबिन उथप्पा ने केवल 41 गेंदों में 11 चौकों और 2 छक्कों की मदद से 70 रन बना कर पारी का सर्वोच्च स्कोर बनाया",
+          "hypothesis": "रोबिन उदफपा ने केवल एक तालिस गेंदो में ग्यारा चोंको और दो चक्कों की मददद से सक्तरन बना कर पाडि का सरवोच जेस्कोर बनाया"
+        },
+        {
+          "id": "fleurs-hi_in-1526",
+          "language": "hi",
+          "wer": 0.4827586206896552,
+          "cer": 0.19166666666666668,
+          "latency_ms": 4283.22,
+          "real_time_factor": 0.1512339649872338,
+          "reference": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं तो आप ध्रुवीय रात का अनुभव करेंगे जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है",
+          "hypothesis": "यदि आप सर्दियो में आर्टि क्या अंटार्टि कि जेट्रो में जाते है, तो आप द्रुविरात का अनुबाव करेंगे, जिसका अर्थ है कि सूरज सितिच रे उपन नहीं उपता है."
+        },
+        {
+          "id": "fleurs-hi_in-1551",
+          "language": "hi",
+          "wer": 0.21739130434782608,
+          "cer": 0.10526315789473684,
+          "latency_ms": 3245.89,
+          "real_time_factor": 0.1779368141186628,
+          "reference": "अभी भी वे यह पता लगाने की कोशिश कर रहे हैं कि क्रैश कितना बड़ा था और धरती किस तरह से प्रभावित होगी",
+          "hypothesis": "अभी भी वे यह पता लगाने की कोषिष कर रहे है कि क्रैश कितना बड़ा ता और दहती किस तरह से प्रभाइत होगी"
+        },
+        {
+          "id": "fleurs-hi_in-1585",
+          "language": "hi",
+          "wer": 0.48,
+          "cer": 0.17857142857142858,
+          "latency_ms": 3373.24,
+          "real_time_factor": 0.1735043993454828,
+          "reference": "समय के साथ जैसे-जैसे नई आबादी नए माहौल में ढलती जाती है वह भी दूसरी आबादी की तरह अनदेखी करना शुरू कर देती है",
+          "hypothesis": "समय के साज जैसे जैसे नहीं आबादी नहीं माहूल में डलती जाती है वो बी दुसरी आबादी कितरह अंदेखी करना शुरू कर देती हैं"
+        },
+        {
+          "id": "fleurs-hi_in-1559",
+          "language": "hi",
+          "wer": 0.56,
+          "cer": 0.2702702702702703,
+          "latency_ms": 3735.08,
+          "real_time_factor": 0.20209489734840672,
+          "reference": "इतालवी भाषा में उच्चारण करना तुलनात्मक रूप से आसान है क्योंकि ज़्यादातर शब्दों का उच्चारण वैसे ही किया जाता है जैसे उन्हें लिखा जाता है",
+          "hypothesis": "इताल भी बाशान उचारन करना तुल्नात्मक रूप सी आसान है, क्योंके जेयादाता शब्दों को उचारन वैसे ही किया जायसे नोंने लिखा जाता है."
+        },
+        {
+          "id": "fleurs-hi_in-1513",
+          "language": "hi",
+          "wer": 0.2857142857142857,
+          "cer": 0.04838709677419355,
+          "latency_ms": 2668.96,
+          "real_time_factor": 0.19171066985710375,
+          "reference": "अर्जेंटीना दुनिया में सबसे अच्छी पोलो टीम और खिलाड़ियों के लिए जाना जाता है",
+          "hypothesis": "अर्जेंटीना दुनिया में सब से अच्छी पोलो तीम और खिलाडियो के लिए जाना जाता है"
+        },
+        {
+          "id": "fleurs-hi_in-1555",
+          "language": "hi",
+          "wer": 0.5625,
+          "cer": 0.14705882352941177,
+          "latency_ms": 2750.35,
+          "real_time_factor": 0.1397406869921152,
+          "reference": "चर्च के परिसर में कुछ कब्रों पर कबूतरों की संगमरमर से बनाई गई दिलचस्प मूर्तियां हैं",
+          "hypothesis": "चार्ज के परिसर में कुछ कब्रो पर कबूतरो की संग मर्मर से बनाई कई दिल्चस्प मुर्तिया है"
+        },
+        {
+          "id": "fleurs-hi_in-1568",
+          "language": "hi",
+          "wer": 0.6111111111111112,
+          "cer": 0.15584415584415584,
+          "latency_ms": 5383.42,
+          "real_time_factor": 0.1725354897251562,
+          "reference": "वैसे तो इसका व्यापक रूप से इस्तेमाल किया जाता है खास कर गैर-रोमनी लोगों में लेकिन नकारात्मक स्टीरियोटाइप और रोमनी लोगों की ग़लत धारणाओं की वजह से जिप्सी शब्द को अक्सर आपत्तिजनक माना जाता है",
+          "hypothesis": "वैसे तो इसका व्याव पक रूब से अस्तमाल क्या चाता है खासक्कर गेर रोमनी लोगो में लेकिन नका रात्मक स्टीर्यो ताइप और रोमनी लोगों की गलता दरनाों की बजैसे जिपसी शब्द को अकसर आपती जनक माना जाता है"
+        },
+        {
+          "id": "fleurs-hi_in-1647",
+          "language": "hi",
+          "wer": 0.6,
+          "cer": 0.20430107526881722,
+          "latency_ms": 3451.61,
+          "real_time_factor": 0.1691815371796011,
+          "reference": "दिखाए गए दृष्टिकोण हर कहीं उपलब्ध ज़्यादा विस्तृत जानकारी की तुलना में अक्सर सतही सामान्य और अति-साधारण होते हैं",
+          "hypothesis": "दिखाय गे द्रिष्टिकों हर कही उपलब धज्यादा विस्त्रित जान्कारी की तुलना में अक्सर सतही सामान्ने और अती सादारन होते है"
+        },
+        {
+          "id": "fleurs-hi_in-1570",
+          "language": "hi",
+          "wer": 0.47058823529411764,
+          "cer": 0.13636363636363635,
+          "latency_ms": 2690.22,
+          "real_time_factor": 0.176502630510643,
+          "reference": "इसके राज्यों के बीच कर कानूनों और शुल्कों को ओवरराइड करने का भी कोई अधिकार नहीं था",
+          "hypothesis": "इसके राजियों के भीच कर कानुनो और शुलकों को अवर राइट करने का भी कोई अदिकार नहीं दा"
+        },
+        {
+          "id": "fleurs-hi_in-1519",
+          "language": "hi",
+          "wer": 0.22857142857142856,
+          "cer": 0.08396946564885496,
+          "latency_ms": 4530.2,
+          "real_time_factor": 0.16852286280919487,
+          "reference": "कई मामलों में विदेश में किसी एक साल के गैप वाले कोर्स में दाखिला लेने से असल में आपको अपने देश में उच्च शिक्षा वाले किसी कोर्स में दाखिला लेने की संभावना बढ़ जाती है",
+          "hypothesis": "कई मामलो में विदेश में किसी एक साल से गैप वाले कूर्स में दाखिला लेने से असल में आपको अपने देश में उच्छिक्षा वाले किसी कूर्स में दाखिला लेने की संबहाँना बर जाती है"
+        },
+        {
+          "id": "fleurs-hi_in-1510",
+          "language": "hi",
+          "wer": 0.5161290322580645,
+          "cer": 0.23529411764705882,
+          "latency_ms": 4637.17,
+          "real_time_factor": 0.18312946594956425,
+          "reference": "साथ ही संयुक्त राष्ट्र संघ वैश्विक तापवृद्धि ग्लोबल वार्मिंग से प्रभावित देशों को इसके प्रभावों से निपटने में सहायता करने के लिए एक निधि को एकत्र करने की आशा करता है।",
+          "hypothesis": "साथी सैएक्त्राश्रसंग वैशिव ताब प्रिद्धी गुलोगल वार्मिंग से प्रभाविद देशों को इसके प्रभावों से निमतने के साहेता करने के लिए एक निदी को एक कतर करने की आशा करता है"
+        },
+        {
+          "id": "fleurs-hi_in-1540",
+          "language": "hi",
+          "wer": 0.625,
+          "cer": 0.2222222222222222,
+          "latency_ms": 3864.59,
+          "real_time_factor": 0.22362179892878714,
+          "reference": "सैद्धांतिक रूप से तिब्बती बौद्ध धर्म बहुत सरल है इसमें कुंडलिनी योग ध्यान और सभी को प्रेम से गले लगाने वाला मार्ग शामिल है",
+          "hypothesis": "सैद्दान्तिक रूपसे तिप्वति बुद्द्दर्म्बाश्शरल है, इस में कुन्लिनी योग, दिहान और सभी को प्रेम से गले लगानिवाला मार्ग सामिल है."
+        },
+        {
+          "id": "fleurs-hi_in-1526",
+          "language": "hi",
+          "wer": 0.4827586206896552,
+          "cer": 0.225,
+          "latency_ms": 4145.62,
+          "real_time_factor": 0.21192412512899816,
+          "reference": "यदि आप सर्दियों में आर्कटिक या अंटार्कटिक क्षेत्रों में जाते हैं तो आप ध्रुवीय रात का अनुभव करेंगे जिसका अर्थ है कि सूरज क्षितिज से ऊपर नहीं उगता है",
+          "hypothesis": "यादि आप सर्दियो में आरकटिक या अंटारकटिक छिट्रो में जाते हैं तो आप द्रुवी राद को अनबव करेंगे जिसका अर्थ है कि सुरत चितिसे उपन नहीं वुखता है"
+        },
+        {
+          "id": "fleurs-te_in-1519",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 25032.01,
+          "real_time_factor": 1.1397970909732518,
+          "reference": "చాలా సందర్భాల్లో విదేశాల్లో ఒక గ్యాప్ ఇయర్ కోర్సులో చేరడం వల్ల మీ స్వంత దేశంలో తిరిగి ఉన్నత విద్యకు వెళ్లే మీ అవకాశాలను మెరుగుపరుచుకోవచ్చు",
+          "hypothesis": ""
+        },
+        {
+          "id": "fleurs-te_in-1577",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 2024.07,
+          "real_time_factor": 0.2634885972548796,
+          "reference": "అది నాకు అర్థం కాలేదు ఖచ్చితంగా న్యాయం కాదు",
+          "hypothesis": "अदिना कर्टंकालेदो पच्टंका न्यायम कादू"
+        },
+        {
+          "id": "fleurs-te_in-1538",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.8758620689655172,
+          "latency_ms": 29389.77,
+          "real_time_factor": 1.083621162855543,
+          "reference": "point marion మరియు fairmont మధ్య సాగిన buffalo-pittsburgh రహదారిలో చాలా సవాలుగా ఉండే డ్రైవింగ్ పరిస్థితులు ఉంటాయి ఇది నిర్మాణుష్యమైన backwoods భూభాగం గుండా వెళుతుంది",
+          "hypothesis": "redundant గాకిక absolutamente పాకా గా మాని� House, benefits ఉమా implementation of"
+        },
+        {
+          "id": "fleurs-te_in-1652",
+          "language": "te",
+          "wer": 3.0,
+          "cer": 1.6808510638297873,
+          "latency_ms": 27304.75,
+          "real_time_factor": 3.2498642406028457,
+          "reference": "ఆర్థోడాక్స్ క్రిస్టియన్ మోల్డోవాలో ప్రధాన మతంగా ఉంది",
+          "hypothesis": "schö geliyor Gripping Is petroleum Fixing Is water Is a carbon Why is carbon Is carbon Is carbon"
+        },
+        {
+          "id": "fleurs-te_in-1608",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 30490.95,
+          "real_time_factor": 1.192832081058415,
+          "reference": "నేను నా సోదరిని ఇంకా ఆమె స్నేహితుడిని కోల్పోయాను నా మార్గంలో వీల్చైర్లలో ఇద్దరు వికలాంగులు ఉన్నారు అందరు వ్యక్తులు దూకుతూ వారిని నెడుతున్నారు అని armand versace చెప్పారు",
+          "hypothesis": ""
+        },
+        {
+          "id": "fleurs-te_in-1548",
+          "language": "te",
+          "wer": 1.4615384615384615,
+          "cer": 0.987012987012987,
+          "latency_ms": 36674.35,
+          "real_time_factor": 2.7779784025867658,
+          "reference": "వేల మైళ్ల దూరంలో ఉన్న ఎవరినైనా మీరు కాల్ చేసినప్పుడు మీరు ఒక శాటిలైట్ ని ఉపయోగిస్తున్నారు",
+          "hypothesis": "మతంరెళ్〜 the movement station of Bedamaila will take you one of them at the next lane to meet you."
+        },
+        {
+          "id": "fleurs-te_in-1516",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0425531914893618,
+          "latency_ms": 36772.63,
+          "real_time_factor": 1.8458476105023074,
+          "reference": "దయచేసి ఈ ప్రదేశాన్ని తగిన విధంగా గౌరవించి పవిత్రంగా భావించండి holocaust లేదా nazis గురించి వేళాకోళం చేయకండి",
+          "hypothesis": "లూ ఎస్ధాలులులులులులులులుోప్దంఎతర్త్ప్యుక్ మ్స్చట్ాలురూవ్వారి నూడ్ మపలియులురూ మాసి అలులాన్తర్న స్వాప్లులులు పర్కిర్త"
+        },
+        {
+          "id": "fleurs-te_in-1544",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.847682119205298,
+          "latency_ms": 28906.49,
+          "real_time_factor": 1.1636224208680426,
+          "reference": "కీటకాలు గాలిలోకి తీసుకువెళ్ళే మొదటి జంతువులు వాటి ఎగిరే సామర్థ్యం శత్రువులను మరింత సులభంగా తప్పించుకోవడానికి ఆహారం మరియు సహచరులను మరింత సమర్థవంతంగా కనుగొనడంలో సహాయపడింది",
+          "hypothesis": "భారిషాల మానాతాదిబారిల౿న బఫసిన పోంల్లులుపారిలా కంచైంట్లలు."
+        },
+        {
+          "id": "fleurs-te_in-1562",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.8333333333333334,
+          "latency_ms": 31370.36,
+          "real_time_factor": 1.965338209554836,
+          "reference": "ఇది సాధారణ ఆచారంగా మారింది కానీ ఇనుము బండ్ల యొక్క చెక్క చక్రాలపై మరింత అరుగుదల కలిగించింది",
+          "hypothesis": "ఇర్ష్భిస్ందినివాడినారినివందిండ్ దిమ౿స్ల్ముస్రడ్త్రి."
+        },
+        {
+          "id": "fleurs-te_in-1539",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0727272727272728,
+          "latency_ms": 4986.43,
+          "real_time_factor": 0.15798934234211043,
+          "reference": "ఉపసంస్కృతి యొక్క సభ్యులు తమ సభ్యత్వాన్ని ఒక విభిన్న మరియు ఆధునికత పద్దతులు మరియు యాస భాషలో ఉండే సంకేత రూప శైలితో తెలియపరుస్తారు",
+          "hypothesis": "उपा सम्स्क्रूतियग का सब्यूलू तम सब्यत्वानी उका विबिन्ना मरियू आदूनिकता पद्धूलू मरियू यासबाशालो उन्दे सांकेतरूपशारितो तेलिया परुस्तारूू"
+        },
+        {
+          "id": "fleurs-te_in-1527",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 31386.46,
+          "real_time_factor": 0.9476069584054315,
+          "reference": "పోలాండ్ పురుషుల దృష్టి లోపం ఉన్న స్కీయర్ మాకీజ్ క్రెజెల్ మరియు గైడ్ అన్నా ఒగార్జిన్స్‌కా సూపర్-gలో పదమూడవ స్థానంలో నిలిచారు. పురుషుల సిట్టింగ్ సూపర్-gలో దక్షిణ కొరియాకు చెందిన జోంగ్ సియోర్క్ పార్క్ ఇరవై నాలుగో స్థానంలో నిలిచింది",
+          "hypothesis": ""
+        },
+        {
+          "id": "fleurs-te_in-1526",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.782258064516129,
+          "latency_ms": 33581.65,
+          "real_time_factor": 1.7710147698169678,
+          "reference": "మీరు చలికాలంలో ఆర్కిటిక్ లేదా అంటార్క్టిక్ ప్రదేశాలని సందర్శిస్తే మీరు పోలార్ రాత్రిని అనుభూతి చెందుతారు అంటే సూర్యుడు హారీజన్ పైకి ఉదయించడు",
+          "hypothesis": "నార్న ఉతిసిస్లిసివార్ సార్నాయెలికిక్లిక్సకందార్ప్రంకదార్ప్నారం."
+        },
+        {
+          "id": "fleurs-te_in-1597",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.8,
+          "latency_ms": 31299.91,
+          "real_time_factor": 2.037514127971553,
+          "reference": "ఎఫ్ఐసి వెస్ట్ స్టోర్ నుండి స్టాన్లీ ద్వీపాలలో ఉన్న ఏకైక బ్యాంకు వద్ద డబ్బు ఎక్స్చేంజ్ చేసుకోవచ్చు",
+          "hypothesis": "మానాంిటితుక్తుర ండ్టా సోరిండ్ర్యినార్చిట్లిండ్తారడ్తుతురోట్యాద్చాచుఏందింద."
+        },
+        {
+          "id": "fleurs-te_in-1573",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 27620.8,
+          "real_time_factor": 1.1507797588202975,
+          "reference": "ఒక శాటిలైట్ ఫోన్ సాధారణంగా మొబైల్ ఫోన్ కు రీప్లేస్ మెంట్ కాదు ఎందుకంటే మీరు ఫోన్ కాల్ చేయడానికి శాటిలైట్ కు స్పష్టమైన లైన్ ఆఫ్ సైట్ తో అవుట్ డోర్ గా ఉండాలి",
+          "hypothesis": "अगर सेटलित्टों सादारनांगा मबाटिल्फोंको रिप्लैस्मेंद काअदू ईंदु कोंटे मिर फोंकाल चाईड़ान कि सेटलित को सपष्टमायना लैनाप साथ तो अआवड़ोरगा उच्छाए."
+        },
+        {
+          "id": "fleurs-te_in-1513",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.8227848101265823,
+          "latency_ms": 33645.31,
+          "real_time_factor": 2.6446946926784207,
+          "reference": "ప్రపంచంలోఅత్యుత్తమ పోలో జట్లలో మరియు క్రీడాకారులలో ఒకరిగా అర్జెంటీనా ప్రసిద్ధి చెందింది",
+          "hypothesis": "గారినకికంచి ఠాయంన ఫావార్చిం అదిసంవారిడకంచిని."
+        },
+        {
+          "id": "fleurs-te_in-1581",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 1.0,
+          "latency_ms": 32900.33,
+          "real_time_factor": 2.7412801191486706,
+          "reference": "6 మైళ్ళ వెడల్పుతో ప్రవహించే అమెజాన్ భూమిపై ఉన్న విశాలమైన నది",
+          "hypothesis": "జ੻�ulusੂ� situ吻Аㅁ ขข��� ਹੱ lacks ੱതੱ� Maggie"
+        },
+        {
+          "id": "fleurs-te_in-1628",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.8173076923076923,
+          "latency_ms": 26522.12,
+          "real_time_factor": 1.1218310778837282,
+          "reference": "హస్తకళా ఉత్పత్తులను పురాతన వస్తువులుగా నిర్వచించవచ్చు అయితే అవి ఎక్కువ సంఖ్యలో ఉత్పత్తి చేయబడిన వస్తువుల కంటే చిన్నవి",
+          "hypothesis": "ఠార్రినిందికిందింద్క్కింట్రిక్నురిందిందిందిందింది."
+        },
+        {
+          "id": "fleurs-te_in-1578",
+          "language": "te",
+          "wer": 1.3333333333333333,
+          "cer": 1.0,
+          "latency_ms": 2487.26,
+          "real_time_factor": 0.24097124414922283,
+          "reference": "తరువాత లక్ఖా సింగ్ భజనలు పాడటానికి ముందుకొచ్చారు",
+          "hypothesis": "तरुवाता लखा सिं बज्राल पारतानी के मुन्दू कोच्छारू"
+        },
+        {
+          "id": "fleurs-te_in-1573",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.8461538461538461,
+          "latency_ms": 29291.25,
+          "real_time_factor": 1.0342293594380656,
+          "reference": "ఒక శాటిలైట్ ఫోన్ సాధారణంగా మొబైల్ ఫోన్ కు రీప్లేస్ మెంట్ కాదు ఎందుకంటే మీరు ఫోన్ కాల్ చేయడానికి శాటిలైట్ కు స్పష్టమైన లైన్ ఆఫ్ సైట్ తో అవుట్ డోర్ గా ఉండాలి",
+          "hypothesis": "ఇకరిలిలిఅపిమాసికాస గనంట౿కినినాన మికావాండిడి."
+        },
+        {
+          "id": "fleurs-te_in-1607",
+          "language": "te",
+          "wer": 1.0,
+          "cer": 0.84,
+          "latency_ms": 33833.74,
+          "real_time_factor": 4.697947912417881,
+          "reference": "ఈ రహస్య గ్రామాన్ని చుట్టి రావడానికి ఒక అరగంట సమయం పడుతుంది",
+          "hypothesis": "లార్త్ట్యోనినార్ట్"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "FLEURS is general-domain read speech, not appliance-service dialogue.",
+    "Hinglish and intent accuracy are not represented by this corpus.",
+    "Noise and code-switching require a separately labeled corpus."
+  ]
+}

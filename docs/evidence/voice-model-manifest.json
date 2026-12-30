@@ -1,0 +1,19 @@
+{
+  "runtime": {
+    "python": "3.12.16",
+    "hardware": "Darwin-arm64",
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.9.5",
+    "onnxruntime": "1.32.0",
+    "audio_decoder": "PyAV 19.1.0 with local 16kHz mono decode"
+  },
+  "models": {
+    "tiny": {"repository": "Systran/faster-whisper-tiny", "revision": "d90ca5fe260221311c53c58e660288d3deb8d356"},
+    "base": {"repository": "Systran/faster-whisper-base", "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"},
+    "small": {"repository": "Systran/faster-whisper-small", "revision": "536b0662742c02347bc0e980a01041f333bce120"}
+  },
+  "selection": {
+    "default": "base",
+    "reason": "Base improved aggregate WER over tiny while retaining substantially lower latency and real-time factor than small. Small remains an explicit quality mode; Telugu WER remained high for all three models."
+  }
+}

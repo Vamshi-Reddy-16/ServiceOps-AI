@@ -6,3 +6,4 @@ ctranslate2==4.9.5
 av==19.1.0
 onnxruntime==1.32.0
 flatbuffers==26.12.11
+pyarrow==27.0.0

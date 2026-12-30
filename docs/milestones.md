@@ -128,8 +128,9 @@
 
 - [x] Added microphone consent, recording indicators, language selection, bounded audio validation and responsive Voice Operations Studio UI.
 - [x] Added explicit local Whisper adapter with model/latency metadata and deterministic text fallback that is never presented as speech inference.
-- [x] Added browser TTS adapter contract, authenticated bounded WebSocket text gateway, cancellation handling and correlated workflow persistence.
+- [x] Added local macOS TTS generation with browser fallback, authenticated bounded WebSocket text gateway, cancellation handling and correlated workflow persistence.
 - [x] Routed voice transcripts through the existing LangGraph interaction path without bypassing scheduling confirmation or database constraints.
 - [x] Added voice API validation tests and documentation for privacy, supported languages and operating modes.
-- [ ] Genuine Whisper model inference, VAD, streaming binary audio and Gemini Live API verification remain pending until the optional speech package/model weights and authorized provider availability are confirmed in this environment.
+- [x] Milestone 8B added licensed FLEURS provenance, real tiny/base/small benchmark tooling, local RMS VAD, binary chunk sequencing/backpressure and audio-fixture verification.
+- [ ] FLEURS is not appliance-domain or Hinglish speech; human-vs-synthesized appliance utterance accuracy, code-switching/noise evaluation and Gemini Live remain intentionally unverified.
 

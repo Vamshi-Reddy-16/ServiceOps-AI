@@ -1,0 +1,566 @@
+{
+  "license": "original local synthesis",
+  "voice_engine": "macOS say",
+  "samples": [
+    {
+      "id": "en-01",
+      "language": "en",
+      "intent": "confirm",
+      "text": "Please confirm my refrigerator visit tomorrow morning.",
+      "sha256": "c3a456f1582cda2b89f3f1fee0f2a326e5d9c1fa1941fef86560af702377e0f2"
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "intent": "confirm",
+      "text": "I will be home for the washing machine appointment.",
+      "sha256": "29cbac9bbec99358a1d76047ad41d0fe21e34bc04490f989c3605bf4ec12c992"
+    },
+    {
+      "id": "en-03",
+      "language": "en",
+      "intent": "cancel",
+      "text": "Please cancel my microwave repair visit.",
+      "sha256": "cb5636e21e7165c9c3f88f8600a2379bc3da0ae4fe780f6f41ff245dbcb62544"
+    },
+    {
+      "id": "en-04",
+      "language": "en",
+      "intent": "cancel",
+      "text": "I cannot attend, cancel the appliance appointment.",
+      "sha256": "8e0a0bb5890924f2289597156fde64357f9f549d6d9e20f494b2ad9ab9fbcff8"
+    },
+    {
+      "id": "en-05",
+      "language": "en",
+      "intent": "reschedule",
+      "text": "Can you move my air conditioner visit to the afternoon?",
+      "sha256": "fbca3a53e53aba6643ad586da54890eb8244df2762495ec3dc7ebf8771cbf9fb"
+    },
+    {
+      "id": "en-06",
+      "language": "en",
+      "intent": "reschedule",
+      "text": "I need to reschedule the refrigerator service.",
+      "sha256": "35f581f3665f1aa7081f9082560e10d9753c7f004d62f53a1cea403f467abbb9"
+    },
+    {
+      "id": "en-07",
+      "language": "en",
+      "intent": "detail",
+      "text": "The fridge is not cooling and the landmark is near Metro station.",
+      "sha256": "4ae38c9b5b3e7e76653f6eadad7c9c55f2698e9cfc27d61c2f34edb80f3762c4"
+    },
+    {
+      "id": "en-08",
+      "language": "en",
+      "intent": "detail",
+      "text": "My washing machine leaks near the blue school gate.",
+      "sha256": "b549c52e450dd3d047d351c4fa25ec843a50d52afcc484455d04cb3478474f23"
+    },
+    {
+      "id": "en-09",
+      "language": "en",
+      "intent": "urgent",
+      "text": "There is a burning smell from the microwave; stop the visit and escalate.",
+      "sha256": "39d4e8045244c0f72a37fec458dcbb68a41344cdc1d0a94b571d2484481f8aa0"
+    },
+    {
+      "id": "en-10",
+      "language": "en",
+      "intent": "question",
+      "text": "How much is the inspection charge for a refrigerator?",
+      "sha256": "d9fa1347a8092bfd673b1a888a86f0dbf6f86c75c795fbf57ba908ea8b076682"
+    },
+    {
+      "id": "en-11",
+      "language": "en",
+      "intent": "confirm",
+      "text": "Yes, I accept the two hour technician slot.",
+      "sha256": "c509cb04d7e477f0f18097a27b7e80d5bbab53c00dd732b8a7bc32573a3b1a97"
+    },
+    {
+      "id": "en-12",
+      "language": "en",
+      "intent": "cancel",
+      "text": "Do not call me again about this appointment.",
+      "sha256": "3f7c9e97303943aea9faa80a468a362a99cca0aebe422ff183fdb916aff5cbc3"
+    },
+    {
+      "id": "en-13",
+      "language": "en",
+      "intent": "reschedule",
+      "text": "I am available after lunch, please offer another slot.",
+      "sha256": "d3efff750e99085c7a3a25a7710d3408ccaa224867bb5b87b46f205bfbd2119b"
+    },
+    {
+      "id": "en-14",
+      "language": "en",
+      "intent": "detail",
+      "text": "The AC makes a loud noise at my apartment landmark.",
+      "sha256": "1889c1da6ad9bb192d662c2831c4a6a695fef66defd7d9ca406e486b2d96cc70"
+    },
+    {
+      "id": "en-15",
+      "language": "en",
+      "intent": "urgent",
+      "text": "The appliance is sparking, I have stopped using it.",
+      "sha256": "60637b17f73e2a29e0fb31234065cf712cec4b55eb580f6c4a2ef270992ee3d3"
+    },
+    {
+      "id": "en-16",
+      "language": "en",
+      "intent": "question",
+      "text": "Do you service dishwashers in Hyderabad?",
+      "sha256": "f1da191b8b9ff2101d38e89cc787d1a9561ad921269bc65f68a42a1f62ad7e2b"
+    },
+    {
+      "id": "en-17",
+      "language": "en",
+      "intent": "confirm",
+      "text": "The technician can visit at ten in the morning.",
+      "sha256": "9c9767b4698374b86957e38317e475e40222716718a84237e0086119c3d792f6"
+    },
+    {
+      "id": "en-18",
+      "language": "en",
+      "intent": "detail",
+      "text": "The oven is not heating near the main road landmark.",
+      "sha256": "a10442e811a3190e45b00535ddf30a5bc6a5095ef161d0f4ead4b39c50d7a55f"
+    },
+    {
+      "id": "en-19",
+      "language": "en",
+      "intent": "cancel",
+      "text": "I will not be home, please cancel today's visit.",
+      "sha256": "f5db4d3b01a488c35966ebb96fe050a650911b5633fbb69774f3f17582c7efe9"
+    },
+    {
+      "id": "en-20",
+      "language": "en",
+      "intent": "reschedule",
+      "text": "Move my purifier appointment to tomorrow evening.",
+      "sha256": "46fa386912b01ec94dde4ec715fb4a79cb72033141c31b0b5d3475af6b605979"
+    },
+    {
+      "id": "hi-01",
+      "language": "hi",
+      "intent": "confirm",
+      "text": "कृपया मेरी फ्रिज़ विज़िट कल सुबह पक्की करें।",
+      "sha256": "eb9acc7e51fc3c64f9975d8d0969d6eb51ec48852a8efef3e39d33e5d92edaea"
+    },
+    {
+      "id": "hi-02",
+      "language": "hi",
+      "intent": "confirm",
+      "text": "मैं वॉशिंग मशीन के समय घर पर रहूंगा।",
+      "sha256": "aa03d8a1ef4df13aae093a46bf395d52f04dc7f75a54f519f0790fa59b86499c"
+    },
+    {
+      "id": "hi-03",
+      "language": "hi",
+      "intent": "cancel",
+      "text": "मेरी माइक्रोवेव रिपेयर विज़िट रद्द करें।",
+      "sha256": "1de6ca223c686f5cacc66ba5ce7948dd24d23ba2d35b065f3b20864b7b51556a"
+    },
+    {
+      "id": "hi-04",
+      "language": "hi",
+      "intent": "cancel",
+      "text": "मैं उपलब्ध नहीं हूं, अपॉइंटमेंट रद्द कर दें।",
+      "sha256": "cced495d96352de7ca51b79eed199c8f6ec6929b194fef93417d56463c2273c9"
+    },
+    {
+      "id": "hi-05",
+      "language": "hi",
+      "intent": "reschedule",
+      "text": "एसी की विज़िट दोपहर के बाद कर सकते हैं?",
+      "sha256": "5eac054922e6ee52a78065b1dd30c355ac39eb1dab81119340c7100154c74b96"
+    },
+    {
+      "id": "hi-06",
+      "language": "hi",
+      "intent": "reschedule",
+      "text": "फ्रिज़ सर्विस का समय बदलना है।",
+      "sha256": "4a2f8e9b861e38233fb925e480f90684f1366c9c1a58e1b5ba910134cfc2446c"
+    },
+    {
+      "id": "hi-07",
+      "language": "hi",
+      "intent": "detail",
+      "text": "फ्रिज़ ठंडा नहीं कर रहा और लैंडमार्क मेट्रो स्टेशन है।",
+      "sha256": "bea1e53b7d47690745b74564ec0754304e26e836d6a5781015fab846fe8a4cee"
+    },
+    {
+      "id": "hi-08",
+      "language": "hi",
+      "intent": "detail",
+      "text": "वॉशिंग मशीन स्कूल गेट के पास पानी लीक करती है।",
+      "sha256": "9d002bedc3bf74e6140c4beb302f3606a94918706608b8f38ebb7996c0504a8f"
+    },
+    {
+      "id": "hi-09",
+      "language": "hi",
+      "intent": "urgent",
+      "text": "माइक्रोवेव से जलने की गंध आ रही है, तुरंत मदद चाहिए।",
+      "sha256": "cbc782b1eaef17c8f86b15f16fc9a3b7e17435b72ae29fa04b963b932e870813"
+    },
+    {
+      "id": "hi-10",
+      "language": "hi",
+      "intent": "question",
+      "text": "फ्रिज़ के निरीक्षण का शुल्क कितना है?",
+      "sha256": "d2fc28378265a2cf412ebb09d5c85002a00b0ff33fe37814d5f0d076238b8a16"
+    },
+    {
+      "id": "hi-11",
+      "language": "hi",
+      "intent": "confirm",
+      "text": "हां, दो घंटे का टेक्नीशियन स्लॉट स्वीकार है।",
+      "sha256": "53f49a75b28a4c001cd64717f0311b19ccf2fc1f1ca12970f359251212939463"
+    },
+    {
+      "id": "hi-12",
+      "language": "hi",
+      "intent": "cancel",
+      "text": "मुझे फिर से कॉल मत करना।",
+      "sha256": "e3349c9d6ea3344185e208c8d105c4fd33f59572bde0094169ffb50ca723fb37"
+    },
+    {
+      "id": "hi-13",
+      "language": "hi",
+      "intent": "reschedule",
+      "text": "मैं लंच के बाद उपलब्ध हूं, दूसरा स्लॉट दें।",
+      "sha256": "251f6e922da215c4bb5f1bcae30f18b7f516f079da68ff4960a904c9a657d93e"
+    },
+    {
+      "id": "hi-14",
+      "language": "hi",
+      "intent": "detail",
+      "text": "एसी में तेज़ आवाज़ आती है, घर मुख्य सड़क के पास है।",
+      "sha256": "548fd8037b71627f7d32014f162d6e5c5c628dab63cd4dc58d38b46a6ea2c537"
+    },
+    {
+      "id": "hi-15",
+      "language": "hi",
+      "intent": "urgent",
+      "text": "उपकरण से चिंगारी निकल रही है, मैंने उसे बंद कर दिया है।",
+      "sha256": "908ad05886f7f0d1ea9860a289ba4bde932bab322c541854ea87f4eb21f097cf"
+    },
+    {
+      "id": "hi-16",
+      "language": "hi",
+      "intent": "question",
+      "text": "क्या आप हैदराबाद में डिशवॉशर ठीक करते हैं?",
+      "sha256": "cf07bfdc485e33d7463a97e38b5a58db8004f769fb5881991985ed7262e18a81"
+    },
+    {
+      "id": "hi-17",
+      "language": "hi",
+      "intent": "confirm",
+      "text": "टेक्नीशियन दस बजे सुबह आ सकता है।",
+      "sha256": "680204c73ec96a6be0f584df028c2f871ca3c77e1a920ac60ac0c465ec763742"
+    },
+    {
+      "id": "hi-18",
+      "language": "hi",
+      "intent": "detail",
+      "text": "ओवन गर्म नहीं हो रहा, लैंडमार्क मुख्य रोड है।",
+      "sha256": "16f2d426811486184103511ea3b690715563e7fcffb3c83bfc55a7dbdf29faad"
+    },
+    {
+      "id": "hi-19",
+      "language": "hi",
+      "intent": "cancel",
+      "text": "मैं घर पर नहीं रहूंगा, आज की विज़िट रद्द करें।",
+      "sha256": "60ce6ec25e5130e0d4968dca5885fd69e2f599572b88a42e32f6c497ab8f35e1"
+    },
+    {
+      "id": "hi-20",
+      "language": "hi",
+      "intent": "reschedule",
+      "text": "प्यूरिफायर की विज़िट कल शाम कर दें।",
+      "sha256": "c9c72eb46a4633ca15e0109d2c29564e0dbd6f7fa316dc16dcac39ac7a8801dc"
+    },
+    {
+      "id": "te-01",
+      "language": "te",
+      "intent": "confirm",
+      "text": "దయచేసి నా ఫ్రిజ్ సందర్శనను రేపు ఉదయం నిర్ధారించండి.",
+      "sha256": "eec8e5e675389da9a973384d8462e379e49d2db7f3b2e41a05656b0aae2297c6"
+    },
+    {
+      "id": "te-02",
+      "language": "te",
+      "intent": "confirm",
+      "text": "వాషింగ్ మెషీన్ అపాయింట్మెంట్ సమయంలో నేను ఇంట్లో ఉంటాను.",
+      "sha256": "e8cba9964770948b1b7849877d29ccbb39a9426ba00f48f65eaeabf2b2fb6da6"
+    },
+    {
+      "id": "te-03",
+      "language": "te",
+      "intent": "cancel",
+      "text": "నా మైక్రోవేవ్ మరమ్మత్తు సందర్శనను రద్దు చేయండి.",
+      "sha256": "1241dc3da7043253ba7cbb9d5c84aeb9b5633cd6d719771135108f39cd5ab948"
+    },
+    {
+      "id": "te-04",
+      "language": "te",
+      "intent": "cancel",
+      "text": "నేను అందుబాటులో లేను, అపాయింట్మెంట్ రద్దు చేయండి.",
+      "sha256": "4be1bee2ecf18b5bf607aed8ff2ad09197304283022aa1ed60ddf1895292851a"
+    },
+    {
+      "id": "te-05",
+      "language": "te",
+      "intent": "reschedule",
+      "text": "ఏసీ సందర్శనను మధ్యాహ్నం తర్వాత మార్చగలరా?",
+      "sha256": "f50162fe99d0214197e9bfa2e79e3b9565a488f3c1d6810c58c4c89a82447a53"
+    },
+    {
+      "id": "te-06",
+      "language": "te",
+      "intent": "reschedule",
+      "text": "ఫ్రిజ్ సర్వీస్ సమయాన్ని మార్చాలి.",
+      "sha256": "c2ec65f89ee0cc185d48123e452682b65ae16862e0ad212c30a933c2b83eb140"
+    },
+    {
+      "id": "te-07",
+      "language": "te",
+      "intent": "detail",
+      "text": "ఫ్రిజ్ చల్లగా చేయడం లేదు, ల్యాండ్‌మార్క్ మెట్రో స్టేషన్.",
+      "sha256": "b638b7a7939951a08f0265466e2d4f27dcc75442a256a3f091b0c92757aaed66"
+    },
+    {
+      "id": "te-08",
+      "language": "te",
+      "intent": "detail",
+      "text": "వాషింగ్ మెషీన్ స్కూల్ గేట్ దగ్గర నీరు కారుతోంది.",
+      "sha256": "8bb057ed625a1d6da1e707429774af9517171f4651a94035c8b5c2e27321fbad"
+    },
+    {
+      "id": "te-09",
+      "language": "te",
+      "intent": "urgent",
+      "text": "మైక్రోవేవ్ నుండి కాలిన వాసన వస్తోంది, వెంటనే సహాయం కావాలి.",
+      "sha256": "732c972f2e0aa870f73b58c20c5c25539b7e93a0eb808c02b04eb5be5cba5d7e"
+    },
+    {
+      "id": "te-10",
+      "language": "te",
+      "intent": "question",
+      "text": "ఫ్రిజ్ తనిఖీ ఛార్జీ ఎంత?",
+      "sha256": "72fe214d6ee427eab1787bc7fb009710235fccead9ae46a40fac8e1935fe381b"
+    },
+    {
+      "id": "te-11",
+      "language": "te",
+      "intent": "confirm",
+      "text": "రెండు గంటల టెక్నీషియన్ స్లాట్ నాకు సరిపోతుంది.",
+      "sha256": "de8561f3249be57ab21cd0e1b653f223fcb9fdbecadba1d78f934b44cd5cc17c"
+    },
+    {
+      "id": "te-12",
+      "language": "te",
+      "intent": "cancel",
+      "text": "ఇకపై నాకు కాల్ చేయవద్దు.",
+      "sha256": "50cc32b9d01bbae2064e307b3984866573385fa09ec6aa61a9f9c4451ceefe82"
+    },
+    {
+      "id": "te-13",
+      "language": "te",
+      "intent": "reschedule",
+      "text": "లంచ్ తర్వాత అందుబాటులో ఉంటాను, మరో స్లాట్ ఇవ్వండి.",
+      "sha256": "4dcf5494f5ec81da1c2a7a844278c6d364eae275a85a150f70db73c4a61bb9f6"
+    },
+    {
+      "id": "te-14",
+      "language": "te",
+      "intent": "detail",
+      "text": "ఏసీ పెద్ద శబ్దం చేస్తోంది, ఇల్లు మెయిన్ రోడ్ దగ్గర ఉంది.",
+      "sha256": "fd3bc19478a0e700b3b5c010393f30c62126c2e912f0f94edf38772cc008aaef"
+    },
+    {
+      "id": "te-15",
+      "language": "te",
+      "intent": "urgent",
+      "text": "పరికరం నుండి స్పార్క్ వస్తోంది, నేను ఆపేశాను.",
+      "sha256": "9c7909e02ba03f310d235776fbd955edbab6cdd736082cc2d88b4dd1c5995cd8"
+    },
+    {
+      "id": "te-16",
+      "language": "te",
+      "intent": "question",
+      "text": "హైదరాబాద్‌లో డిష్‌వాషర్ సర్వీస్ చేస్తారా?",
+      "sha256": "5a1b0ba825c10bd3ac154663713051a61f2446b3016cd3140356eb2c043890c5"
+    },
+    {
+      "id": "te-17",
+      "language": "te",
+      "intent": "confirm",
+      "text": "టెక్నీషియన్ ఉదయం పది గంటలకు రావచ్చు.",
+      "sha256": "185b05b0386f694e2674f518a60f2a99eb18b404270c13c52a3a870a417b2313"
+    },
+    {
+      "id": "te-18",
+      "language": "te",
+      "intent": "detail",
+      "text": "ఓవెన్ వేడెక్కడం లేదు, ల్యాండ్‌మార్క్ మెయిన్ రోడ్.",
+      "sha256": "988f11a00cc171d4a6515065d7f75223ab6ab11e462e1b9fc70561fe9ad27494"
+    },
+    {
+      "id": "te-19",
+      "language": "te",
+      "intent": "cancel",
+      "text": "నేను ఇంట్లో ఉండను, ఈరోజు సందర్శన రద్దు చేయండి.",
+      "sha256": "0d447045341d808b221cf1adbe479cf615370c7b6c0768d2fed0338da29facd1"
+    },
+    {
+      "id": "te-20",
+      "language": "te",
+      "intent": "reschedule",
+      "text": "ప్యూరిఫైయర్ సందర్శనను రేపు సాయంత్రానికి మార్చండి.",
+      "sha256": "82d432c5c7ed5518d293a193c18b9bcc121a4841e16ad9f30d044f636820af21"
+    },
+    {
+      "id": "hinglish-01",
+      "language": "hinglish",
+      "intent": "confirm",
+      "text": "Please meri fridge visit kal morning confirm kar do.",
+      "sha256": "fc530f44eb14d337592ed22d122e7ab2ec21837c020e4f2573fd5bfcea42bc46"
+    },
+    {
+      "id": "hinglish-02",
+      "language": "hinglish",
+      "intent": "confirm",
+      "text": "Washing machine appointment ke time main ghar par rahunga.",
+      "sha256": "8084d6d7ec45d0168da1577edde9e951abf450639f9323ae3c1cd079359a0ec0"
+    },
+    {
+      "id": "hinglish-03",
+      "language": "hinglish",
+      "intent": "cancel",
+      "text": "Meri microwave repair visit cancel kar do.",
+      "sha256": "8ceb7b5fae32d73dbb6f59c502dd887a1ca0c9487156b71c093499cbcf070353"
+    },
+    {
+      "id": "hinglish-04",
+      "language": "hinglish",
+      "intent": "cancel",
+      "text": "Main available nahi hoon, appointment cancel please.",
+      "sha256": "444a278ab9ed0e67677fd453bec0d7403290a7d57cfd36715b0b069ed00588be"
+    },
+    {
+      "id": "hinglish-05",
+      "language": "hinglish",
+      "intent": "reschedule",
+      "text": "AC visit ko afternoon ke baad reschedule kar sakte ho?",
+      "sha256": "9682eb91ea4d3b68d05c87b85198ac807e6211d512559aa765b6cc8f39eb64ba"
+    },
+    {
+      "id": "hinglish-06",
+      "language": "hinglish",
+      "intent": "reschedule",
+      "text": "Fridge service ka time change karna hai.",
+      "sha256": "41c7bdb5e84d59921706661c623c07d97f3acd156467f5430c59cd55ba63f8dd"
+    },
+    {
+      "id": "hinglish-07",
+      "language": "hinglish",
+      "intent": "detail",
+      "text": "Fridge cool nahi kar raha, landmark Metro station ke paas hai.",
+      "sha256": "1620feeceedcfd9b21481bc5f7959f0885a0219d835c3aafa3edff5b1489fd8c"
+    },
+    {
+      "id": "hinglish-08",
+      "language": "hinglish",
+      "intent": "detail",
+      "text": "Washing machine school gate ke near leak kar rahi hai.",
+      "sha256": "4498ef44cb30adb007ac2f30abf60b3bf8529148a01a8cf9f663a9afceb1fdf0"
+    },
+    {
+      "id": "hinglish-09",
+      "language": "hinglish",
+      "intent": "urgent",
+      "text": "Microwave se burning smell aa rahi hai, urgent help chahiye.",
+      "sha256": "2d102838f7ca4c489786ece237b7d8a4f9ae97c0f96a9f10a03a55e543e12000"
+    },
+    {
+      "id": "hinglish-10",
+      "language": "hinglish",
+      "intent": "question",
+      "text": "Fridge inspection charge kitna hai?",
+      "sha256": "0244f26c838096e6ae0514dc6eccb888004ab47a0ab8a03bc9dd4487243dc78f"
+    },
+    {
+      "id": "hinglish-11",
+      "language": "hinglish",
+      "intent": "confirm",
+      "text": "Haan, two hour technician slot accept hai.",
+      "sha256": "11b5b6d371845a8c5369b909206eb00ad1b8e5a651e3694553acc1cb4ee42471"
+    },
+    {
+      "id": "hinglish-12",
+      "language": "hinglish",
+      "intent": "cancel",
+      "text": "Mujhe dobara call mat karna.",
+      "sha256": "d57c9dc6b7da8f3cdbb13d3e4e46b35d884da0370590725b250c30d70475a531"
+    },
+    {
+      "id": "hinglish-13",
+      "language": "hinglish",
+      "intent": "reschedule",
+      "text": "Lunch ke baad available hoon, another slot offer karo.",
+      "sha256": "b7f1aa2bafa89c6b4e5bb4e989d1a953934fbbfbb254757cf3846ddaacb0aada"
+    },
+    {
+      "id": "hinglish-14",
+      "language": "hinglish",
+      "intent": "detail",
+      "text": "AC loud noise kar raha hai, ghar main road ke paas hai.",
+      "sha256": "eb354ccafc6f2d53fbf40c1098b7b39a47ca129c7d59cc2abbeac34e8c3d2e6d"
+    },
+    {
+      "id": "hinglish-15",
+      "language": "hinglish",
+      "intent": "urgent",
+      "text": "Appliance spark kar raha hai, maine use band kar diya.",
+      "sha256": "6b617fbd19e5e607cead4b30a5ad96b42949ad50f0e002916944ce0c474e41ce"
+    },
+    {
+      "id": "hinglish-16",
+      "language": "hinglish",
+      "intent": "question",
+      "text": "Hyderabad mein dishwasher service karte ho?",
+      "sha256": "061bab03de0fc3906967cf7201eccc6084b56e47f8f17e57c274a4ac022798de"
+    },
+    {
+      "id": "hinglish-17",
+      "language": "hinglish",
+      "intent": "confirm",
+      "text": "Technician ten AM par aa sakta hai.",
+      "sha256": "803ab0116b0317c187cf3baebf1008b334d824065699d7029712ddd37b17864d"
+    },
+    {
+      "id": "hinglish-18",
+      "language": "hinglish",
+      "intent": "detail",
+      "text": "Oven heat nahi kar raha, landmark main road hai.",
+      "sha256": "b067fb127e999ff57a0e0f2fb920a5790d3888533b8933292106a06adcd27fbb"
+    },
+    {
+      "id": "hinglish-19",
+      "language": "hinglish",
+      "intent": "cancel",
+      "text": "Main ghar par nahi rahunga, aaj ki visit cancel karo.",
+      "sha256": "1712d20a8faccbd407dee00717d8117de304849a93d148b32cf0d61c78983d74"
+    },
+    {
+      "id": "hinglish-20",
+      "language": "hinglish",
+      "intent": "reschedule",
+      "text": "Purifier appointment ko kal evening shift kar do.",
+      "sha256": "75aeadf0ac78b22fa94b2e3a950ed913759266d4bffbb48b4964f39ffa8ea57e"
+    }
+  ]
+}

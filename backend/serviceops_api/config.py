@@ -45,10 +45,12 @@ class Settings(BaseSettings):
     retrieval_chunk_size: int = Field(default=700, ge=100, le=4000)
     retrieval_chunk_overlap: int = Field(default=100, ge=0, le=1000)
     voice_stt_mode: Literal["deterministic", "local_whisper"] = "deterministic"
-    voice_whisper_model: str = "tiny"
+    voice_whisper_model: str = "base"
     voice_max_audio_bytes: int = Field(default=10_000_000, ge=100_000, le=50_000_000)
     voice_max_duration_seconds: int = Field(default=120, ge=5, le=600)
     voice_session_max_seconds: int = Field(default=900, ge=30, le=3600)
+    voice_stream_buffer_bytes: int = Field(default=2_000_000, ge=64_000, le=20_000_000)
+    voice_vad_rms_threshold: float = Field(default=0.008, ge=0.0, le=1.0)
     voice_allowed_audio_types: Annotated[list[str], NoDecode] = [
         "audio/wav",
         "audio/x-wav",
