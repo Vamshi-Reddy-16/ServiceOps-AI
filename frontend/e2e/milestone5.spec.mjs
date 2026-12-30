@@ -26,9 +26,13 @@ test('desktop dashboard renders live data and runs an interaction', async ({ pag
 })
 
 test('mobile dashboard remains usable', async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true })
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:5173',
+  })
   const page = await context.newPage()
-  await page.goto('http://127.0.0.1:5173/')
+  await page.goto('/')
   await expect(page.getByRole('heading', { name: 'ServiceOps command center' })).toBeVisible()
   await expect(page.getByLabel('Service date')).toBeVisible()
   await expect(page.getByText('Technician schedule')).toBeVisible()

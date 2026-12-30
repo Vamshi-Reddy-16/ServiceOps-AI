@@ -127,6 +127,16 @@ The second command requires `requirements-retrieval.lock` and downloads the
 MIT-licensed E5-small and Apache-2.0 multilingual mMARCO weights. It fails if
 weights cannot load; it does not fall back to the hash proxy.
 
+Milestone 7C uses the family-disjoint 304-query fixture and 24-document corpus:
+
+```bash
+HF_HUB_DISABLE_XET=1 python scripts/generate_retrieval_7c_fixture.py
+HF_HUB_DISABLE_XET=1 python scripts/evaluate_retrieval_7c.py
+```
+
+See [docs/retrieval-7c-evaluation.md](docs/retrieval-7c-evaluation.md) and
+[docs/evidence/retrieval-benchmark-7c.json](docs/evidence/retrieval-benchmark-7c.json).
+
 PostgreSQL is used for customers, technicians, canonical time slots, visits, call-response history and final allocations because these records require foreign keys, constraints and transactions. MongoDB is used for transcripts, extracted details, decision logs and human escalation records because these documents are append-oriented, schema-versioned conversation artifacts. PostgreSQL remains the authoritative scheduling source.
 
 ## Verification and limitations

@@ -93,7 +93,9 @@ def benchmark_report(
         import json
         from pathlib import Path
 
-        real_report = Path("docs/evidence/retrieval-benchmark-real.json")
+        real_report = Path("docs/evidence/retrieval-benchmark-7c.json")
+        if not real_report.exists():
+            real_report = Path("docs/evidence/retrieval-benchmark-real.json")
         report = (
             real_report if real_report.exists() else Path("docs/evidence/retrieval-benchmark.json")
         )

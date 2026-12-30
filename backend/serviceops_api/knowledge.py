@@ -3,7 +3,9 @@
 All content in this module is demonstration data, not Shramii pricing or policy.
 """
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 from langchain_core.documents import Document
 
@@ -72,6 +74,14 @@ SYNTHETIC_KNOWLEDGE = [
         "synthetic_faq_v1",
     ),
 ]
+
+_V2_CORPUS = Path(__file__).resolve().parents[2] / "data" / "retrieval_corpus_v2.json"
+if _V2_CORPUS.exists():
+    SYNTHETIC_KNOWLEDGE.extend(
+        KnowledgeEntry(item["id"], item["category"], item["content"], item["source"])
+        for item in json.loads(_V2_CORPUS.read_text())
+        if item["id"] not in {entry.entry_id for entry in SYNTHETIC_KNOWLEDGE}
+    )
 
 
 def knowledge_documents() -> list[Document]:

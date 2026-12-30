@@ -1,0 +1,1351 @@
+{
+  "dataset": {
+    "path": "data/retrieval_queries_v2.jsonl",
+    "sha256": "2c0bf0e46dc629be8581e2020c470007a40510dd065f0fcecb5ded888879f405",
+    "records": 304,
+    "dev": 160,
+    "test": 144,
+    "corpus_documents": 24,
+    "audit": {
+      "label_status": "synthetic-agent-generated; not human-reviewed or independently verified",
+      "exact_duplicate_rows": 0,
+      "cross_split_exact_duplicates": 0,
+      "cross_split_near_duplicates": 0,
+      "near_duplicate_examples": [],
+      "family_overlap_between_splits": [],
+      "dev_families": [
+        "adversarial",
+        "coverage",
+        "installation",
+        "microwave",
+        "payment",
+        "reschedule",
+        "unsupported-cost",
+        "warranty",
+        "washer",
+        "windows"
+      ],
+      "test_families": [
+        "ac",
+        "ambiguous",
+        "appliances",
+        "arrival",
+        "cancel",
+        "fridge",
+        "inspection",
+        "landmark",
+        "purifier"
+      ],
+      "invalid_relevance_ids": [],
+      "supported": 256,
+      "unsupported": 16,
+      "ambiguous": 16,
+      "adversarial": 16
+    }
+  },
+  "models": {
+    "embedding": {
+      "identifier": "intfloat/multilingual-e5-small",
+      "dimension": 384,
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    },
+    "reranker": {
+      "identifier": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+    }
+  },
+  "runtime": {
+    "hardware": "macOS-27.3-arm64-arm-64bit",
+    "torch": "2.16.0",
+    "embedding_load_seconds": 39.888,
+    "passage_indexing_ms": 151.615,
+    "query_embedding_ms": 180.567
+  },
+  "methods": {
+    "bm25": {
+      "precision_at_3": {
+        "mean": 0.2265625,
+        "lower_95": 0.19951204707656708,
+        "upper_95": 0.25361295292343294
+      },
+      "recall_at_3": {
+        "mean": 0.6796875,
+        "lower_95": 0.5985361412297012,
+        "upper_95": 0.7608388587702988
+      },
+      "mrr": {
+        "mean": 0.5768229166666666,
+        "lower_95": 0.499287628248796,
+        "upper_95": 0.6543582050845372
+      },
+      "ndcg_at_3": {
+        "mean": 0.6033266078962092,
+        "lower_95": 0.5265788896127888,
+        "upper_95": 0.6800743261796296
+      },
+      "abstention": {
+        "calibrated_on": "dev only",
+        "threshold": 14.39247598423481,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_acceptance_rate": 0.0,
+        "supported_query_coverage": 0.0
+      },
+      "failure_analysis": [
+        {
+          "query_id": "retrieval-7c-0018",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है for tomorrow",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-warranty",
+            "svc-privacy",
+            "svc-coverage"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0022",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है for a morning visit",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-warranty",
+            "svc-privacy",
+            "svc-fridge"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0026",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है for an existing visit",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "distractor-mobile",
+            "svc-warranty",
+            "svc-privacy"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0030",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है before I accept a slot",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-fridge",
+            "svc-landmark",
+            "svc-arrival"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0049",
+          "language": "en",
+          "query": "Which appliances can the technician service near a metro station",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-privacy",
+            "svc-warranty"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0050",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for tomorrow",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-warranty",
+            "svc-privacy",
+            "svc-inspection"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0051",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a residential address",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-warranty",
+            "svc-privacy"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0052",
+          "language": "te",
+          "query": "Does the service cover this appliance type before my work shift",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-arrival",
+            "svc-payment"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0053",
+          "language": "en",
+          "query": "Which appliances can the technician service while I am comparing options",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-payment",
+            "svc-privacy"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0054",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for a morning visit",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-fridge",
+            "svc-warranty",
+            "svc-privacy"
+          ]
+        }
+      ]
+    },
+    "hash_proxy": {
+      "precision_at_3": {
+        "mean": 0.17447916666666666,
+        "lower_95": 0.14552405091847748,
+        "upper_95": 0.20343428241485584
+      },
+      "recall_at_3": {
+        "mean": 0.5234375,
+        "lower_95": 0.4365721527554325,
+        "upper_95": 0.6103028472445675
+      },
+      "mrr": {
+        "mean": 0.390625,
+        "lower_95": 0.31695037967442174,
+        "upper_95": 0.46429962032557826
+      },
+      "ndcg_at_3": {
+        "mean": 0.42484730139509425,
+        "lower_95": 0.34968737349112283,
+        "upper_95": 0.5000072292990656
+      },
+      "abstention": {
+        "calibrated_on": "dev only",
+        "threshold": 0.5095246653650681,
+        "precision": 1.0,
+        "recall": 0.015625,
+        "f1": 0.03076923076923077,
+        "false_acceptance_rate": 0.0,
+        "supported_query_coverage": 0.015625
+      },
+      "failure_analysis": [
+        {
+          "query_id": "retrieval-7c-0018",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है for tomorrow",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-privacy",
+            "svc-dishwasher",
+            "distractor-television"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0022",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है for a morning visit",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-privacy",
+            "svc-fridge",
+            "distractor-mobile"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0026",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है for an existing visit",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-privacy",
+            "svc-dishwasher",
+            "svc-oven"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0027",
+          "language": "hinglish",
+          "query": "inspection charge entha in a two-hour window",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-fridge",
+            "svc-arrival",
+            "svc-landmark"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0030",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है before I accept a slot",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-dishwasher",
+            "svc-fridge"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0032",
+          "language": "te",
+          "query": "How much is the visit inspection before diagnosis with the relevant source policy",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-arrival",
+            "svc-payment"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0049",
+          "language": "en",
+          "query": "Which appliances can the technician service near a metro station",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-warranty",
+            "svc-payment"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0050",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for tomorrow",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-privacy",
+            "distractor-television",
+            "svc-fridge"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0051",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a residential address",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-privacy",
+            "svc-warranty",
+            "svc-fridge"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0052",
+          "language": "te",
+          "query": "Does the service cover this appliance type before my work shift",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-payment",
+            "svc-purifier",
+            "distractor-cleaning"
+          ]
+        }
+      ]
+    },
+    "transformer_dense": {
+      "precision_at_3": {
+        "mean": 0.3020833333333333,
+        "lower_95": 0.2851850493579607,
+        "upper_95": 0.31898161730870594
+      },
+      "recall_at_3": {
+        "mean": 0.90625,
+        "lower_95": 0.8555551480738821,
+        "upper_95": 0.9569448519261179
+      },
+      "mrr": {
+        "mean": 0.81640625,
+        "lower_95": 0.7586774048840663,
+        "upper_95": 0.8741350951159337
+      },
+      "ndcg_at_3": {
+        "mean": 0.8395620804966551,
+        "lower_95": 0.7857611910511854,
+        "upper_95": 0.8933629699421249
+      },
+      "abstention": {
+        "calibrated_on": "dev only",
+        "threshold": 0.7950918674468994,
+        "precision": 0.8865248226950354,
+        "recall": 0.9765625,
+        "f1": 0.929368029739777,
+        "false_acceptance_rate": 1.0,
+        "supported_query_coverage": 0.9765625
+      },
+      "failure_analysis": [
+        {
+          "query_id": "retrieval-7c-0051",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a residential address",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-dishwasher",
+            "svc-installation"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0052",
+          "language": "te",
+          "query": "Does the service cover this appliance type before my work shift",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-microwave",
+            "svc-dishwasher"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0054",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for a morning visit",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "distractor-plumbing",
+            "distractor-television"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0055",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a Hyderabad customer",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-coverage",
+            "svc-installation"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0056",
+          "language": "te",
+          "query": "Does the service cover this appliance type with a landmark included",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-dishwasher",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0058",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for an existing visit",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "distractor-plumbing",
+            "distractor-television"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0059",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru in a two-hour window",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-arrival",
+            "svc-windows",
+            "svc-dishwasher"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0060",
+          "language": "te",
+          "query": "Does the service cover this appliance type after checking technician availability",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-microwave",
+            "svc-washer"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0062",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं before I accept a slot",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "distractor-television",
+            "distractor-plumbing"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0063",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru in plain language",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "distractor-plumbing",
+            "svc-dishwasher",
+            "svc-installation"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "precision_at_3": {
+        "mean": 0.2630208333333333,
+        "lower_95": 0.23936895940119068,
+        "upper_95": 0.28667270726547595
+      },
+      "recall_at_3": {
+        "mean": 0.7890625,
+        "lower_95": 0.7181068782035721,
+        "upper_95": 0.8600181217964279
+      },
+      "mrr": {
+        "mean": 0.6901041666666666,
+        "lower_95": 0.6188485075625015,
+        "upper_95": 0.7613598257708317
+      },
+      "ndcg_at_3": {
+        "mean": 0.7157702739955403,
+        "lower_95": 0.6463654816653491,
+        "upper_95": 0.7851750663257314
+      },
+      "abstention": {
+        "calibrated_on": "dev only",
+        "threshold": 0.031099324975891997,
+        "precision": 0.9064748201438849,
+        "recall": 0.984375,
+        "f1": 0.9438202247191011,
+        "false_acceptance_rate": 0.8125,
+        "supported_query_coverage": 0.984375
+      },
+      "failure_analysis": [
+        {
+          "query_id": "retrieval-7c-0030",
+          "language": "hi",
+          "query": "निरीक्षण शुल्क कितना है before I accept a slot",
+          "expected": [
+            "svc-inspection"
+          ],
+          "top": [
+            "svc-reschedule",
+            "svc-cancel",
+            "svc-arrival"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0049",
+          "language": "en",
+          "query": "Which appliances can the technician service near a metro station",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-washer",
+            "svc-coverage"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0050",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for tomorrow",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "distractor-television",
+            "svc-installation",
+            "svc-inspection"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0051",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a residential address",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-installation",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0052",
+          "language": "te",
+          "query": "Does the service cover this appliance type before my work shift",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "distractor-plumbing",
+            "svc-arrival"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0053",
+          "language": "en",
+          "query": "Which appliances can the technician service while I am comparing options",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-washer",
+            "svc-payment",
+            "svc-installation"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0054",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for a morning visit",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "distractor-plumbing",
+            "distractor-television"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0055",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a Hyderabad customer",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-landmark",
+            "svc-coverage",
+            "svc-installation"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0056",
+          "language": "te",
+          "query": "Does the service cover this appliance type with a landmark included",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-landmark",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0057",
+          "language": "en",
+          "query": "Which appliances can the technician service without making a phone call",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-privacy",
+            "svc-microwave",
+            "svc-landmark"
+          ]
+        }
+      ]
+    },
+    "hybrid_rerank_full": {
+      "precision_at_3": {
+        "mean": 0.2630208333333333,
+        "lower_95": 0.23936895940119068,
+        "upper_95": 0.28667270726547595
+      },
+      "recall_at_3": {
+        "mean": 0.7890625,
+        "lower_95": 0.7181068782035721,
+        "upper_95": 0.8600181217964279
+      },
+      "mrr": {
+        "mean": 0.75,
+        "lower_95": 0.6781694405904293,
+        "upper_95": 0.8218305594095707
+      },
+      "ndcg_at_3": {
+        "mean": 0.7600435821986621,
+        "lower_95": 0.6892672571237882,
+        "upper_95": 0.8308199072735359
+      },
+      "abstention": {
+        "calibrated_on": "dev only",
+        "threshold": -7.832456111907959,
+        "precision": 0.9057971014492754,
+        "recall": 0.9765625,
+        "f1": 0.9398496240601504,
+        "false_acceptance_rate": 0.8125,
+        "supported_query_coverage": 0.9765625
+      },
+      "failure_analysis": [
+        {
+          "query_id": "retrieval-7c-0050",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for tomorrow",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-fridge",
+            "svc-oven",
+            "svc-dishwasher"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0051",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a residential address",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-ac",
+            "svc-oven",
+            "svc-dishwasher"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0052",
+          "language": "te",
+          "query": "Does the service cover this appliance type before my work shift",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-dishwasher",
+            "svc-installation",
+            "svc-washer"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0054",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for a morning visit",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-oven",
+            "svc-dishwasher",
+            "svc-fridge"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0055",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a Hyderabad customer",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-coverage",
+            "svc-oven",
+            "svc-landmark"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0056",
+          "language": "te",
+          "query": "Does the service cover this appliance type with a landmark included",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-dishwasher",
+            "svc-oven"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0058",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for an existing visit",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "distractor-plumbing",
+            "svc-installation",
+            "svc-dishwasher"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0059",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru in a two-hour window",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-dishwasher",
+            "svc-arrival",
+            "svc-oven"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0060",
+          "language": "te",
+          "query": "Does the service cover this appliance type after checking technician availability",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-washer",
+            "svc-payment"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0062",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं before I accept a slot",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-reschedule",
+            "svc-oven"
+          ]
+        }
+      ]
+    },
+    "hybrid_rerank_optimized": {
+      "precision_at_3": {
+        "mean": 0.265625,
+        "lower_95": 0.24230063943848246,
+        "upper_95": 0.28894936056151754
+      },
+      "recall_at_3": {
+        "mean": 0.796875,
+        "lower_95": 0.7269019183154474,
+        "upper_95": 0.8668480816845526
+      },
+      "mrr": {
+        "mean": 0.7356770833333334,
+        "lower_95": 0.6649027466106373,
+        "upper_95": 0.8064514200560294
+      },
+      "ndcg_at_3": {
+        "mean": 0.7515788030971011,
+        "lower_95": 0.6821945946676152,
+        "upper_95": 0.820963011526587
+      },
+      "abstention": {
+        "calibrated_on": "dev only",
+        "threshold": -8.183865547180176,
+        "precision": 0.9,
+        "recall": 0.984375,
+        "f1": 0.9402985074626866,
+        "false_acceptance_rate": 0.875,
+        "supported_query_coverage": 0.984375
+      },
+      "failure_analysis": [
+        {
+          "query_id": "retrieval-7c-0049",
+          "language": "en",
+          "query": "Which appliances can the technician service near a metro station",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-coverage",
+            "svc-washer",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0051",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a residential address",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-oven",
+            "svc-dishwasher",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0052",
+          "language": "te",
+          "query": "Does the service cover this appliance type before my work shift",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-washer",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0053",
+          "language": "en",
+          "query": "Which appliances can the technician service while I am comparing options",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-washer",
+            "svc-microwave",
+            "svc-payment"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0054",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for a morning visit",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-fridge",
+            "distractor-plumbing",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0055",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru for a Hyderabad customer",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-coverage",
+            "svc-landmark",
+            "svc-dishwasher"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0056",
+          "language": "te",
+          "query": "Does the service cover this appliance type with a landmark included",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-installation",
+            "svc-washer",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0057",
+          "language": "en",
+          "query": "Which appliances can the technician service without making a phone call",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-washer",
+            "svc-arrival",
+            "svc-microwave"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0058",
+          "language": "hi",
+          "query": "कौन से appliances repair होते हैं for an existing visit",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "distractor-plumbing",
+            "svc-installation",
+            "svc-warranty"
+          ]
+        },
+        {
+          "query_id": "retrieval-7c-0059",
+          "language": "hinglish",
+          "query": "ఏ appliances service chestaru in a two-hour window",
+          "expected": [
+            "svc-appliances"
+          ],
+          "top": [
+            "svc-dishwasher",
+            "svc-arrival",
+            "svc-ac"
+          ]
+        }
+      ]
+    }
+  },
+  "per_language": {
+    "en": {
+      "bm25": {
+        "mrr": {
+          "mean": 0.71875,
+          "lower_95": 0.566715577168174,
+          "upper_95": 0.870784422831826
+        },
+        "recall_at_3": {
+          "mean": 0.75,
+          "lower_95": 0.5975681008746275,
+          "upper_95": 0.9024318991253725
+        }
+      },
+      "hash_proxy": {
+        "mrr": {
+          "mean": 0.5104166666666666,
+          "lower_95": 0.36749999999999994,
+          "upper_95": 0.6533333333333333
+        },
+        "recall_at_3": {
+          "mean": 0.6875,
+          "lower_95": 0.5243314002772473,
+          "upper_95": 0.8506685997227527
+        }
+      },
+      "transformer_dense": {
+        "mrr": {
+          "mean": 0.8854166666666666,
+          "lower_95": 0.7968769212732169,
+          "upper_95": 0.9739564120601164
+        },
+        "recall_at_3": {
+          "mean": 0.96875,
+          "lower_95": 0.9075,
+          "upper_95": 1.0
+        }
+      },
+      "hybrid": {
+        "mrr": {
+          "mean": 0.7239583333333334,
+          "lower_95": 0.5753793084122316,
+          "upper_95": 0.8725373582544351
+        },
+        "recall_at_3": {
+          "mean": 0.78125,
+          "lower_95": 0.6357227674858558,
+          "upper_95": 0.9267772325141442
+        }
+      },
+      "hybrid_rerank_full": {
+        "mrr": {
+          "mean": 0.9791666666666666,
+          "lower_95": 0.9383333333333332,
+          "upper_95": 1.0
+        },
+        "recall_at_3": {
+          "mean": 1.0,
+          "lower_95": 1.0,
+          "upper_95": 1.0
+        }
+      },
+      "hybrid_rerank_optimized": {
+        "mrr": {
+          "mean": 0.859375,
+          "lower_95": 0.7410202354046558,
+          "upper_95": 0.9777297645953442
+        },
+        "recall_at_3": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        }
+      }
+    },
+    "hi": {
+      "bm25": {
+        "mrr": {
+          "mean": 0.4166666666666667,
+          "lower_95": 0.2456125868910434,
+          "upper_95": 0.58772074644229
+        },
+        "recall_at_3": {
+          "mean": 0.4375,
+          "lower_95": 0.2628673209830269,
+          "upper_95": 0.6121326790169731
+        }
+      },
+      "hash_proxy": {
+        "mrr": {
+          "mean": 0.2604166666666667,
+          "lower_95": 0.12208983125120093,
+          "upper_95": 0.39874350208213244
+        },
+        "recall_at_3": {
+          "mean": 0.34375,
+          "lower_95": 0.17655193920903847,
+          "upper_95": 0.5109480607909616
+        }
+      },
+      "transformer_dense": {
+        "mrr": {
+          "mean": 0.8489583333333334,
+          "lower_95": 0.7340624558267372,
+          "upper_95": 0.9638542108399295
+        },
+        "recall_at_3": {
+          "mean": 0.90625,
+          "lower_95": 0.8036411376681709,
+          "upper_95": 1.0
+        }
+      },
+      "hybrid": {
+        "mrr": {
+          "mean": 0.609375,
+          "lower_95": 0.4462991360617901,
+          "upper_95": 0.7724508639382099
+        },
+        "recall_at_3": {
+          "mean": 0.65625,
+          "lower_95": 0.48905193920903844,
+          "upper_95": 0.8234480607909616
+        }
+      },
+      "hybrid_rerank_full": {
+        "mrr": {
+          "mean": 0.640625,
+          "lower_95": 0.47460728238984895,
+          "upper_95": 0.806642717610151
+        },
+        "recall_at_3": {
+          "mean": 0.65625,
+          "lower_95": 0.48905193920903844,
+          "upper_95": 0.8234480607909616
+        }
+      },
+      "hybrid_rerank_optimized": {
+        "mrr": {
+          "mean": 0.6354166666666666,
+          "lower_95": 0.47444670199906286,
+          "upper_95": 0.7963866313342705
+        },
+        "recall_at_3": {
+          "mean": 0.6875,
+          "lower_95": 0.5243314002772473,
+          "upper_95": 0.8506685997227527
+        }
+      }
+    },
+    "hinglish": {
+      "bm25": {
+        "mrr": {
+          "mean": 0.4322916666666667,
+          "lower_95": 0.2971734523369991,
+          "upper_95": 0.5674098809963343
+        },
+        "recall_at_3": {
+          "mean": 0.65625,
+          "lower_95": 0.48905193920903844,
+          "upper_95": 0.8234480607909616
+        }
+      },
+      "hash_proxy": {
+        "mrr": {
+          "mean": 0.2916666666666667,
+          "lower_95": 0.1494573958630058,
+          "upper_95": 0.4338759374703276
+        },
+        "recall_at_3": {
+          "mean": 0.40625,
+          "lower_95": 0.2333584679492986,
+          "upper_95": 0.5791415320507014
+        }
+      },
+      "transformer_dense": {
+        "mrr": {
+          "mean": 0.65625,
+          "lower_95": 0.5309822088913223,
+          "upper_95": 0.7815177911086777
+        },
+        "recall_at_3": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        }
+      },
+      "hybrid": {
+        "mrr": {
+          "mean": 0.5833333333333334,
+          "lower_95": 0.4614937155026857,
+          "upper_95": 0.705172951163981
+        },
+        "recall_at_3": {
+          "mean": 0.84375,
+          "lower_95": 0.7159319668561036,
+          "upper_95": 0.9715680331438964
+        }
+      },
+      "hybrid_rerank_full": {
+        "mrr": {
+          "mean": 0.5052083333333334,
+          "lower_95": 0.34895401887677086,
+          "upper_95": 0.6614626477898959
+        },
+        "recall_at_3": {
+          "mean": 0.625,
+          "lower_95": 0.45457595580813814,
+          "upper_95": 0.7954240441918619
+        }
+      },
+      "hybrid_rerank_optimized": {
+        "mrr": {
+          "mean": 0.5729166666666666,
+          "lower_95": 0.43227619061661826,
+          "upper_95": 0.713557142716715
+        },
+        "recall_at_3": {
+          "mean": 0.75,
+          "lower_95": 0.5975681008746275,
+          "upper_95": 0.9024318991253725
+        }
+      }
+    },
+    "te": {
+      "bm25": {
+        "mrr": {
+          "mean": 0.7395833333333334,
+          "lower_95": 0.611765300189437,
+          "upper_95": 0.8674013664772298
+        },
+        "recall_at_3": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        }
+      },
+      "hash_proxy": {
+        "mrr": {
+          "mean": 0.5,
+          "lower_95": 0.34970012054748395,
+          "upper_95": 0.6502998794525161
+        },
+        "recall_at_3": {
+          "mean": 0.65625,
+          "lower_95": 0.48905193920903844,
+          "upper_95": 0.8234480607909616
+        }
+      },
+      "transformer_dense": {
+        "mrr": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        },
+        "recall_at_3": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        }
+      },
+      "hybrid": {
+        "mrr": {
+          "mean": 0.84375,
+          "lower_95": 0.7237451697880725,
+          "upper_95": 0.9637548302119275
+        },
+        "recall_at_3": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        }
+      },
+      "hybrid_rerank_full": {
+        "mrr": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        },
+        "recall_at_3": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        }
+      },
+      "hybrid_rerank_optimized": {
+        "mrr": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        },
+        "recall_at_3": {
+          "mean": 0.875,
+          "lower_95": 0.7585782139886846,
+          "upper_95": 0.9914217860113154
+        }
+      }
+    }
+  },
+  "latency_optimization": {
+    "full_cross_encoder_ms": 10181.595,
+    "candidate_pruned_cross_encoder_ms": 2575.294,
+    "candidate_count_before": 24,
+    "candidate_count_after": 6,
+    "speedup": 3.954,
+    "quality_recommendation": "Use transformer_dense or candidate-pruned reranking by default; select based on calibrated false-acceptance and latency, not reranking assumption."
+  },
+  "label_note": "All labels are synthetic agent-generated fixtures; no independent human review was performed."
+}

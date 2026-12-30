@@ -82,3 +82,20 @@ def test_real_benchmark_is_explicitly_model_backed() -> None:
         == "dev only"
     )
     assert report["dataset"]["audit"]["label_status"].startswith("synthetic")
+
+
+def test_milestone7c_fixture_integrity_report() -> None:
+    rows = [
+        json.loads(line)
+        for line in Path("data/retrieval_queries_v2.jsonl").read_text().splitlines()
+        if line
+    ]
+    report = json.loads(Path("docs/evidence/retrieval-benchmark-7c.json").read_text())
+    assert len(rows) >= 250
+    assert report["dataset"]["records"] == len(rows)
+    assert report["dataset"]["audit"]["exact_duplicate_rows"] == 0
+    assert report["dataset"]["audit"]["family_overlap_between_splits"] == []
+    assert (
+        report["latency_optimization"]["candidate_count_after"]
+        < report["latency_optimization"]["candidate_count_before"]
+    )

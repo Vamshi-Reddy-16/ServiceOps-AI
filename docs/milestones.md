@@ -114,3 +114,13 @@
 - [x] Updated the dashboard benchmark view to label real model-weight results separately from the hash baseline.
 - [ ] Replacing the synthetic fixture with an independently verified, manually reviewed relevance set remains required before claiming production-quality evaluation.
 
+## Milestone 7C — final retrieval research milestone
+
+- [x] Replaced the duplicate-heavy fixture with 304 distinct synthetic multilingual queries and a 24-document appliance-service/distractor corpus.
+- [x] Enforced family-disjoint development/test splits with automated exact-duplicate, near-duplicate, label and split-integrity checks.
+- [x] Reran BM25, hash proxy, E5 dense, hybrid RRF, full cross-encoder and candidate-pruned cross-encoder comparisons using downloaded weights.
+- [x] Added per-language metrics, approximate 95% confidence intervals, held-out failure analysis and development-only abstention calibration.
+- [x] Reduced cross-encoder latency from approximately 10.2 seconds to 2.6 seconds through candidate pruning and batching.
+- [x] Updated dashboard and evidence artifacts with the real 7C report and explicit synthetic-label limitations.
+- [ ] Held-out false acceptance remains non-zero for some methods because unsupported semantic families are deliberately unseen during calibration; an independently reviewed dataset is still required for stronger rejection claims.
+

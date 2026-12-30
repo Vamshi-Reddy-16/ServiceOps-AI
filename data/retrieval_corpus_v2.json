@@ -1,0 +1,146 @@
+[
+  {
+    "id": "svc-coverage",
+    "category": "coverage",
+    "content": "Synthetic demonstration service is available across Hyderabad metropolitan area, subject to technician capacity.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-inspection",
+    "category": "pricing",
+    "content": "Synthetic demonstration inspection charge is INR 249. Final repair cost depends on diagnosis and replacement parts.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-windows",
+    "category": "timings",
+    "content": "Synthetic demonstration appointment windows are 09:00-11:00, 11:00-13:00, 13:00-15:00 and 15:00-17:00.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-appliances",
+    "category": "appliances",
+    "content": "Synthetic demonstration technicians support refrigerators, washing machines, air conditioners, microwaves, dishwashers, ovens and water purifiers.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-reschedule",
+    "category": "rescheduling",
+    "content": "Synthetic demonstration policy permits one reschedule when the customer explicitly accepts an available slot.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-cancel",
+    "category": "cancellation",
+    "content": "Synthetic demonstration cancellation releases the active slot; an eligible waiting-list customer may be promoted after explicit acceptance.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-payment",
+    "category": "payment",
+    "content": "Synthetic demonstration payment methods are UPI, card or cash after the technician records the service outcome.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-arrival",
+    "category": "arrival",
+    "content": "Synthetic demonstration technicians may call shortly before arrival and the booked window lasts two hours.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-warranty",
+    "category": "warranty",
+    "content": "Synthetic demonstration warranty is 30 days for a replaced part, subject to technician diagnosis and the written service outcome.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-fridge",
+    "category": "refrigerator",
+    "content": "Synthetic refrigerator troubleshooting covers inconsistent cooling, a warm freezer, frost buildup and a compressor that will not start; final repair cost requires inspection.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-washer",
+    "category": "washing machine",
+    "content": "Synthetic washing-machine service covers draining failures, water leaks, spin problems and unusual vibration; the technician diagnoses parts on site.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-ac",
+    "category": "air conditioner",
+    "content": "Synthetic air-conditioner service covers weak cooling, water dripping, unusual noise and filter-related airflow issues.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-microwave",
+    "category": "microwave",
+    "content": "Synthetic microwave service covers a unit that will not heat, turntable failure and control-panel faults; sparking or burning smell requires immediate safety escalation.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-dishwasher",
+    "category": "dishwasher",
+    "content": "Synthetic dishwasher service covers poor drainage, standing water, spray-arm faults and detergent residue.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-oven",
+    "category": "oven",
+    "content": "Synthetic oven service covers uneven heating, temperature control and ignition faults; gas smell is an urgent safety case.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-purifier",
+    "category": "water purifier",
+    "content": "Synthetic water-purifier service covers low flow, filter replacement and leakage around the inlet connection.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-installation",
+    "category": "installation",
+    "content": "Synthetic demonstration service supports appliance inspection and repair; new-appliance installation requires confirmation of service coverage and an available slot.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-landmark",
+    "category": "address",
+    "content": "Synthetic customer visits use a complete Hyderabad address and a nearby landmark so the technician can locate the property safely.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "svc-privacy",
+    "category": "privacy",
+    "content": "Synthetic demonstration records are used for appointment operations; customers can request a do-not-call preference through the service workflow.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "distractor-plumbing",
+    "category": "distractor",
+    "content": "Synthetic unrelated plumbing service offers pipe repair and drain cleaning; it is not an appliance appointment policy.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "distractor-television",
+    "category": "distractor",
+    "content": "Synthetic unrelated television repair notes discuss display panels and remote controls; they are not appliance scheduling rules.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "distractor-mobile",
+    "category": "distractor",
+    "content": "Synthetic unrelated mobile-phone insurance notes discuss cracked screens and device replacement; they are not service visit policies.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "distractor-cleaning",
+    "category": "distractor",
+    "content": "Synthetic unrelated house-cleaning notes discuss carpets and bathrooms; they are not appliance repair evidence.",
+    "source": "synthetic_serviceops_v2"
+  },
+  {
+    "id": "distractor-laptop",
+    "category": "distractor",
+    "content": "Synthetic unrelated laptop support notes discuss batteries and operating systems; they are not technician allocation evidence.",
+    "source": "synthetic_serviceops_v2"
+  }
+]
