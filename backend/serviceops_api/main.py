@@ -9,12 +9,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel
 from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, PlainTextResponse
 
 from serviceops_api.api import router
 from serviceops_api.auth_api import router as auth_router
 from serviceops_api.config import settings
+from serviceops_api.jobs_api import router as jobs_router
 from serviceops_api.retrieval_api import router as retrieval_router
+from serviceops_api.telemetry import increment, prometheus_text
 from serviceops_api.voice_api import router as voice_router
 
 
@@ -44,6 +46,7 @@ class SecurityMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
         request_id = request.headers.get("X-Request-ID") or f"req-{uuid4().hex}"
         request.state.request_id = request_id
+        increment("serviceops_http_requests_total", path=request.url.path, method=request.method)
         length = int(request.headers.get("content-length", "0") or 0)
         if length > 1_000_000:
             return JSONResponse(
@@ -114,6 +117,7 @@ app.include_router(router)
 app.include_router(auth_router)
 app.include_router(retrieval_router)
 app.include_router(voice_router)
+app.include_router(jobs_router)
 
 
 @app.get("/api/v1/health", response_model=HealthResponse, tags=["system"])
@@ -124,3 +128,8 @@ def health() -> HealthResponse:
         environment=settings.app_env,
         timestamp=datetime.now(UTC),
     )
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics() -> PlainTextResponse:
+    return PlainTextResponse(prometheus_text(), media_type="text/plain; version=0.0.4")

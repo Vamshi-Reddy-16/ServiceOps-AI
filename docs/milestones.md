@@ -144,3 +144,13 @@
 - [x] Added Scheduling Intelligence dashboard controls for objective weights, proposals, approval state, constraint violations and solve time.
 - [ ] Real operational travel data, technician skill certification data and real-world cancellation labels remain outside the assignment scope and are not claimed.
 
+## Milestone 10 — distributed agent execution and durable workflows
+
+- [x] Added PostgreSQL-backed background job ledger with Redis priority wake-up queues, leases, progress, deadlines, cancellation, retry and idempotency keys.
+- [x] Added worker entry point and Compose worker profile for optimization, indexing, transcription, evaluation and full-day simulation jobs.
+- [x] Added durable LangGraph workflow checkpoints and retryable PostgreSQL-to-MongoDB outbox events.
+- [x] Added bounded Gemini retries, exponential backoff, execution budget configuration and circuit-breaker failure state.
+- [x] Added Prometheus-compatible redacted counters, correlation IDs and an Agent Operations Center with SSE job progress.
+- [x] Verified real local Redis enqueue/worker execution, duplicate suppression, PostgreSQL checkpoints and MongoDB outbox synchronization.
+- [ ] Controlled worker-kill, Redis-outage and concurrent throughput experiments remain unmeasured; no recovery-time or throughput claims are made.
+

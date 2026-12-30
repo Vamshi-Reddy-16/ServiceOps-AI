@@ -184,3 +184,10 @@ generation never changes PostgreSQL allocations; only an authorized approval
 request can apply a plan. Predictive metrics are synthetic experiments, not real
 customer or appliance-service performance claims.
 
+Milestone 10 adds [durable distributed execution](docs/reliability.md):
+PostgreSQL-backed jobs, Redis priority wake-up queues, worker leases, idempotency,
+LangGraph checkpoints, a retryable MongoDB outbox, Gemini circuit breaking,
+Prometheus-compatible metrics and the Agent Operations Center. Redis is treated as
+at-least-once transport; PostgreSQL constraints and idempotency protect business
+effects. Reliability benchmark numbers are not claimed unless measured.
+

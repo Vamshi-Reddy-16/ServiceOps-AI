@@ -23,6 +23,7 @@ export type VoiceCapabilities = { stt_mode: string; whisper_available: boolean; 
 export type TranscriptionResult = { transcript: string; language: string; mode: string; model: string; latency_ms: number; warning?: string }
 export type VoiceBenchmark = { results: Record<string, { mean_wer: number; mean_cer: number; mean_latency_ms: number; real_time_factor: number }>; dataset: { name: string; samples_per_language: number; license: string } }
 export type OptimizationRun = { id: string; service_date: string; status: string; engine: string; objective_weights: Record<string, number>; proposal: { assignments: Array<{ visit_id: string; slot_id: string; reason: string }>; unassigned_visit_ids: string[] }; metrics: Record<string, number>; created_at: string }
+export type BackgroundJob = { id: string; job_type: string; status: string; priority: number; progress: number; result?: Record<string, unknown> | null; error?: string | null; correlation_id: string; attempts: number; worker_id?: string | null; created_at: string; finished_at?: string | null }
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -51,6 +52,12 @@ export const api = {
   optimizationRuns: (date?: string) => request<OptimizationRun[]>(`/optimization/runs${date ? `?service_date=${date}` : ''}`),
   createOptimization: (date: string, weights: Record<string, number>) => request<OptimizationRun>(`/optimization/proposals?service_date=${date}`, { method: 'POST', body: JSON.stringify(weights) }),
   approveOptimization: (id: string) => request<OptimizationRun>(`/optimization/runs/${id}/approve`, { method: 'POST' }),
+  jobs: (status?: string) => request<BackgroundJob[]>(`/jobs${status ? `?status=${status}` : ''}`),
+  createJob: (job_type: string, payload: Record<string, unknown>, idempotency_key: string, priority = 50) => request<BackgroundJob>('/jobs', { method: 'POST', body: JSON.stringify({ job_type, payload, idempotency_key, priority }) }),
+  cancelJob: (id: string) => request<BackgroundJob>(`/jobs/${id}/cancel`, { method: 'POST' }),
+  retryJob: (id: string) => request<BackgroundJob>(`/jobs/${id}/retry`, { method: 'POST' }),
+  jobMetrics: () => request<{ counts: Record<string, number>; redis_available?: boolean; worker_transport: string; delivery_semantics: string }>('/jobs/metrics'),
+  jobEvents: (id: string) => new EventSource(`${API_BASE}/jobs/${id}/events`, { withCredentials: true }),
   voiceCapabilities: () => request<VoiceCapabilities>('/voice/capabilities'),
   voiceBenchmark: () => request<VoiceBenchmark>('/voice/benchmark'),
   transcribe: async (file: File, language: string, fallbackText: string) => {

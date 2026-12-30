@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
-import { api, formatDate, formatTime, type AuthUser, type BenchmarkReport, type CallResponse, type Customer, type DecisionLog, type Escalation, type KnowledgeDocument, type OptimizationRun, type RetrievalResponse, type ScheduleAllocation, type Slot, type Technician, type UserSession, type Visit, type WaitingListEntry, type WorkflowState, type VoiceCapabilities, type TranscriptionResult, type VoiceBenchmark } from './api'
+import { api, formatDate, formatTime, type AuthUser, type BackgroundJob, type BenchmarkReport, type CallResponse, type Customer, type DecisionLog, type Escalation, type KnowledgeDocument, type OptimizationRun, type RetrievalResponse, type ScheduleAllocation, type Slot, type Technician, type UserSession, type Visit, type WaitingListEntry, type WorkflowState, type VoiceCapabilities, type TranscriptionResult, type VoiceBenchmark } from './api'
 
 function tomorrowServiceDate() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
@@ -70,9 +70,23 @@ function App() {
     <VoiceStudio workflow={workflow} onSend={send} />
     <KnowledgePanel user={user} />
     <SchedulingIntelligence date={date} onApplied={() => void load(date)} />
+    <AgentOperationsCenter />
     {user && <SecurityPanel user={user} onLogout={logout} />}
     <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-500 sm:flex-row"><span>ServiceOps-AI · Milestone 6 secure operations dashboard</span><span>Data shown is synthetic fixture data. AI mode is reported by each run.</span></footer>
   </div></main>
+}
+
+function AgentOperationsCenter() {
+  const [jobs, setJobs] = useState<BackgroundJob[]>([])
+  const [metrics, setMetrics] = useState<{ counts: Record<string, number>; worker_transport: string; delivery_semantics: string } | null>(null)
+  const [busy, setBusy] = useState('')
+  const [error, setError] = useState('')
+  const load = () => { api.jobs().then(setJobs).catch((cause) => setError(cause instanceof Error ? cause.message : 'Job ledger unavailable.')); api.jobMetrics().then(setMetrics).catch(() => setMetrics(null)) }
+  useEffect(() => { load(); const timer = window.setInterval(load, 3000); return () => window.clearInterval(timer) }, [])
+  useEffect(() => { const running = jobs.find((job) => job.status === 'running'); if (!running) return; const source = api.jobEvents(running.id); source.addEventListener('job', (event) => { const next = JSON.parse((event as MessageEvent).data) as BackgroundJob; setJobs((current) => current.map((job) => job.id === next.id ? next : job)) }); return () => source.close() }, [jobs])
+  const create = async (type: string) => { setBusy(type); setError(''); try { const payload = type === 'full_day_simulation' || type === 'optimization' ? { service_date: tomorrowServiceDate() } : { mode: 'deterministic' }; await api.createJob(type, payload, `dashboard-${type}-${Date.now()}`, 75); load() } catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to enqueue job.') } finally { setBusy('') } }
+  const mutate = async (job: BackgroundJob, action: 'cancel' | 'retry') => { setBusy(job.id); try { action === 'cancel' ? await api.cancelJob(job.id) : await api.retryJob(job.id); load() } catch (cause) { setError(cause instanceof Error ? cause.message : 'Job action failed.') } finally { setBusy('') } }
+  return <section className="mt-5 panel"><div className="panel-heading"><div><p className="eyebrow">AGENT OPERATIONS CENTER / DURABLE EXECUTION</p><h2 className="mt-1 text-lg font-semibold">Jobs, workers and checkpoints</h2></div><span className="mode-pill">Redis + PostgreSQL ledger</span></div><div className="flex flex-wrap gap-2"><button className="button-secondary" disabled={busy === 'full_day_simulation'} onClick={() => void create('full_day_simulation')}>Queue full-day simulation</button><button className="button-secondary" disabled={busy === 'ai_evaluation'} onClick={() => void create('ai_evaluation')}>Queue AI evaluation</button><button className="button-secondary" disabled={busy === 'optimization'} onClick={() => void create('optimization')}>Queue optimization</button></div>{error && <p className="mt-3 text-sm text-rose-300">{error}</p>}<div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,.8fr)]"><div>{jobs.length ? <div className="space-y-2">{jobs.slice(0, 8).map((job) => <div className="list-row" key={job.id}><div className="min-w-0 flex-1"><p className="truncate font-medium">{job.job_type} · {job.id}</p><p className="text-xs text-slate-500">{job.worker_id ?? 'waiting for worker'} · attempt {job.attempts} · {job.progress}% · {job.correlation_id}</p></div><div className="flex items-center gap-2"><span className={`status-tag ${job.status}`}>{job.status}</span>{job.status === 'running' && <button className="text-xs text-rose-300" disabled={busy === job.id} onClick={() => void mutate(job, 'cancel')}>Cancel</button>}{['failed', 'dead_letter'].includes(job.status) && <button className="text-xs text-cyan-300" disabled={busy === job.id} onClick={() => void mutate(job, 'retry')}>Retry</button>}</div></div>)}</div> : <EmptyState text="No background jobs have been submitted." />}</div><div className="source-card"><p className="section-label">Worker health</p><p className="mt-2 text-sm text-slate-300">{metrics?.worker_transport ?? 'Redis transport unavailable'}</p><p className="mt-1 text-xs text-slate-500">{metrics?.delivery_semantics ?? 'At-least-once transport with idempotent business effects.'}</p>{metrics && <div className="mt-3 space-y-1 text-xs text-slate-400">{Object.entries(metrics.counts).map(([status, count]) => <p key={status}>{status}: {count}</p>)}</div>}<p className="section-label mt-4">Reliability boundary</p><p className="text-xs text-slate-500">PostgreSQL owns job state, leases and idempotency. Redis interruption causes delayed pickup, not lost job state. Exactly-once delivery is not claimed.</p></div></div></section>
 }
 
 function SchedulingIntelligence({ date, onApplied }: { date: string; onApplied: () => void }) {

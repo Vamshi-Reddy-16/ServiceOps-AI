@@ -53,6 +53,8 @@ LangGraph will own stateful orchestration and conditional routing. LangChain wil
 
 PostgreSQL holds customers, technicians, canonical time slots, repair visits, waiting-list entries, call-response history and final schedule allocations. MongoDB holds call transcripts, extracted detail JSON, decision logs and human escalation records with `schema_version`, customer/visit/run IDs and timestamps. PostgreSQL is the scheduling authority.
 
+Milestone 10 adds PostgreSQL `background_jobs`, `workflow_checkpoints` and `outbox_events` as the durable execution ledger. Redis priority lists wake independent workers but are not authoritative. See [reliability.md](reliability.md) for lease, retry, checkpoint and outbox semantics.
+
 Allocation is transactional: the scheduling service locks the slot and visit rows, then the database partial unique indexes allow only one active allocation per slot and per visit. Released allocations remain as historical rows. Mongo failures raise an explicit `MongoPersistenceError`; they are observable and retryable without changing the PostgreSQL booking transaction.
 
 The deterministic detail adapter is explicitly development/test-only. It provides replaceable Pydantic extraction for English, Hindi and mixed-language fixtures. `ai.py` provides an optional LangChain Google GenAI structured-output adapter; deterministic mode remains the default, and bounded live provider results are documented in `docs/live-verification.md`. `knowledge.py` is a local retriever over synthetic sources and returns stable evidence IDs. LangSmith is configuration-driven and has genuine Milestone 3 traces documented.

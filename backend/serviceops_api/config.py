@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     ai_mode: Literal["deterministic", "gemini"] = "deterministic"
     gemini_timeout_seconds: float = Field(default=20.0, ge=1.0, le=120.0)
     gemini_max_retries: int = Field(default=2, ge=0, le=5)
+    ai_execution_budget_seconds: float = Field(default=30.0, ge=1.0, le=300.0)
+    gemini_circuit_failure_threshold: int = Field(default=3, ge=1, le=20)
+    gemini_circuit_recovery_seconds: int = Field(default=60, ge=5, le=3600)
     security_enforced: bool = False
     session_ttl_minutes: int = Field(default=60, ge=5, le=1440)
     csrf_cookie_name: str = "serviceops_csrf"
@@ -39,6 +42,8 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5174",
     ]
     redis_url: str | None = None
+    job_worker_concurrency: int = Field(default=2, ge=1, le=32)
+    job_lease_seconds: int = Field(default=120, ge=30, le=3600)
     retrieval_mode: Literal["deterministic", "sentence_transformer"] = "deterministic"
     embedding_model: str = "intfloat/multilingual-e5-small"
     retrieval_reranker: Literal["none", "cross_encoder"] = "none"

@@ -29,7 +29,6 @@ services:
 
   redis:
     image: redis:7-alpine
-    profiles: ["security"]
     ports:
       - "6379:6379"
     volumes:
@@ -39,6 +38,27 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/worker.Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://$${POSTGRES_USER:-serviceops}:$${POSTGRES_PASSWORD:-serviceops_dev_only}@postgres:5432/$${POSTGRES_DB:-serviceops}
+      MONGODB_URI: mongodb://mongodb:27017
+      MONGODB_DATABASE: serviceops
+      REDIS_URL: redis://redis:6379/0
+      APP_ENV: development
+      AI_MODE: deterministic
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["python", "-m", "serviceops_api.worker"]
+    profiles: ["workers"]
 
 volumes:
   postgres_data:

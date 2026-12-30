@@ -3,7 +3,10 @@
 The module is lazy and never makes a network call in deterministic mode.
 """
 
-from typing import Any
+from collections.abc import Callable
+from threading import Lock
+from time import monotonic, sleep
+from typing import Any, TypeVar
 
 from langchain_core.prompts import ChatPromptTemplate
 
@@ -23,6 +26,46 @@ DETAIL_PROMPT = ChatPromptTemplate.from_messages(
 
 class ModelProviderError(RuntimeError):
     """A configured model call failed or returned invalid structured output."""
+
+
+T = TypeVar("T")
+
+
+class GeminiCircuitBreaker:
+    def __init__(self) -> None:
+        self.failures = 0
+        self.opened_at = 0.0
+        self.lock = Lock()
+
+    def call(self, operation: Callable[[], T]) -> T:
+        with self.lock:
+            if (
+                self.opened_at
+                and monotonic() - self.opened_at < settings.gemini_circuit_recovery_seconds
+            ):
+                raise ModelProviderError("Gemini circuit breaker is open")
+        last_error: Exception | None = None
+        for attempt in range(settings.gemini_max_retries + 1):
+            try:
+                value = operation()
+                with self.lock:
+                    self.failures = 0
+                    self.opened_at = 0.0
+                return value
+            except Exception as exc:  # provider errors are redacted at the boundary
+                last_error = exc
+                if attempt < settings.gemini_max_retries:
+                    sleep(min(2**attempt, 4) * 0.25)
+        with self.lock:
+            self.failures += 1
+            if self.failures >= settings.gemini_circuit_failure_threshold:
+                self.opened_at = monotonic()
+        raise ModelProviderError(
+            f"Gemini provider operation failed: {type(last_error).__name__}"
+        ) from last_error
+
+
+gemini_circuit_breaker = GeminiCircuitBreaker()
 
 
 RAG_PROMPT = ChatPromptTemplate.from_messages(
@@ -56,7 +99,9 @@ def extract_with_gemini(*, message: str, language: str) -> tuple[DetailExtractio
             timeout=settings.gemini_timeout_seconds,
             max_retries=settings.gemini_max_retries,
         ).with_structured_output(DetailExtraction)
-        result = (DETAIL_PROMPT | model).invoke({"language": language, "message": message})
+        result = gemini_circuit_breaker.call(
+            lambda: (DETAIL_PROMPT | model).invoke({"language": language, "message": message})
+        )
         extraction = (
             result
             if isinstance(result, DetailExtraction)
@@ -86,8 +131,10 @@ def answer_with_gemini(
             max_retries=settings.gemini_max_retries,
         )
         content = "\n".join(f"[{item['entry_id']}] {item['content']}" for item in documents)
-        result = (RAG_PROMPT | model).invoke(
-            {"language": language, "question": question, "documents": content}
+        result = gemini_circuit_breaker.call(
+            lambda: (RAG_PROMPT | model).invoke(
+                {"language": language, "question": question, "documents": content}
+            )
         )
         answer = result.content if isinstance(result.content, str) else str(result.content)
         metadata: dict[str, Any] = {"mode": "gemini", "model": settings.gemini_model}

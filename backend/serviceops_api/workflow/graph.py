@@ -24,6 +24,7 @@ from serviceops_api.db.mongo import (
     save_workflow_state,
 )
 from serviceops_api.db.session import SessionLocal
+from serviceops_api.jobs import add_outbox_event, checkpoint_workflow
 from serviceops_api.knowledge import (
     LocalKnowledgeRetriever,
     is_question,
@@ -62,6 +63,19 @@ def _persist(state: GraphState) -> None:
     if isinstance(serializable.get("service_date"), date):
         serializable["service_date"] = serializable["service_date"].isoformat()
     save_workflow_state(serializable)
+    checkpoint_workflow(
+        state["run_id"],
+        len(state.get("execution_history", [])),
+        state.get("current_node", "unknown"),
+        serializable,
+        state.get("run_id"),
+    )
+    add_outbox_event(
+        event_key=f"workflow-{state['run_id']}-{len(state.get('execution_history', []))}",
+        event_type="workflow_checkpoint",
+        aggregate_id=state["run_id"],
+        payload=serializable,
+    )
 
 
 def _append_transcript(state: GraphState, speaker: str, text: str | None) -> list[dict[str, Any]]:
