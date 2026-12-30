@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | 10 scheduled customer visits for tomorrow | PostgreSQL seed/domain layer and dashboard | Verified for 31 Dec 2026 synthetic fixture |
 | 3 technicians and 4 waiting-list customers | PostgreSQL seed/domain layer and dashboard | Verified in API and Chromium screenshots |
+| Safe technician scheduling | Transactional allocation service, CP-SAT proposal engine and human approval route | Milestone 9 extension; synthetic fixture evidence only |
 | Calling agent states | `workflow/graph.py` calling node | Milestone 2 complete with text simulation |
 | Bilingual detail agent and JSON extraction | `workflow/detail.py` Pydantic adapter | Milestone 2 deterministic adapter complete |
 | Decision agent and human handoff | LangGraph decision/router nodes | Milestone 2 complete |

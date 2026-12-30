@@ -134,3 +134,13 @@
 - [x] Milestone 8B added licensed FLEURS provenance, real tiny/base/small benchmark tooling, local RMS VAD, binary chunk sequencing/backpressure and audio-fixture verification.
 - [ ] FLEURS is not appliance-domain or Hinglish speech; human-vs-synthesized appliance utterance accuracy, code-switching/noise evaluation and Gemini Live remain intentionally unverified.
 
+## Milestone 9 — intelligent technician scheduling and predictive ML
+
+- [x] Added forward PostgreSQL migration for technician skills, visit duration/priority/location metadata and approval-backed optimization runs.
+- [x] Added OR-Tools CP-SAT scheduling with hard slot/visit constraints, configurable objective weights and deterministic greedy fallback.
+- [x] Added proposal-only optimization API and authorized transactional approval using the existing allocation service.
+- [x] Added temporal synthetic cancellation/no-show and service-duration baseline experiments with Logistic Regression, Random Forest, Gradient Boosting and Ridge models.
+- [x] Added local MLflow tracking, dataset fingerprints and a reproducible 1,000-scenario benchmark artifact.
+- [x] Added Scheduling Intelligence dashboard controls for objective weights, proposals, approval state, constraint violations and solve time.
+- [ ] Real operational travel data, technician skill certification data and real-world cancellation labels remain outside the assignment scope and are not claimed.
+

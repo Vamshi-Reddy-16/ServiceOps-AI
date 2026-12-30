@@ -1,0 +1,9112 @@
+{
+  "dataset": {
+    "scenarios": 1000,
+    "sizes": [
+      10,
+      50,
+      100,
+      500
+    ],
+    "seed_policy": "330/330/330/10 deterministic seeds by size",
+    "sha256": "b0b44a158c1f10fe5d574fa2191e5a576e7a0d93e1b785e31b07d19bdd4b09d2",
+    "label_status": "synthetic_generated"
+  },
+  "summary": {
+    "10": {
+      "scenarios": 330,
+      "mean_completed": 10,
+      "mean_solve_time_ms": 1.0,
+      "max_violations": 0,
+      "ortools_runs": 1
+    },
+    "50": {
+      "scenarios": 330,
+      "mean_completed": 50,
+      "mean_solve_time_ms": 0.9,
+      "max_violations": 0,
+      "ortools_runs": 0
+    },
+    "100": {
+      "scenarios": 330,
+      "mean_completed": 100,
+      "mean_solve_time_ms": 2.99,
+      "max_violations": 0,
+      "ortools_runs": 0
+    },
+    "500": {
+      "scenarios": 10,
+      "mean_completed": 500,
+      "mean_solve_time_ms": 701.62,
+      "max_violations": 0,
+      "ortools_runs": 0
+    }
+  },
+  "rows": [
+    {
+      "size": 10,
+      "seed": 0,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 321.03,
+      "engine": "ortools_cp_sat",
+      "wall_ms": 321.05
+    },
+    {
+      "size": 10,
+      "seed": 1,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.05,
+      "engine": "greedy",
+      "wall_ms": 0.05
+    },
+    {
+      "size": 10,
+      "seed": 2,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 3,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 4,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 5,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 6,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 7,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 8,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 9,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 10,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 11,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 12,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 13,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 14,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 15,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 16,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 17,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 18,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 19,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 20,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 21,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 22,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 23,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 24,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 25,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 26,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 27,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 28,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 29,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 30,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 31,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 32,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 33,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 34,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 35,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 36,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 37,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 38,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 39,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 40,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 41,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 42,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 43,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 44,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 45,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 46,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 47,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 48,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 49,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 50,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 51,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 52,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 53,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 54,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 55,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 56,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 57,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 58,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 59,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 60,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 61,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 62,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 63,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 64,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 65,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 66,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 67,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 68,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 69,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 70,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 71,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 72,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 73,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 74,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 75,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 76,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 77,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 78,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 79,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 80,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 81,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 82,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 83,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 84,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 85,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 86,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 87,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 88,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 89,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 90,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 91,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 92,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 93,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 94,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 95,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 96,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 97,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 98,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 99,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 100,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 101,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 102,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 103,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 104,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 105,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 106,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 107,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 108,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 109,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 110,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 111,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 112,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 113,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 114,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 115,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 116,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 117,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 118,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 119,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 120,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 121,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 122,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 123,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 124,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 125,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 126,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 127,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 128,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 129,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 130,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 131,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 132,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 133,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 134,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 135,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 136,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 137,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 138,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 139,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 140,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 141,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 142,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 143,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 144,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 145,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 146,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 147,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 148,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 149,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 150,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 151,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 152,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 153,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 154,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 155,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 156,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 157,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 158,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 159,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 160,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 161,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 162,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 163,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 164,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 165,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 166,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 167,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 168,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 169,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 170,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 171,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 172,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 173,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 174,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 175,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 176,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 177,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 178,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 179,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 180,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 181,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 182,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 183,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 184,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 185,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 186,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 187,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 188,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 189,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 190,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 191,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 192,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 193,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 194,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 195,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 196,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 197,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 198,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 199,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 200,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 201,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 202,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 203,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 204,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 205,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 206,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 207,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 208,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 209,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 210,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 211,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 212,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 213,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 214,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 215,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 216,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 217,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 218,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 219,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 220,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 221,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 222,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 223,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 224,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 225,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 226,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 227,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 228,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 229,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 230,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 231,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 232,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 233,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 234,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 235,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 236,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 237,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 238,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 239,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 240,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 241,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 242,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 243,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 244,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 245,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 246,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 247,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 248,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 249,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 10,
+      "seed": 250,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 251,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 252,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 253,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 254,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 255,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 256,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 257,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 258,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 259,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 260,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 261,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 262,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 263,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 264,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 265,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 266,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 267,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 268,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 269,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 270,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 271,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 272,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 273,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 274,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 275,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 276,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 277,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 278,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 279,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 280,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 281,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 282,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 283,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 284,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 285,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 286,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 287,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 288,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 289,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 290,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 291,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 292,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 293,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 294,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 295,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 296,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 297,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 298,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 299,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 300,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 301,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 302,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 303,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 304,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 305,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 306,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 307,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 308,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 309,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 310,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 311,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 312,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 313,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 314,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 315,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 316,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 317,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 318,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 319,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 320,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 321,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 322,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 323,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 324,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 325,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 326,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 327,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 328,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.03,
+      "engine": "greedy",
+      "wall_ms": 0.03
+    },
+    {
+      "size": 10,
+      "seed": 329,
+      "completed": 10,
+      "violations": 0,
+      "solve_time_ms": 0.04,
+      "engine": "greedy",
+      "wall_ms": 0.04
+    },
+    {
+      "size": 50,
+      "seed": 0,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 68.68,
+      "engine": "greedy",
+      "wall_ms": 68.92
+    },
+    {
+      "size": 50,
+      "seed": 1,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 2,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 3,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 4,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 5,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 6,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 7,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 8,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 9,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 10,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 11,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 12,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.7,
+      "engine": "greedy",
+      "wall_ms": 0.7
+    },
+    {
+      "size": 50,
+      "seed": 13,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 14,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 15,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 16,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 17,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 18,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 19,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 20,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 21,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 22,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 23,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 24,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 25,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 26,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 27,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 28,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 29,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 30,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 31,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 32,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 33,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 34,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 35,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 36,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 37,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 38,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 39,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 40,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 41,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 42,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 43,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 44,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 45,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 46,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 47,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 48,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 49,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 50,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 51,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 52,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 53,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 54,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 55,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 56,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 57,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 58,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 59,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 60,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 61,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 62,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 63,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 64,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 65,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 66,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 1.14,
+      "engine": "greedy",
+      "wall_ms": 1.14
+    },
+    {
+      "size": 50,
+      "seed": 67,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 1.18,
+      "engine": "greedy",
+      "wall_ms": 1.18
+    },
+    {
+      "size": 50,
+      "seed": 68,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.76,
+      "engine": "greedy",
+      "wall_ms": 0.76
+    },
+    {
+      "size": 50,
+      "seed": 69,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 70,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 71,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 72,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 73,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 74,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 75,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 76,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 77,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 78,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 79,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 80,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 81,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 82,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 83,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 84,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 85,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 86,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 87,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 88,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 89,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 90,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 91,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 92,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 93,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 94,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 95,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 96,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 97,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 98,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 99,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 100,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 101,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 102,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 103,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 104,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 105,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 106,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 107,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 108,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 109,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 110,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 111,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 112,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 113,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 114,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.63,
+      "engine": "greedy",
+      "wall_ms": 0.63
+    },
+    {
+      "size": 50,
+      "seed": 115,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 116,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 117,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 118,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 119,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 120,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 121,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 122,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 123,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.7,
+      "engine": "greedy",
+      "wall_ms": 0.7
+    },
+    {
+      "size": 50,
+      "seed": 124,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 125,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 126,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 127,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 128,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 129,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 130,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 131,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 132,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 133,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 134,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 135,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 136,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 137,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 138,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 139,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 140,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 141,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 142,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 143,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 144,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 145,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 146,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 147,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 148,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 149,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 150,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 151,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 152,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 153,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 154,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 155,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 156,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 157,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 158,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 159,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 160,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 161,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 162,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 163,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 164,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 165,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 166,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 167,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 168,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 169,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 170,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 171,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 172,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 173,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 174,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 175,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 176,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 177,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 178,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 179,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 180,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 181,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 182,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 183,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 184,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.65,
+      "engine": "greedy",
+      "wall_ms": 0.65
+    },
+    {
+      "size": 50,
+      "seed": 185,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 186,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 187,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 188,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 189,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 190,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 191,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 192,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 193,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 194,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 195,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 196,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 197,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.7,
+      "engine": "greedy",
+      "wall_ms": 0.7
+    },
+    {
+      "size": 50,
+      "seed": 198,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 199,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 200,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 201,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 202,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 203,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 204,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 205,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 206,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 207,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 208,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 209,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 210,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 211,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 212,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 213,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 214,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 215,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 216,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 217,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 218,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 219,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 220,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 221,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 222,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 223,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 224,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 225,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 226,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 227,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 228,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.66,
+      "engine": "greedy",
+      "wall_ms": 0.66
+    },
+    {
+      "size": 50,
+      "seed": 229,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 230,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 231,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 232,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 233,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 234,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 235,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 236,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 237,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 238,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 239,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 240,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 241,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 242,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.71,
+      "engine": "greedy",
+      "wall_ms": 0.71
+    },
+    {
+      "size": 50,
+      "seed": 243,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.7,
+      "engine": "greedy",
+      "wall_ms": 0.71
+    },
+    {
+      "size": 50,
+      "seed": 244,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 245,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.8,
+      "engine": "greedy",
+      "wall_ms": 0.8
+    },
+    {
+      "size": 50,
+      "seed": 246,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 1.14,
+      "engine": "greedy",
+      "wall_ms": 1.15
+    },
+    {
+      "size": 50,
+      "seed": 247,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.75,
+      "engine": "greedy",
+      "wall_ms": 0.75
+    },
+    {
+      "size": 50,
+      "seed": 248,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.73,
+      "engine": "greedy",
+      "wall_ms": 0.73
+    },
+    {
+      "size": 50,
+      "seed": 249,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 250,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.86,
+      "engine": "greedy",
+      "wall_ms": 0.86
+    },
+    {
+      "size": 50,
+      "seed": 251,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 252,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 253,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.75,
+      "engine": "greedy",
+      "wall_ms": 0.75
+    },
+    {
+      "size": 50,
+      "seed": 254,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 255,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 256,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.98,
+      "engine": "greedy",
+      "wall_ms": 0.98
+    },
+    {
+      "size": 50,
+      "seed": 257,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.73,
+      "engine": "greedy",
+      "wall_ms": 0.73
+    },
+    {
+      "size": 50,
+      "seed": 258,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.72,
+      "engine": "greedy",
+      "wall_ms": 0.72
+    },
+    {
+      "size": 50,
+      "seed": 259,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 260,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 261,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 262,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 263,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 264,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 265,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 266,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 267,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 268,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 269,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 270,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 1.01,
+      "engine": "greedy",
+      "wall_ms": 1.01
+    },
+    {
+      "size": 50,
+      "seed": 271,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.72,
+      "engine": "greedy",
+      "wall_ms": 0.72
+    },
+    {
+      "size": 50,
+      "seed": 272,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 273,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.92,
+      "engine": "greedy",
+      "wall_ms": 0.93
+    },
+    {
+      "size": 50,
+      "seed": 274,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.85,
+      "engine": "greedy",
+      "wall_ms": 0.85
+    },
+    {
+      "size": 50,
+      "seed": 275,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.87,
+      "engine": "greedy",
+      "wall_ms": 0.87
+    },
+    {
+      "size": 50,
+      "seed": 276,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 277,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 278,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.75,
+      "engine": "greedy",
+      "wall_ms": 0.75
+    },
+    {
+      "size": 50,
+      "seed": 279,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 280,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 281,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 282,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.7,
+      "engine": "greedy",
+      "wall_ms": 0.7
+    },
+    {
+      "size": 50,
+      "seed": 283,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 284,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 285,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 286,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.7,
+      "engine": "greedy",
+      "wall_ms": 0.7
+    },
+    {
+      "size": 50,
+      "seed": 287,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.7,
+      "engine": "greedy",
+      "wall_ms": 0.7
+    },
+    {
+      "size": 50,
+      "seed": 288,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.71,
+      "engine": "greedy",
+      "wall_ms": 0.71
+    },
+    {
+      "size": 50,
+      "seed": 289,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 290,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.74,
+      "engine": "greedy",
+      "wall_ms": 0.74
+    },
+    {
+      "size": 50,
+      "seed": 291,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.78,
+      "engine": "greedy",
+      "wall_ms": 0.78
+    },
+    {
+      "size": 50,
+      "seed": 292,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.8,
+      "engine": "greedy",
+      "wall_ms": 0.8
+    },
+    {
+      "size": 50,
+      "seed": 293,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.8,
+      "engine": "greedy",
+      "wall_ms": 0.8
+    },
+    {
+      "size": 50,
+      "seed": 294,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 295,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 296,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 297,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.75,
+      "engine": "greedy",
+      "wall_ms": 0.75
+    },
+    {
+      "size": 50,
+      "seed": 298,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.77,
+      "engine": "greedy",
+      "wall_ms": 0.77
+    },
+    {
+      "size": 50,
+      "seed": 299,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.78,
+      "engine": "greedy",
+      "wall_ms": 0.78
+    },
+    {
+      "size": 50,
+      "seed": 300,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 301,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 302,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.83,
+      "engine": "greedy",
+      "wall_ms": 0.83
+    },
+    {
+      "size": 50,
+      "seed": 303,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 304,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.82,
+      "engine": "greedy",
+      "wall_ms": 0.82
+    },
+    {
+      "size": 50,
+      "seed": 305,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.78,
+      "engine": "greedy",
+      "wall_ms": 0.78
+    },
+    {
+      "size": 50,
+      "seed": 306,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 307,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 308,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.76,
+      "engine": "greedy",
+      "wall_ms": 0.76
+    },
+    {
+      "size": 50,
+      "seed": 309,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.8,
+      "engine": "greedy",
+      "wall_ms": 0.8
+    },
+    {
+      "size": 50,
+      "seed": 310,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 311,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 312,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.78,
+      "engine": "greedy",
+      "wall_ms": 0.78
+    },
+    {
+      "size": 50,
+      "seed": 313,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 314,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 315,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.78,
+      "engine": "greedy",
+      "wall_ms": 0.78
+    },
+    {
+      "size": 50,
+      "seed": 316,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.73,
+      "engine": "greedy",
+      "wall_ms": 0.73
+    },
+    {
+      "size": 50,
+      "seed": 317,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.76,
+      "engine": "greedy",
+      "wall_ms": 0.76
+    },
+    {
+      "size": 50,
+      "seed": 318,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 319,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.79,
+      "engine": "greedy",
+      "wall_ms": 0.79
+    },
+    {
+      "size": 50,
+      "seed": 320,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.8,
+      "engine": "greedy",
+      "wall_ms": 0.8
+    },
+    {
+      "size": 50,
+      "seed": 321,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.76,
+      "engine": "greedy",
+      "wall_ms": 0.76
+    },
+    {
+      "size": 50,
+      "seed": 322,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 323,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 324,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.69,
+      "engine": "greedy",
+      "wall_ms": 0.69
+    },
+    {
+      "size": 50,
+      "seed": 325,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.76,
+      "engine": "greedy",
+      "wall_ms": 0.76
+    },
+    {
+      "size": 50,
+      "seed": 326,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 50,
+      "seed": 327,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 328,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.67,
+      "engine": "greedy",
+      "wall_ms": 0.67
+    },
+    {
+      "size": 50,
+      "seed": 329,
+      "completed": 50,
+      "violations": 0,
+      "solve_time_ms": 0.68,
+      "engine": "greedy",
+      "wall_ms": 0.68
+    },
+    {
+      "size": 100,
+      "seed": 0,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 127.73,
+      "engine": "greedy",
+      "wall_ms": 128.54
+    },
+    {
+      "size": 100,
+      "seed": 1,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 2,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 3,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 4,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 5,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 6,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 7,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 8,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 9,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 10,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 11,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 12,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.53,
+      "engine": "greedy",
+      "wall_ms": 2.53
+    },
+    {
+      "size": 100,
+      "seed": 13,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 14,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 15,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 16,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.53,
+      "engine": "greedy",
+      "wall_ms": 2.53
+    },
+    {
+      "size": 100,
+      "seed": 17,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 18,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 19,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 20,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 21,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 22,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 23,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 24,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 25,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 26,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 27,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 28,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 29,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 30,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 31,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 32,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 33,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 34,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 35,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 36,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.53,
+      "engine": "greedy",
+      "wall_ms": 2.53
+    },
+    {
+      "size": 100,
+      "seed": 37,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 38,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 39,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 40,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 41,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 42,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 43,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 44,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.53,
+      "engine": "greedy",
+      "wall_ms": 2.53
+    },
+    {
+      "size": 100,
+      "seed": 45,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 46,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 47,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 48,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.53,
+      "engine": "greedy",
+      "wall_ms": 2.53
+    },
+    {
+      "size": 100,
+      "seed": 49,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 50,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 51,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 52,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 53,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.68,
+      "engine": "greedy",
+      "wall_ms": 2.68
+    },
+    {
+      "size": 100,
+      "seed": 54,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 55,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 56,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 57,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 58,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 59,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 60,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 61,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 62,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 63,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 64,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 65,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 66,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 67,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 68,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 69,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 70,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 71,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 72,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 73,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.69,
+      "engine": "greedy",
+      "wall_ms": 2.69
+    },
+    {
+      "size": 100,
+      "seed": 74,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 75,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 76,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 77,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 78,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 79,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 80,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 81,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 82,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 83,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 84,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 85,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 86,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 87,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 88,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 89,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 90,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 91,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 92,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 93,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 94,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 95,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 96,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 97,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 98,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 99,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 100,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 101,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 102,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 103,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 104,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 105,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 106,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 107,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 108,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 109,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 110,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 111,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 112,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 113,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 114,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.65,
+      "engine": "greedy",
+      "wall_ms": 2.65
+    },
+    {
+      "size": 100,
+      "seed": 115,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 116,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 117,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 118,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 119,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 120,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 121,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 122,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 123,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 124,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 125,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.66,
+      "engine": "greedy",
+      "wall_ms": 2.66
+    },
+    {
+      "size": 100,
+      "seed": 126,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.65,
+      "engine": "greedy",
+      "wall_ms": 2.65
+    },
+    {
+      "size": 100,
+      "seed": 127,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 128,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 129,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 130,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 131,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.75,
+      "engine": "greedy",
+      "wall_ms": 2.75
+    },
+    {
+      "size": 100,
+      "seed": 132,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 133,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 134,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.72,
+      "engine": "greedy",
+      "wall_ms": 2.72
+    },
+    {
+      "size": 100,
+      "seed": 135,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.81,
+      "engine": "greedy",
+      "wall_ms": 2.81
+    },
+    {
+      "size": 100,
+      "seed": 136,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.68,
+      "engine": "greedy",
+      "wall_ms": 2.68
+    },
+    {
+      "size": 100,
+      "seed": 137,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.49,
+      "engine": "greedy",
+      "wall_ms": 2.49
+    },
+    {
+      "size": 100,
+      "seed": 138,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 139,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 140,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 141,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 142,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 143,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 144,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 145,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 146,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 147,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 148,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 149,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 150,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 151,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 152,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 153,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 154,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 155,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 156,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 157,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 158,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 159,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 160,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 3.08,
+      "engine": "greedy",
+      "wall_ms": 3.09
+    },
+    {
+      "size": 100,
+      "seed": 161,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.67,
+      "engine": "greedy",
+      "wall_ms": 2.67
+    },
+    {
+      "size": 100,
+      "seed": 162,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.7,
+      "engine": "greedy",
+      "wall_ms": 2.7
+    },
+    {
+      "size": 100,
+      "seed": 163,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.68,
+      "engine": "greedy",
+      "wall_ms": 2.68
+    },
+    {
+      "size": 100,
+      "seed": 164,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 165,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.72,
+      "engine": "greedy",
+      "wall_ms": 2.72
+    },
+    {
+      "size": 100,
+      "seed": 166,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.7,
+      "engine": "greedy",
+      "wall_ms": 2.7
+    },
+    {
+      "size": 100,
+      "seed": 167,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.82,
+      "engine": "greedy",
+      "wall_ms": 2.82
+    },
+    {
+      "size": 100,
+      "seed": 168,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.88,
+      "engine": "greedy",
+      "wall_ms": 2.88
+    },
+    {
+      "size": 100,
+      "seed": 169,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 3.16,
+      "engine": "greedy",
+      "wall_ms": 3.16
+    },
+    {
+      "size": 100,
+      "seed": 170,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 171,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 172,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 173,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 174,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 175,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 176,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 177,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.68,
+      "engine": "greedy",
+      "wall_ms": 2.68
+    },
+    {
+      "size": 100,
+      "seed": 178,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.7,
+      "engine": "greedy",
+      "wall_ms": 2.7
+    },
+    {
+      "size": 100,
+      "seed": 179,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 180,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 181,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.69,
+      "engine": "greedy",
+      "wall_ms": 2.69
+    },
+    {
+      "size": 100,
+      "seed": 182,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 183,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 184,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 185,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.67,
+      "engine": "greedy",
+      "wall_ms": 2.67
+    },
+    {
+      "size": 100,
+      "seed": 186,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 187,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.65,
+      "engine": "greedy",
+      "wall_ms": 2.65
+    },
+    {
+      "size": 100,
+      "seed": 188,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 189,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.65,
+      "engine": "greedy",
+      "wall_ms": 2.65
+    },
+    {
+      "size": 100,
+      "seed": 190,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 191,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.67,
+      "engine": "greedy",
+      "wall_ms": 2.67
+    },
+    {
+      "size": 100,
+      "seed": 192,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 193,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 194,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 195,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.71,
+      "engine": "greedy",
+      "wall_ms": 2.71
+    },
+    {
+      "size": 100,
+      "seed": 196,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 197,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.68,
+      "engine": "greedy",
+      "wall_ms": 2.68
+    },
+    {
+      "size": 100,
+      "seed": 198,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 199,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.67,
+      "engine": "greedy",
+      "wall_ms": 2.67
+    },
+    {
+      "size": 100,
+      "seed": 200,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 201,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 202,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 203,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.68,
+      "engine": "greedy",
+      "wall_ms": 2.68
+    },
+    {
+      "size": 100,
+      "seed": 204,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 205,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 206,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 207,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 208,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 209,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.66,
+      "engine": "greedy",
+      "wall_ms": 2.66
+    },
+    {
+      "size": 100,
+      "seed": 210,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 211,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 212,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 213,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 214,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 215,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.67,
+      "engine": "greedy",
+      "wall_ms": 2.67
+    },
+    {
+      "size": 100,
+      "seed": 216,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 217,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 218,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 219,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 220,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 221,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.66,
+      "engine": "greedy",
+      "wall_ms": 2.66
+    },
+    {
+      "size": 100,
+      "seed": 222,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 223,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 224,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 225,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 226,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 227,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.65,
+      "engine": "greedy",
+      "wall_ms": 2.65
+    },
+    {
+      "size": 100,
+      "seed": 228,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 229,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.68,
+      "engine": "greedy",
+      "wall_ms": 2.68
+    },
+    {
+      "size": 100,
+      "seed": 230,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 231,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 232,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 233,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 234,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 235,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 236,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.54,
+      "engine": "greedy",
+      "wall_ms": 2.54
+    },
+    {
+      "size": 100,
+      "seed": 237,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 238,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 239,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 240,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 241,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.67,
+      "engine": "greedy",
+      "wall_ms": 2.67
+    },
+    {
+      "size": 100,
+      "seed": 242,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 243,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 244,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 245,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.71,
+      "engine": "greedy",
+      "wall_ms": 2.71
+    },
+    {
+      "size": 100,
+      "seed": 246,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 247,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 248,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 249,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 250,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 251,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 252,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.69,
+      "engine": "greedy",
+      "wall_ms": 2.69
+    },
+    {
+      "size": 100,
+      "seed": 253,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.74,
+      "engine": "greedy",
+      "wall_ms": 2.74
+    },
+    {
+      "size": 100,
+      "seed": 254,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.67,
+      "engine": "greedy",
+      "wall_ms": 2.67
+    },
+    {
+      "size": 100,
+      "seed": 255,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 256,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 257,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 258,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.68,
+      "engine": "greedy",
+      "wall_ms": 2.69
+    },
+    {
+      "size": 100,
+      "seed": 259,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.82,
+      "engine": "greedy",
+      "wall_ms": 2.82
+    },
+    {
+      "size": 100,
+      "seed": 260,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.71,
+      "engine": "greedy",
+      "wall_ms": 2.72
+    },
+    {
+      "size": 100,
+      "seed": 261,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.74,
+      "engine": "greedy",
+      "wall_ms": 2.75
+    },
+    {
+      "size": 100,
+      "seed": 262,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 263,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 264,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 265,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 266,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 267,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.74,
+      "engine": "greedy",
+      "wall_ms": 2.74
+    },
+    {
+      "size": 100,
+      "seed": 268,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 3.41,
+      "engine": "greedy",
+      "wall_ms": 3.42
+    },
+    {
+      "size": 100,
+      "seed": 269,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 270,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 271,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 272,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 273,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 274,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 275,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 276,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 277,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 278,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 279,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 280,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 281,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 3.98,
+      "engine": "greedy",
+      "wall_ms": 3.99
+    },
+    {
+      "size": 100,
+      "seed": 282,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 283,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 284,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 285,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 286,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 287,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 288,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 289,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 290,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 291,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 292,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 293,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.61,
+      "engine": "greedy",
+      "wall_ms": 2.61
+    },
+    {
+      "size": 100,
+      "seed": 294,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 295,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.62,
+      "engine": "greedy",
+      "wall_ms": 2.62
+    },
+    {
+      "size": 100,
+      "seed": 296,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 297,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 298,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 299,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 300,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 301,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 302,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 303,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 304,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 305,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 306,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 307,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 308,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 309,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 310,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 311,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 312,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 313,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 314,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 315,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 316,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 317,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 318,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 319,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 320,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.56,
+      "engine": "greedy",
+      "wall_ms": 2.56
+    },
+    {
+      "size": 100,
+      "seed": 321,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.57,
+      "engine": "greedy",
+      "wall_ms": 2.57
+    },
+    {
+      "size": 100,
+      "seed": 322,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.59,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 323,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.64,
+      "engine": "greedy",
+      "wall_ms": 2.64
+    },
+    {
+      "size": 100,
+      "seed": 324,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.58
+    },
+    {
+      "size": 100,
+      "seed": 325,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.6,
+      "engine": "greedy",
+      "wall_ms": 2.6
+    },
+    {
+      "size": 100,
+      "seed": 326,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 100,
+      "seed": 327,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.63,
+      "engine": "greedy",
+      "wall_ms": 2.63
+    },
+    {
+      "size": 100,
+      "seed": 328,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.58,
+      "engine": "greedy",
+      "wall_ms": 2.59
+    },
+    {
+      "size": 100,
+      "seed": 329,
+      "completed": 100,
+      "violations": 0,
+      "solve_time_ms": 2.55,
+      "engine": "greedy",
+      "wall_ms": 2.55
+    },
+    {
+      "size": 500,
+      "seed": 0,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 6430.65,
+      "engine": "greedy",
+      "wall_ms": 6465.06
+    },
+    {
+      "size": 500,
+      "seed": 1,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 63.73,
+      "engine": "greedy",
+      "wall_ms": 63.74
+    },
+    {
+      "size": 500,
+      "seed": 2,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 63.62,
+      "engine": "greedy",
+      "wall_ms": 63.62
+    },
+    {
+      "size": 500,
+      "seed": 3,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 64.83,
+      "engine": "greedy",
+      "wall_ms": 64.83
+    },
+    {
+      "size": 500,
+      "seed": 4,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 66.9,
+      "engine": "greedy",
+      "wall_ms": 66.9
+    },
+    {
+      "size": 500,
+      "seed": 5,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 66.74,
+      "engine": "greedy",
+      "wall_ms": 66.75
+    },
+    {
+      "size": 500,
+      "seed": 6,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 63.95,
+      "engine": "greedy",
+      "wall_ms": 63.95
+    },
+    {
+      "size": 500,
+      "seed": 7,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 66.34,
+      "engine": "greedy",
+      "wall_ms": 66.34
+    },
+    {
+      "size": 500,
+      "seed": 8,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 63.7,
+      "engine": "greedy",
+      "wall_ms": 63.7
+    },
+    {
+      "size": 500,
+      "seed": 9,
+      "completed": 500,
+      "violations": 0,
+      "solve_time_ms": 65.76,
+      "engine": "greedy",
+      "wall_ms": 65.76
+    }
+  ],
+  "ml": {
+    "status": "measured",
+    "dataset": {
+      "rows": 1200,
+      "train_rows": 900,
+      "test_rows": 300,
+      "sha256": "130928f70bde76b3389696c214dead9bdb54e4266bbfb7a9c87b96b7a01f0a11",
+      "label_status": "synthetic_generated"
+    },
+    "split": {
+      "method": "temporal",
+      "cutoff": "2025-06-30"
+    },
+    "classification": {
+      "logistic_regression": {
+        "accuracy": 0.85,
+        "roc_auc": 0.7205,
+        "brier": 0.1179,
+        "positive_rate": 0.07
+      },
+      "random_forest": {
+        "accuracy": 0.8767,
+        "roc_auc": 0.742,
+        "brier": 0.1073,
+        "positive_rate": 0.13
+      },
+      "gradient_boosting": {
+        "accuracy": 0.8833,
+        "roc_auc": 0.7357,
+        "brier": 0.1005,
+        "positive_rate": 0.15
+      }
+    },
+    "duration_regression": {
+      "ridge": {
+        "mae": 18.5496,
+        "rmse": 22.7468
+      },
+      "random_forest": {
+        "mae": 12.1665,
+        "rmse": 15.3264
+      },
+      "gradient_boosting": {
+        "mae": 11.0331,
+        "rmse": 13.9798
+      },
+      "train_mean_baseline": {
+        "mae": 24.4158,
+        "rmse": 30.4589
+      }
+    },
+    "limitations": [
+      "Synthetic experiments only; no real-world appliance prediction claim.",
+      "Features omit customer PII and are not a production decision signal."
+    ]
+  },
+  "mlflow": {
+    "tracked": true,
+    "run_id": "016ffba9a93747f593926273b1da2e4d",
+    "tracking_uri": "sqlite:///data/mlflow.db"
+  },
+  "limitations": [
+    "Synthetic scheduling and predictive data only.",
+    "Travel is a service-area proxy, not GPS distance.",
+    "No prediction is used to mutate bookings automatically."
+  ]
+}

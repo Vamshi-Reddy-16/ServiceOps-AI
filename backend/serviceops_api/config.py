@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     cors_origins: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
     ]
     redis_url: str | None = None
     retrieval_mode: Literal["deterministic", "sentence_transformer"] = "deterministic"

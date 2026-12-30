@@ -15,4 +15,10 @@ frontend/playwright-report/
 frontend/vite.config.js
 frontend/vite.config.d.ts
 data/voice_cache/
+data/mlruns/
+data/model_cache/
+data/mlflow.db
+data/mlflow.db-shm
+data/mlflow.db-wal
+mlruns/
 

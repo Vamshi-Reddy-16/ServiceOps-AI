@@ -177,3 +177,10 @@ python -m serviceops_api.seed --service-date 2027-01-01
 curl -X POST 'http://localhost:8000/api/v1/simulations/full-day?service_date=2027-01-01'
 ```
 
+Milestone 9 adds [Scheduling Intelligence](docs/scheduling-intelligence.md):
+OR-Tools CP-SAT proposals, a deterministic greedy fallback, transactional human
+approval, synthetic predictive baselines and a 1,000-scenario benchmark. Proposal
+generation never changes PostgreSQL allocations; only an authorized approval
+request can apply a plan. Predictive metrics are synthetic experiments, not real
+customer or appliance-service performance claims.
+

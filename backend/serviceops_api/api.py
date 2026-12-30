@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import UTC, date, datetime
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import select
@@ -9,6 +10,7 @@ from serviceops_api.db.models import (
     CallResponse,
     Customer,
     FinalScheduleAllocation,
+    OptimizationRun,
     RepairVisit,
     Technician,
     TechnicianTimeSlot,
@@ -18,11 +20,14 @@ from serviceops_api.db.models import (
 )
 from serviceops_api.db.mongo import find_decision_logs, find_human_escalations, get_workflow_state
 from serviceops_api.db.session import get_db, mongodb_ready, postgres_ready
+from serviceops_api.optimization import CandidateSlot, Job, OptimizationWeights, optimize_schedule
 from serviceops_api.schemas import (
     CallResponseCreate,
     CallResponseResponse,
     CustomerCreate,
     CustomerResponse,
+    OptimizationProposalResponse,
+    OptimizationWeightsRequest,
     ScheduleAllocationResponse,
     SlotResponse,
     TechnicianCreate,
@@ -35,6 +40,7 @@ from serviceops_api.services import (
     NotFoundError,
     SchedulingConflictError,
     allocate_visit,
+    apply_optimization_assignments,
     cancel_visit,
     record_call_response,
 )
@@ -175,6 +181,134 @@ def schedule_by_technician(
         )
         for allocation, slot in db.execute(query)
     ]
+
+
+def _optimization_inputs(db: Session, service_date: date) -> tuple[list[Job], list[CandidateSlot]]:
+    visits = list(
+        db.scalars(
+            select(RepairVisit).where(
+                RepairVisit.service_date == service_date,
+                RepairVisit.status.in_(("scheduled", "rescheduled")),
+            )
+        )
+    )
+    jobs = [
+        Job(
+            id=visit.id,
+            appliance_type=visit.appliance_type,
+            duration_minutes=visit.service_duration_minutes,
+            priority=visit.priority,
+            location=visit.location_label,
+        )
+        for visit in visits
+    ]
+    slots = list(
+        db.scalars(
+            select(TechnicianTimeSlot)
+            .where(TechnicianTimeSlot.service_date == service_date)
+            .order_by(TechnicianTimeSlot.starts_at)
+        )
+    )
+    technicians = {tech.id: tech for tech in db.scalars(select(Technician))}
+    candidates = [
+        CandidateSlot(
+            id=slot.id,
+            technician_id=slot.technician_id,
+            starts_at=slot.starts_at,
+            ends_at=slot.ends_at,
+            skills=tuple(technicians[slot.technician_id].skills or []),
+            service_area=technicians[slot.technician_id].service_area,
+        )
+        for slot in slots
+        if slot.status == "available"
+        or db.scalar(
+            select(FinalScheduleAllocation.id).where(
+                FinalScheduleAllocation.slot_id == slot.id,
+                FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value,
+            )
+        )
+    ]
+    return jobs, candidates
+
+
+@router.get("/optimization/runs", response_model=list[OptimizationProposalResponse])
+def list_optimization_runs(
+    service_date: date | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _: User | None = Depends(current_user),
+) -> list[OptimizationRun]:
+    query = select(OptimizationRun).order_by(OptimizationRun.created_at.desc())
+    if service_date:
+        query = query.where(OptimizationRun.service_date == service_date)
+    return list(db.scalars(query.limit(20)))
+
+
+@router.post("/optimization/proposals", response_model=OptimizationProposalResponse)
+def create_optimization_proposal(
+    service_date: date,
+    payload: OptimizationWeightsRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+    actor: User | None = Depends(
+        require_roles(UserRole.ADMINISTRATOR, UserRole.OPERATIONS_MANAGER)
+    ),
+) -> OptimizationRun:
+    require_csrf(request, db, actor)
+    jobs, slots = _optimization_inputs(db, service_date)
+    result = optimize_schedule(
+        jobs,
+        slots,
+        OptimizationWeights(**payload.model_dump()),
+    )
+    run = OptimizationRun(
+        id=f"opt-{uuid4().hex[:12]}",
+        service_date=service_date,
+        status="proposed",
+        engine=result["engine"],
+        objective_weights=result["objective_weights"],
+        proposal={
+            "assignments": result["assignments"],
+            "unassigned_visit_ids": result["unassigned_visit_ids"],
+        },
+        metrics=result["metrics"],
+        created_by=actor.id if actor else None,
+    )
+    db.add(run)
+    db.commit()
+    db.refresh(run)
+    return run
+
+
+@router.post("/optimization/runs/{run_id}/approve", response_model=OptimizationProposalResponse)
+def approve_optimization_run(
+    run_id: str,
+    request: Request,
+    db: Session = Depends(get_db),
+    actor: User | None = Depends(
+        require_roles(UserRole.ADMINISTRATOR, UserRole.OPERATIONS_MANAGER)
+    ),
+) -> OptimizationRun:
+    require_csrf(request, db, actor)
+    run = db.execute(
+        select(OptimizationRun).where(OptimizationRun.id == run_id).with_for_update()
+    ).scalar_one_or_none()
+    if run is None:
+        raise HTTPException(status_code=404, detail="optimization run not found")
+    if run.status != "proposed":
+        raise HTTPException(status_code=409, detail="optimization run is not awaiting approval")
+    try:
+        apply_optimization_assignments(
+            db, proposal=run.proposal, reason=f"approved optimization {run.id}"
+        )
+        run.status = "approved"
+        run.approved_by = actor.id if actor else None
+        run.approved_at = datetime.now(UTC)
+        db.commit()
+        db.refresh(run)
+        return run
+    except (NotFoundError, SchedulingConflictError) as exc:
+        db.rollback()
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
 @router.post("/visits/{visit_id}/allocate/{slot_id}", response_model=ScheduleAllocationResponse)

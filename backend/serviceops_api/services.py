@@ -227,3 +227,36 @@ def promote_waiting_customer(
     waiting.status = "promoted"
     db.flush()
     return visit
+
+
+def apply_optimization_assignments(
+    db: Session, *, proposal: dict, reason: str
+) -> list[FinalScheduleAllocation]:
+    """Apply an already-approved proposal in one transaction.
+
+    Existing rows are released, never deleted, and the normal allocation service
+    re-checks every database constraint before the transaction can commit.
+    """
+    assignments = proposal.get("assignments", [])
+    visit_ids = {item["visit_id"] for item in assignments}
+    if not visit_ids:
+        return []
+    active = list(
+        db.scalars(
+            select(FinalScheduleAllocation)
+            .where(
+                FinalScheduleAllocation.visit_id.in_(visit_ids),
+                FinalScheduleAllocation.status == AllocationStatus.ACTIVE.value,
+            )
+            .with_for_update()
+        )
+    )
+    for allocation in active:
+        allocation.status = AllocationStatus.RELEASED.value
+        allocation.released_at = datetime.now(UTC)
+        allocation.release_reason = reason
+    db.flush()
+    applied = []
+    for item in assignments:
+        applied.append(allocate_visit(db, visit_id=item["visit_id"], slot_id=item["slot_id"]))
+    return applied

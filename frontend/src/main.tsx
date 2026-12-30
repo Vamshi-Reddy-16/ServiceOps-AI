@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
-import { api, formatDate, formatTime, type AuthUser, type BenchmarkReport, type CallResponse, type Customer, type DecisionLog, type Escalation, type KnowledgeDocument, type RetrievalResponse, type ScheduleAllocation, type Slot, type Technician, type UserSession, type Visit, type WaitingListEntry, type WorkflowState, type VoiceCapabilities, type TranscriptionResult, type VoiceBenchmark } from './api'
+import { api, formatDate, formatTime, type AuthUser, type BenchmarkReport, type CallResponse, type Customer, type DecisionLog, type Escalation, type KnowledgeDocument, type OptimizationRun, type RetrievalResponse, type ScheduleAllocation, type Slot, type Technician, type UserSession, type Visit, type WaitingListEntry, type WorkflowState, type VoiceCapabilities, type TranscriptionResult, type VoiceBenchmark } from './api'
 
 function tomorrowServiceDate() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
@@ -69,9 +69,23 @@ function App() {
       <section className="mt-5 grid gap-5 lg:grid-cols-2"><Panel title="Conversation evidence" eyebrow={workflow ? `RUN ${workflow.run_id}` : 'SELECT A RUN'}><EvidencePanel workflow={workflow} /></Panel><Panel title="Full-day simulation" eyebrow="SYNTHETIC FIXTURES" action={<button className="button-primary" disabled={busy === 'full-day'} onClick={runFullDay}>{busy === 'full-day' ? 'Running…' : 'Run full day'}</button>}><FullDayResults results={fullDay} /></Panel></section></>}
     <VoiceStudio workflow={workflow} onSend={send} />
     <KnowledgePanel user={user} />
+    <SchedulingIntelligence date={date} onApplied={() => void load(date)} />
     {user && <SecurityPanel user={user} onLogout={logout} />}
     <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-500 sm:flex-row"><span>ServiceOps-AI · Milestone 6 secure operations dashboard</span><span>Data shown is synthetic fixture data. AI mode is reported by each run.</span></footer>
   </div></main>
+}
+
+function SchedulingIntelligence({ date, onApplied }: { date: string; onApplied: () => void }) {
+  const [runs, setRuns] = useState<OptimizationRun[]>([])
+  const [weights, setWeights] = useState({ waiting: 3, travel: 2, utilization: 2, workload_balance: 3 })
+  const [busy, setBusy] = useState('')
+  const [error, setError] = useState('')
+  const load = () => { if (date) api.optimizationRuns(date).then(setRuns).catch((cause) => setError(cause instanceof Error ? cause.message : 'Optimization history unavailable.')) }
+  useEffect(() => { load() }, [date])
+  const propose = async () => { setBusy('propose'); setError(''); try { const run = await api.createOptimization(date, weights); setRuns((current) => [run, ...current]); } catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to create optimization proposal.') } finally { setBusy('') } }
+  const approve = async (id: string) => { setBusy(id); setError(''); try { const run = await api.approveOptimization(id); setRuns((current) => current.map((item) => item.id === run.id ? run : item)); onApplied() } catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to apply optimization proposal.') } finally { setBusy('') } }
+  const latest = runs[0]
+  return <section className="mt-5 panel"><div className="panel-heading"><div><p className="eyebrow">SCHEDULING INTELLIGENCE / HUMAN APPROVAL</p><h2 className="mt-1 text-lg font-semibold">Optimization proposals</h2></div><span className="mode-pill">CP-SAT + greedy fallback</span></div><div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.8fr)]"><div><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{Object.entries(weights).map(([key, value]) => <label className="section-label" key={key}>{key.replace('_', ' ')}<input className="text-input mt-1 w-full" type="number" min="0" max="100" value={value} onChange={(event) => setWeights((current) => ({ ...current, [key]: Number(event.target.value) }))} /></label>)}</div><button className="button-primary mt-4" disabled={!date || busy === 'propose'} onClick={() => void propose()}>{busy === 'propose' ? 'Optimizing…' : 'Generate proposal'}</button>{error && <p className="mt-3 text-sm text-rose-300">{error}</p>}{latest ? <div className="mt-4 source-card"><div className="flex flex-wrap items-center justify-between gap-2"><span className="source-id">{latest.engine}</span><span className={`status-tag ${latest.status}`}>{latest.status}</span></div><p className="mt-2 text-sm text-slate-300">{latest.metrics.completed ?? 0} appointments assigned · {latest.metrics.constraint_violations ?? 0} constraint violations · {latest.metrics.solve_time_ms ?? 0} ms</p><p className="mt-1 text-xs text-slate-500">Proposal is not applied until an authorized operator approves it. Unassigned: {latest.proposal.unassigned_visit_ids.length}</p>{latest.status === 'proposed' && <button className="button-secondary mt-3" disabled={busy === latest.id} onClick={() => void approve(latest.id)}>{busy === latest.id ? 'Applying…' : 'Approve and apply transactionally'}</button>}</div> : <EmptyState text="No optimization proposal for this date." />}</div><div><p className="section-label">Recent runs</p>{runs.length ? <div className="space-y-2">{runs.slice(0, 5).map((run) => <div className="list-row" key={run.id}><div className="min-w-0 flex-1"><p className="truncate font-medium">{run.id} · {run.engine}</p><p className="text-xs text-slate-500">{run.metrics.completed ?? 0} completed · {formatDate(run.service_date)}</p></div><span className={`status-tag ${run.status}`}>{run.status}</span></div>)}</div> : <p className="text-sm text-slate-500">Optimization history is empty.</p>}<p className="mt-4 text-xs text-slate-500">Hard constraints remain authoritative: one active allocation per visit and slot, technician skill compatibility, slot duration and service date. Predictions are synthetic research artifacts and never auto-apply.</p></div></div></section>
 }
 
 function VoiceStudio({ workflow, onSend }: { workflow: WorkflowState | null; onSend: (value: string) => void }) {

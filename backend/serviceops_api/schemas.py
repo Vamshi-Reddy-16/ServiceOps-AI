@@ -26,6 +26,7 @@ class TechnicianCreate(BaseModel):
     phone: str = Field(min_length=5, max_length=30)
     service_area: str = Field(default="Hyderabad", max_length=80)
     is_active: bool = True
+    skills: list[str] = Field(default_factory=list, max_length=12)
 
 
 class TechnicianResponse(ORMModel, TechnicianCreate):
@@ -47,6 +48,9 @@ class VisitResponse(ORMModel):
     service_date: date
     appliance_type: str
     appliance_problem: str
+    service_duration_minutes: int
+    priority: int
+    location_label: str
     preferred_language: str
     status: str
 
@@ -83,3 +87,21 @@ class ScheduleAllocationResponse(BaseModel):
     starts_at: datetime
     ends_at: datetime
     status: str
+
+
+class OptimizationWeightsRequest(BaseModel):
+    waiting: int = Field(default=3, ge=0, le=100)
+    travel: int = Field(default=2, ge=0, le=100)
+    utilization: int = Field(default=2, ge=0, le=100)
+    workload_balance: int = Field(default=3, ge=0, le=100)
+
+
+class OptimizationProposalResponse(BaseModel):
+    id: str
+    service_date: date
+    status: str
+    engine: str
+    objective_weights: dict
+    proposal: dict
+    metrics: dict
+    created_at: datetime

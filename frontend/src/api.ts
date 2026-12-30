@@ -1,6 +1,6 @@
 export type Customer = { id: string; full_name: string; phone: string; preferred_language: 'en' | 'hi'; address: string; landmark: string }
-export type Technician = { id: string; full_name: string; phone: string; service_area: string; is_active: boolean }
-export type Visit = { id: string; customer_id: string; service_date: string; appliance_type: string; appliance_problem: string; preferred_language: string; status: string }
+export type Technician = { id: string; full_name: string; phone: string; service_area: string; is_active: boolean; skills?: string[] }
+export type Visit = { id: string; customer_id: string; service_date: string; appliance_type: string; appliance_problem: string; service_duration_minutes?: number; priority?: number; location_label?: string; preferred_language: string; status: string }
 export type Slot = { id: string; technician_id: string; service_date: string; starts_at: string; ends_at: string; status: string }
 export type WaitingListEntry = { id: string; customer_id: string; service_date: string; appliance_type: string; appliance_problem: string; preferred_time_window: string; status: string; position: number }
 export type ScheduleAllocation = { allocation_id: string; visit_id: string; slot_id: string; technician_id: string; starts_at: string; ends_at: string; status: string }
@@ -22,6 +22,7 @@ export type Escalation = { run_id: string; customer_id: string; visit_id: string
 export type VoiceCapabilities = { stt_mode: string; whisper_available: boolean; configured_model: string; supported_languages: string[]; tts: string; raw_audio_retained_by_default: boolean; max_audio_bytes: number; max_duration_seconds: number }
 export type TranscriptionResult = { transcript: string; language: string; mode: string; model: string; latency_ms: number; warning?: string }
 export type VoiceBenchmark = { results: Record<string, { mean_wer: number; mean_cer: number; mean_latency_ms: number; real_time_factor: number }>; dataset: { name: string; samples_per_language: number; license: string } }
+export type OptimizationRun = { id: string; service_date: string; status: string; engine: string; objective_weights: Record<string, number>; proposal: { assignments: Array<{ visit_id: string; slot_id: string; reason: string }>; unassigned_visit_ids: string[] }; metrics: Record<string, number>; created_at: string }
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -47,6 +48,9 @@ export const api = {
   knowledgeDocuments: () => request<KnowledgeDocument[]>('/knowledge/documents'),
   knowledgeSearch: (query: string, k = 5) => request<RetrievalResponse>('/knowledge/search', { method: 'POST', body: JSON.stringify({ query, k }) }),
   knowledgeBenchmark: () => request<BenchmarkReport>('/knowledge/benchmark'),
+  optimizationRuns: (date?: string) => request<OptimizationRun[]>(`/optimization/runs${date ? `?service_date=${date}` : ''}`),
+  createOptimization: (date: string, weights: Record<string, number>) => request<OptimizationRun>(`/optimization/proposals?service_date=${date}`, { method: 'POST', body: JSON.stringify(weights) }),
+  approveOptimization: (id: string) => request<OptimizationRun>(`/optimization/runs/${id}/approve`, { method: 'POST' }),
   voiceCapabilities: () => request<VoiceCapabilities>('/voice/capabilities'),
   voiceBenchmark: () => request<VoiceBenchmark>('/voice/benchmark'),
   transcribe: async (file: File, language: string, fallbackText: string) => {
