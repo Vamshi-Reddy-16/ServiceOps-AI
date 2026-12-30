@@ -233,8 +233,12 @@ def worker_loop(
         else:
             client = _redis()
             if client:
-                client.blpop(
-                    [f"serviceops:jobs:{priority}" for priority in (100, 75, 50, 25, 0)], timeout=1
-                )
+                try:
+                    client.blpop(
+                        [f"serviceops:jobs:{priority}" for priority in (100, 75, 50, 25, 0)],
+                        timeout=1,
+                    )
+                except Exception:  # noqa: BLE001 - retry queue polling without losing the worker
+                    sleep(idle_sleep)
             else:
                 sleep(idle_sleep)
