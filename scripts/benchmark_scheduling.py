@@ -58,7 +58,7 @@ def main() -> None:
             started = time.perf_counter()
             if seed == 0:
                 result = optimize_schedule(
-                    jobs, slots, OptimizationWeights(), time_limit_seconds=0.05
+                    jobs, slots, OptimizationWeights(), time_limit_seconds=0.5
                 )
                 engine = result["engine"]
                 completed = result["metrics"]["completed"]
