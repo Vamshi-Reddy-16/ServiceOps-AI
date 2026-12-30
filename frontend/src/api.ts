@@ -63,6 +63,8 @@ export const api = {
   evaluationReliability: () => request<Record<string, unknown>>('/evaluations/reliability'),
   runEvaluation: (idempotency_key: string) => request<{ job_id: string; status: string; mode: string }>('/evaluations/run', { method: 'POST', body: JSON.stringify({ suite: 'deterministic', idempotency_key: idempotency_key }) }),
   evaluationDownload: (format: 'json' | 'csv') => `${API_BASE}/evaluations/download?format=${format}`,
+  operationsReport: (start?: string, end?: string) => request<Record<string, unknown>>(`/reports/operations${start ? `?start=${start}&end=${end ?? start}` : ''}`),
+  operationsReportDownload: (format: 'pdf' | 'csv' | 'json') => `${API_BASE}/reports/export?format=${format}`,
   voiceCapabilities: () => request<VoiceCapabilities>('/voice/capabilities'),
   voiceBenchmark: () => request<VoiceBenchmark>('/voice/benchmark'),
   transcribe: async (file: File, language: string, fallbackText: string) => {

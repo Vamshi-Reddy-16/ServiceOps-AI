@@ -204,3 +204,17 @@ The dashboard's Evaluation Studio reads the same artifacts. Provider-dependent
 Gemini/LangSmith checks and distributed fault-injection measurements remain
 explicitly opt-in and are never represented as zero or as passed when unavailable.
 See [docs/evaluation.md](docs/evaluation.md).
+
+### Milestone 12 Operations Studio and reporting
+
+The dashboard now provides a responsive Operations Studio shell with workspace
+navigation, command palette (`Ctrl/Cmd+K`), dark/light theme toggle and report
+downloads. Reports are generated from PostgreSQL/job/evaluation evidence, redact
+customer PII and are available as JSON, CSV or PDF through `/api/v1/reports`.
+
+The controlled local reliability evidence is written to
+`docs/evidence/milestone11-reliability.json`. It includes worker termination and
+lease recovery, Redis wake-up outage recovery, MongoDB outbox recovery and
+dead-letter processing. Live Gemini and LangSmith remain unavailable unless the
+current shell has authorized credentials and quota; the implementation does not
+turn that absence into a fabricated result.

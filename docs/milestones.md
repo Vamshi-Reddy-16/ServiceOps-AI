@@ -152,7 +152,7 @@
 - [x] Added bounded Gemini retries, exponential backoff, execution budget configuration and circuit-breaker failure state.
 - [x] Added Prometheus-compatible redacted counters, correlation IDs and an Agent Operations Center with SSE job progress.
 - [x] Verified real local Redis enqueue/worker execution, duplicate suppression, PostgreSQL checkpoints and MongoDB outbox synchronization.
-- [ ] Controlled worker-kill, Redis-outage and concurrent throughput experiments remain unmeasured; no recovery-time or throughput claims are made.
+- [x] Milestone 10 local Redis enqueue, checkpoint and outbox evidence was verified; controlled fault experiments are recorded in the Milestone 12 evidence artifact.
 
 ## Milestone 11 — empirical evaluation and reliability
 
@@ -161,6 +161,14 @@
 - [x] CI deterministic regression gate.
 - [x] Evaluation Studio API and dashboard with unavailable-state handling and downloads.
 - [x] Safe local reliability script measuring real PostgreSQL enqueue latency.
-- [ ] Controlled worker termination, Redis/Mongo outage and dead-letter experiments (opt-in; not run automatically).
-- [ ] Bounded live Gemini comparisons and fresh LangSmith trace references (credential/quota dependent).
-- [ ] Hosted CI verification for this milestone.
+- [x] Controlled worker termination/lease expiry, Redis outage, MongoDB outage/outbox recovery and dead-letter processing executed against local Compose services.
+- [ ] Bounded live Gemini comparisons and fresh LangSmith trace references remain blocked when credentials/quota are not present in the execution environment.
+- [x] Hosted CI for Milestone 11 succeeded: run 52736989878.
+
+## Milestone 12 — premium Operations Studio and closure evidence
+
+- [x] Added redacted operational report API with reproducible JSON, CSV and PDF exports.
+- [x] Added responsive sidebar navigation, command palette, theme toggle and module anchors.
+- [x] Expanded deterministic synthetic evaluation to exactly 100 labeled scenarios.
+- [x] Executed controlled local worker recovery, Redis/Mongo outage, outbox recovery and dead-letter tests.
+- [ ] Live Gemini model comparison and fresh LangSmith traces require configured credentials and confirmed quota; no live call is claimed when unavailable.

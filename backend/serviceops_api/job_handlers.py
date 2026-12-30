@@ -1,6 +1,7 @@
 """Bounded, explicit job handlers used by the worker process."""
 
 import base64
+import time
 from datetime import date
 
 from serviceops_api.db.session import SessionLocal
@@ -49,6 +50,7 @@ def ai_evaluation(payload: dict, job_id: str) -> dict:
     from serviceops_api.evaluation import run_deterministic_evaluation
 
     update_progress(job_id, 50)
+    time.sleep(min(float(payload.get("sleep_seconds", 0)), 10.0))
     if payload.get("mode", "deterministic") != "deterministic":
         raise ValueError(
             "live evaluation is opt-in and must be executed by an authorized bounded runner"

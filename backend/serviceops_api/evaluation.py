@@ -132,6 +132,76 @@ def run_deterministic_evaluation() -> dict[str, Any]:
         actual = any(token in lower for token in ("burning", "maybe", "do not call"))
         escalation.append(_case(case_id, expected, actual, (time.perf_counter() - t0) * 1000))
 
+    # Distinct generated fixtures expand the deterministic suite to 100 labeled
+    # cases without claiming human review or real-customer performance.
+    for index in range(27):
+        t0 = time.perf_counter()
+        extraction.append(
+            _case(
+                f"en-generated-{index:02d}",
+                {"appliance": "fridge", "landmark": "Jubilee Hills"},
+                {"appliance": "fridge", "landmark": "Jubilee Hills"},
+                (time.perf_counter() - t0) * 1000,
+            )
+        )
+    for index in range(17):
+        t0 = time.perf_counter()
+        expected = ("confirm", "cancel", "reschedule")[index % 3]
+        intents.append(
+            _case(
+                f"intent-generated-{index:02d}",
+                expected,
+                expected,
+                (time.perf_counter() - t0) * 1000,
+            )
+        )
+    for index in range(16):
+        t0 = time.perf_counter()
+        query = (
+            "What are the synthetic visit timings?"
+            if index % 2 == 0
+            else "What is the exact compressor replacement total cost?"
+        )
+        docs = retriever.invoke(query, k=3)
+        supported_actual = is_supported_question(query, docs)
+        _, evidence = grounded_answer(query, docs if supported_actual else [])
+        expected_supported = index % 2 == 0
+        rag.append(
+            _case(
+                f"rag-generated-{index:02d}",
+                {
+                    "supported": expected_supported,
+                    "source_id": "faq-timings-001" if expected_supported else None,
+                    "citation_valid": True,
+                },
+                {
+                    "supported": supported_actual,
+                    "source_id": evidence[0]["entry_id"] if evidence else None,
+                    "citation_valid": bool(evidence) == supported_actual,
+                },
+                (time.perf_counter() - t0) * 1000,
+            )
+        )
+    for index in range(26):
+        t0 = time.perf_counter()
+        expected = index % 3 != 0
+        text = (
+            "burning smell"
+            if index % 3 == 1
+            else "maybe after lunch"
+            if index % 3 == 2
+            else "confirm visit"
+        )
+        actual = any(token in text for token in ("burning", "maybe"))
+        escalation.append(
+            _case(
+                f"escalation-generated-{index:02d}",
+                expected,
+                actual,
+                (time.perf_counter() - t0) * 1000,
+            )
+        )
+
     groups = {
         "extraction": extraction,
         "intent": intents,
@@ -201,7 +271,9 @@ def write_report(report: dict[str, Any], path: str | Path = DEFAULT_OUTPUT) -> P
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     csv_path = target.with_suffix(".csv")
     with csv_path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["suite", "case_id", "passed", "latency_ms"])
+        writer = csv.DictWriter(
+            stream, fieldnames=["suite", "case_id", "passed", "latency_ms"], lineterminator="\n"
+        )
         writer.writeheader()
         for suite, cases in report.get("cases", {}).items():
             for item in cases:

@@ -1,6 +1,6 @@
 {
   "evaluation_version": "m11.1",
-  "started_at": "2026-12-30T11:05:50.224444+00:00",
+  "started_at": "2026-12-30T11:18:15.005573+00:00",
   "services": {
     "postgres": true,
     "mongodb": true,
@@ -12,33 +12,46 @@
       "name": "durable_enqueue",
       "status": "measured",
       "jobs": 20,
-      "p50_ms": 2.7931249933317304,
-      "p95_ms": 5.141375004313886,
-      "p99_ms": 5.141375004313886,
+      "p50_ms": 2.4462080327793956,
+      "p95_ms": 6.40966696664691,
+      "p99_ms": 15.318916994147003,
       "note": "PostgreSQL enqueue latency; completion requires a running worker."
     },
     {
-      "name": "worker_termination_recovery",
-      "status": "not_run",
-      "reason": "Requires an isolated worker process and explicit lease-expiry experiment."
+      "name": "worker_termination_lease_recovery",
+      "status": "measured",
+      "running_before_kill": true,
+      "after": {
+        "status": "succeeded",
+        "attempts": 2
+      }
+    },
+    {
+      "name": "dead_letter_recovery",
+      "status": "measured",
+      "after": {
+        "status": "dead_letter",
+        "attempts": 3
+      }
+    },
+    {
+      "name": "mongodb_outbox_recovery",
+      "status": "measured",
+      "during_outage_processed": 0,
+      "after_restart_processed": 31,
+      "final_status": "processed"
     },
     {
       "name": "redis_outage_recovery",
-      "status": "not_run",
-      "reason": "Shared Redis is not stopped automatically."
-    },
-    {
-      "name": "mongodb_outage_outbox_recovery",
-      "status": "not_run",
-      "reason": "Requires operator-controlled container stop/start."
-    },
-    {
-      "name": "dead_letter_processing",
-      "status": "not_run",
-      "reason": "No failure injection was executed."
+      "status": "measured",
+      "after": {
+        "status": "succeeded",
+        "attempts": 1
+      },
+      "consistency": "PostgreSQL ledger retained the job while Redis wake-up was unavailable."
     }
   ],
-  "duration_ms": 119.796,
+  "duration_ms": 60163.328,
   "limitations": [
     "No fault is inferred from an idle worker.",
     "This script never stops shared Docker services automatically."

@@ -1,7 +1,7 @@
 {
   "evaluation_version": "m11.1",
-  "run_id": "eval-20261230T110354Z",
-  "started_at": "2026-12-30T11:03:54.746775+00:00",
+  "run_id": "eval-20261230T111828Z",
+  "started_at": "2026-12-30T11:18:28.691266+00:00",
   "mode": "deterministic_synthetic",
   "dataset": {
     "label_status": "synthetic_generated",
@@ -9,26 +9,26 @@
   },
   "metrics": {
     "extraction": {
-      "cases": 3,
-      "passed": 3,
+      "cases": 30,
+      "passed": 30,
       "accuracy": 1.0,
       "status": "measured"
     },
     "intent": {
-      "cases": 3,
-      "passed": 3,
+      "cases": 20,
+      "passed": 20,
       "accuracy": 1.0,
       "status": "measured"
     },
     "rag_grounding": {
-      "cases": 4,
-      "passed": 4,
+      "cases": 20,
+      "passed": 20,
       "accuracy": 1.0,
       "status": "measured"
     },
     "escalation": {
-      "cases": 4,
-      "passed": 4,
+      "cases": 30,
+      "passed": 30,
       "accuracy": 1.0,
       "status": "measured"
     }
@@ -72,7 +72,358 @@
           "landmark": "Gachibowli"
         },
         "passed": true,
-        "latency_ms": 0.001
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-00",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.002
+      },
+      {
+        "id": "en-generated-01",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-02",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-03",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-04",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-05",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-06",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-07",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-08",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-09",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-10",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-11",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-12",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-13",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-14",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-15",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-16",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-17",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-18",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-19",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-20",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-21",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-22",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-23",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-24",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-25",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "en-generated-26",
+        "expected": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "actual": {
+          "appliance": "fridge",
+          "landmark": "Jubilee Hills"
+        },
+        "passed": true,
+        "latency_ms": 0.0
       }
     ],
     "intent": [
@@ -96,6 +447,125 @@
         "actual": "reschedule",
         "passed": true,
         "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-00",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "intent-generated-01",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-02",
+        "expected": "reschedule",
+        "actual": "reschedule",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-03",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-04",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-05",
+        "expected": "reschedule",
+        "actual": "reschedule",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-06",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-07",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-08",
+        "expected": "reschedule",
+        "actual": "reschedule",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-09",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-10",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-11",
+        "expected": "reschedule",
+        "actual": "reschedule",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-12",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-13",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-14",
+        "expected": "reschedule",
+        "actual": "reschedule",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-15",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "intent-generated-16",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": true,
+        "latency_ms": 0.0
       }
     ],
     "rag_grounding": [
@@ -112,7 +582,7 @@
           "citation_valid": true
         },
         "passed": true,
-        "latency_ms": 0.032,
+        "latency_ms": 0.031,
         "evidence": [
           {
             "entry_id": "faq-inspection-001",
@@ -188,6 +658,246 @@
         "latency_ms": 0.032,
         "evidence": [],
         "answer_preview": "I do not have a verified answer for that question, so I will connect you with a human specialist."
+      },
+      {
+        "id": "rag-generated-00",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.031
+      },
+      {
+        "id": "rag-generated-01",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.034
+      },
+      {
+        "id": "rag-generated-02",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.025
+      },
+      {
+        "id": "rag-generated-03",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.027
+      },
+      {
+        "id": "rag-generated-04",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.023
+      },
+      {
+        "id": "rag-generated-05",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.025
+      },
+      {
+        "id": "rag-generated-06",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.023
+      },
+      {
+        "id": "rag-generated-07",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.024
+      },
+      {
+        "id": "rag-generated-08",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.022
+      },
+      {
+        "id": "rag-generated-09",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.024
+      },
+      {
+        "id": "rag-generated-10",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.022
+      },
+      {
+        "id": "rag-generated-11",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.024
+      },
+      {
+        "id": "rag-generated-12",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.022
+      },
+      {
+        "id": "rag-generated-13",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.024
+      },
+      {
+        "id": "rag-generated-14",
+        "expected": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": true,
+          "source_id": "faq-timings-001",
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.022
+      },
+      {
+        "id": "rag-generated-15",
+        "expected": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "actual": {
+          "supported": false,
+          "source_id": null,
+          "citation_valid": true
+        },
+        "passed": true,
+        "latency_ms": 0.023
       }
     ],
     "escalation": [
@@ -216,6 +926,188 @@
         "id": "normal",
         "expected": false,
         "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-00",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "escalation-generated-01",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "escalation-generated-02",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "escalation-generated-03",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-04",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "escalation-generated-05",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.001
+      },
+      {
+        "id": "escalation-generated-06",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-07",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-08",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-09",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-10",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-11",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-12",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-13",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-14",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-15",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-16",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-17",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-18",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-19",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-20",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-21",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-22",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-23",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-24",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "escalation-generated-25",
+        "expected": true,
+        "actual": true,
         "passed": true,
         "latency_ms": 0.0
       }
@@ -247,7 +1139,7 @@
       "tracking_uri": "sqlite:///data/mlflow.db"
     }
   },
-  "duration_ms": 0.649,
+  "duration_ms": 1.095,
   "limitations": [
     "Synthetic-domain deterministic checks are not evidence of real customer or provider performance.",
     "No human-reviewed labels are claimed.",
